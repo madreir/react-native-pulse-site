@@ -1,6 +1,12 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { context, download, localFile, prefix } from "../src/config.mjs";
+import {
+  context,
+  download,
+  localFile,
+  prefix,
+  platforms,
+} from "../src/config.mjs";
 import { html, escape } from "../src/layout.mjs";
 import { languages, localize, features } from "../src/i18n.mjs";
 import { guides } from "../src/guides.mjs";
@@ -41,6 +47,13 @@ for (const lang of Object.keys(languages)) {
     ).href;
     const title = g ? g.title[lang] : t.top;
     const lines = ["# " + title, url, g ? g.lead[lang] : t.intro];
+    if (!g?.slug)
+      lines.push(
+        ...platforms.map(
+          (p) =>
+            "[" + p.os + " " + p.chip + " · " + p.format + "](" + p.url + ")",
+        ),
+      );
     if (g) {
       for (const s of g.sections) {
         const parts = s.body.map((b) =>
@@ -99,5 +112,5 @@ console.log(
   "guides ×",
   Object.keys(languages).length,
   "·",
-  download || "source instructions",
+  platforms.length + " release links",
 );

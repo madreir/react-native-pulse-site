@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { download, prefix } from "./config.mjs";
+import { download, prefix, platforms, releases } from "./config.mjs";
 import { guides } from "./guides.mjs";
 import { languages, features, localize } from "./i18n.mjs";
 const demo = JSON.parse(readFileSync(new URL("./demo.json", import.meta.url)));
@@ -58,14 +58,18 @@ function chart(lang, t) {
    .join("")}</div>
  <div class="under"><span>Pixel 8 Pro · ${t.start}</span><span>${num(demo[0].startup)} → <b>${num(demo[1].startup)} ${t.ms}</b></span></div></div>`;
 }
-const downloadButton = (t) =>
-  `<a class="btn download" href="${download}" ${download.startsWith("/") ? "download" : ""}>${iconDownload}${t.download}</a>`;
+function downloads(t) {
+  return `<section class="downloads" id="downloads"><div class="download-heading"><h2>${t.download}</h2><a href="${releases}">GitHub Releases ↗</a></div>
+    <div class="platforms">${platforms.map(({ os, chip, format, url }) => `<a class="download" href="${url}"><span><strong>${os}</strong><small>${chip} · ${format}</small></span>${iconDownload}</a>`).join("")}</div>
+    <small>${t.bundled}</small>${download ? `<a download href="${download}" class="local-zip">Local ZIP · macOS arm64</a>` : ""}</section>`;
+}
 function landing({ t, lang, home, doc, selector }) {
   return `<header class="wrap top">${brand(home)}<nav><a href="${doc()}">${t.docs}</a><a href="#features">${t.features}</a><a href="${doc("privacy")}">${t.privacy}</a></nav>${selector}</header>
  <main id="main" class="wrap">
  <section class="hero"><div><p class="kicker">${t.top}</p><h1>${t.headline}<span>.</span></h1>
- <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a>${download ? downloadButton(t) : `<a class="btn" href="${doc("agent")}">${t.connect}</a>`}</div>
+ <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a><a class="btn" href="#downloads">${iconDownload}${t.download}</a></div>
  <small>${t.note}</small></div>${chart(lang, t)}</section>
+ ${downloads(t)}
  <section class="features" id="features"><h2>${t.features}</h2><ul>${features.map(([slug, icon, name, description]) => `<li><a href="${doc(slug)}">${svg(icon, 22)}<span><b>${name[lang]}</b>${description[lang]}</span></a></li>`).join("")}</ul></section>
  <section class="callout"><div><h2>${t.title2}</h2><p>${t.text2}</p></div><a class="btn" href="${doc("storage")}#two">${t.example}${arrow}</a></section></main>
  <footer class="wrap"><div>${brand(home)}<div class="langs">${Object.entries(
@@ -107,7 +111,7 @@ function article({ t, lang, home, doc, selector, g, md }) {
  <div class="book"><nav id="chapters" aria-label="${t.groups}">${nav}</nav>
  <main id="main"><div class="crumb"><a href="${home}">${t.about}</a> / <a href="${doc()}">${t.docs}</a><a href="${md}">Markdown ↗</a></div>
  <h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p>
- ${!g.slug && download ? `<div class="get">${downloadButton(t)} <small>${t.bundled}</small></div>` : ""}
+ ${!g.slug ? downloads(t) : ""}
  ${g.sections.map((x) => `<section><h2 id="${x.id}"><a href="#${x.id}">${x.title[lang]}</a></h2>${x.body.map(block).join("")}</section>`).join("")}
  <div class="related"><b>${t.more}</b>${g.related.map((slug) => chapter(guides.find((x) => x.slug === slug))).join("")}</div>
  <div class="pager">${[guides[idx - 1], guides[idx + 1]].map((x, i) => (x ? `<a href="${doc(x.slug)}"><small>${i ? t.next + " →" : "← " + t.prev}</small>${x.title[lang]}</a>` : "<div></div>")).join("")}</div>

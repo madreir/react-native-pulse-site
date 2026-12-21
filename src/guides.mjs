@@ -26,9 +26,14 @@ export const guides = [
       "launch",
       t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
       t(
-        "On a Mac with Apple silicon, unzip the archive into a writable folder and open `Pulse.command`. Keep the terminal open. For a source checkout, run the command below with Rust and Cargo.",
-        "На Mac с Apple silicon распакуйте архив в доступную для записи папку и откройте `Pulse.command`. Оставьте терминал открытым. Если у вас исходники, выполните команду ниже с установленными Rust и Cargo.",
-        "Entpacke das Archiv auf einem Mac mit Apple-Chip in einen beschreibbaren Ordner. Öffne `Pulse.command` und lasse das Terminal geöffnet. Für den Quellcode brauchst du Rust und Cargo.",
+        "On macOS open the DMG for your chip, drag Pulse RN to Applications and launch it. The menu bar icon opens the SDK and examples. Keep the app running.",
+        "На macOS откройте DMG для своего процессора, перетащите Pulse RN в Программы и запустите. Значок в строке меню открывает SDK и примеры. Оставьте приложение запущенным.",
+        "Öffne unter macOS das DMG für deinen Prozessor, ziehe Pulse RN in Programme und starte die App. Das Menüleistensymbol öffnet SDK und Beispiele. Lass die App laufen.",
+      ),
+      t(
+        "For a portable installation, extract the archive to a writable folder. Start `pulse-rn.exe` on Windows, `./pulse-rn` on Linux or `Pulse.command` in the Mac ZIP. Keep the terminal open. To build from source, use Rust and Cargo.",
+        "Для переносимой версии распакуйте архив в доступную для записи папку. Запустите `pulse-rn.exe` на Windows, `./pulse-rn` на Linux или `Pulse.command` из ZIP для Mac. Оставьте терминал открытым. Для сборки из исходников нужны Rust и Cargo.",
+        "Entpacke das Archiv für die portable Version in einen beschreibbaren Ordner. Starte `pulse-rn.exe` unter Windows, `./pulse-rn` unter Linux oder `Pulse.command` aus dem Mac-ZIP. Lass das Terminal offen. Für den Quellcode brauchst du Rust und Cargo.",
       ),
       shell("cargo run --release --locked"),
       t(
@@ -41,9 +46,9 @@ export const guides = [
       "install",
       t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
       t(
-        "From the React Native project root, replace the path with your extracted folder. The same agent folder is in the source tree. No pod or Gradle changes are needed for this step.",
-        "В корне RN-приложения подставьте путь к распакованной папке. Такой же каталог agent есть в исходниках. Для этого шага не нужны изменения в Podfile и Gradle.",
-        "Führe den Befehl im React-Native-Projekt mit deinem entpackten Pfad aus. Der Quellcode enthält denselben Ordner agent. Podfile und Gradle bleiben unverändert.",
+        "From the React Native project root, replace the path with your extracted folder or the Toolkit folder from the Mac menu. The same agent folder is in the source tree. No pod or Gradle changes are needed for this step.",
+        "В корне RN-приложения подставьте путь к распакованной папке или к Toolkit из меню приложения на Mac. Такой же каталог agent есть в исходниках. Для этого шага не нужны изменения в Podfile и Gradle.",
+        "Führe den Befehl im React-Native-Projekt mit dem Pfad des entpackten Ordners oder des Toolkit-Ordners aus dem Mac-Menü aus. Der Quellcode enthält denselben Ordner agent. Podfile und Gradle bleiben unverändert.",
       ),
       shell('npm install -D --install-links "/path/to/Pulse RN/agent"'),
     ),
@@ -692,9 +697,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
       "cleanup",
       t("End a session", "Завершение сессии", "Sitzung beenden"),
       t(
-        "Stop the agent before deleting the session in Sessions. Otherwise the next batch can recreate it. Remove exported HAR, reports and profiles separately. Stop the inspector with Ctrl+C.",
-        "Перед удалением в Sessions остановите агент. Иначе следующая отправка может создать сессию заново. Удалите экспортированные HAR, отчёты и профили отдельно. Для остановки инспектора нажмите Ctrl+C.",
-        "Stoppe den Agent vor dem Löschen in Sessions. Sonst kann die nächste Übertragung die Sitzung erneut anlegen. Entferne HAR-Dateien, Berichte und Profile separat. Beende den Inspektor mit Strg+C.",
+        "Stop the agent before deleting the session in Sessions. Otherwise the next batch can recreate it. Remove exported HAR, reports and profiles separately. Quit from the Mac menu bar or press Ctrl+C in the terminal.",
+        "Перед удалением в Sessions остановите агент. Иначе следующая отправка может создать сессию заново. Удалите экспортированные HAR, отчёты и профили отдельно. Для остановки выберите Quit Pulse RN в меню Mac или нажмите Ctrl+C в терминале.",
+        "Stoppe den Agent vor dem Löschen in Sessions. Sonst kann die nächste Übertragung die Sitzung erneut anlegen. Entferne HAR-Dateien, Berichte und Profile separat. Beende den Inspektor über das Mac-Menü oder mit Strg+C im Terminal.",
       ),
       js("await pulse?.stop()"),
     ),

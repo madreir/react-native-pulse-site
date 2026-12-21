@@ -19,29 +19,20 @@ npm run preview
 | `npm run docs:check` | Ссылки, переводы, поиск, якоря, скачивание, метаданные и файлы для ИИ |
 | `npm test` | Обе сборки и проверка 93 страниц |
 
-## Download App
+## Загрузка приложения
 
-Укажите GitHub-репозиторий **инспектора** в `RELEASE_REPO`. Замените owner/repo и домен своими значениями.
+Кнопки на лендинге и в быстром старте ведут к [последнему стабильному релизу Pulse RN](https://github.com/denbka/react-native-pulse/releases/latest) через [постоянные адреса GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases). Новые сборки появляются по тем же ссылкам без пересборки сайта. Клиенту не нужен токен или запрос к API GitHub.
 
-```sh
-SITE_URL=https://example.org RELEASE_REPO=owner/repo npm test
-```
+| Платформа | Файл |
+| --- | --- |
+| macOS, Apple silicon | `Pulse-RN-macOS-arm64.dmg` |
+| macOS, Intel | `Pulse-RN-macOS-x64.dmg` |
+| Windows x64 | `Pulse-RN-Windows-x64.zip` |
+| Linux x64 | `Pulse-RN-Linux-x64.tar.gz` |
 
-Кнопка на лендинге и в быстром старте на всех языках использует [стабильный адрес GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases). Менять сайт при каждом обновлении приложения не нужно. Запросов к API GitHub при открытии страницы нет.
+[Сборка приложения](https://github.com/denbka/react-native-pulse/blob/main/.github/workflows/release.yml) проверяет все четыре платформы перед публикацией. Имена в [src/config.mjs](src/config.mjs) должны совпадать с именами файлов релиза. Для другого репозитория приложения задайте `RELEASE_REPO=owner/repo` при сборке.
 
-```text
-https://github.com/owner/repo/releases/latest/download/Pulse-RN-macOS-arm64.zip
-```
-
-1. В репозитории приложения подготовьте релиз с прикреплённым `Pulse-RN-macOS-arm64.zip`. Имя файла и регистр должны совпадать. Workflow `release.yml` подготавливает черновик из выбранного тега.
-2. Проверьте происхождение, состав и подпись файла. Опубликуйте проверенную версию как Latest. Публичное скачивание требует открытого доступа к файлу.
-3. Перед открытием сайта проверьте реальную загрузку. Тесты сайта контролируют формат адреса без обращений в сеть.
-
-```sh
-curl -fsSIL https://github.com/owner/repo/releases/latest/download/Pulse-RN-macOS-arm64.zip
-```
-
-При локальной сборке без SITE_URL и RELEASE_REPO используется `../ReactNativePerformanceInspector/dist/Pulse-RN-macOS-arm64.zip`, если архив существует. Чтобы явно включить ZIP в обе сборки, задайте `LOCAL_ZIP=/absolute/path/to/file.zip`. RELEASE_REPO имеет приоритет. Если источника нет, вместо ссылки на отсутствующий файл отображается переход к настройкам агента. Локальный ZIP не входит в историю Git.
+При локальной проверке можно явно подключить дополнительный файл через `LOCAL_ZIP=/absolute/path/to/file.zip`. ZIP не входит в историю Git. В публичной сборке используйте только ссылки на релиз.
 
 ## Раздельное размещение
 

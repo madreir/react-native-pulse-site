@@ -43,12 +43,19 @@ const base = "http://127.0.0.1:7392";
     a.ok(await p.locator("#plot-1").isVisible());
     await click("[aria-controls=plot-2]");
     a.match(await p.locator("#plot-2").innerText(), /218/);
-    if (
-      (await p.locator(".download").count()) &&
-      (await p.locator(".download").getAttribute("href")).startsWith("/")
-    ) {
+    await click('a[href="#downloads"]');
+    a.equal(await p.locator(".download").count(), 4);
+    for (const url of await p
+      .locator(".download")
+      .evaluateAll((all) => all.map((a) => a.href))) {
+      a.match(
+        url,
+        /^https:\/\/github\.com\/denbka\/react-native-pulse\/releases\/latest\/download\/Pulse-RN-/,
+      );
+    }
+    if (await p.locator(".local-zip").count()) {
       const promise = p.waitForEvent("download");
-      await click(".download");
+      await click(".local-zip");
       const file = await promise;
       a.equal(file.suggestedFilename(), "Pulse-RN-macOS-arm64.zip");
       a.deepEqual(

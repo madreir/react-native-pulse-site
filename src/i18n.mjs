@@ -27,7 +27,7 @@ export const labels = {
     "Vergleiche Startzeit, Speicher, FPS und Ladezeiten. Verfolge Verzögerungen bis zur Komponente, zur Anfrage oder zur Änderung im Store.",
   ),
   cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
-  download: tr("Download for Mac", "Скачать для Mac", "Für Mac laden"),
+  download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
   connect: tr("Connect an app", "Подключить приложение", "App verbinden"),
   note: tr(
     "No account required. Data stays on your computer.",
@@ -88,9 +88,9 @@ export const labels = {
   ),
   example: tr("Show example", "Смотреть пример", "Beispiel ansehen"),
   bundled: tr(
-    "Download includes the inspector, agent and examples for macOS on Apple silicon.",
-    "В архиве для macOS на Apple silicon лежат инспектор, агент и примеры.",
-    "Das Archiv für macOS mit Apple-Chip enthält Inspektor, Agent und Beispiele.",
+    "Latest stable release. macOS 12+ requires Apple silicon or Intel. The Mac app is not notarized. Portable Mac ZIPs and checksums are on GitHub.",
+    "Последняя стабильная версия. Для Mac нужна macOS 12 или новее. Приложение не проходило нотариализацию Apple. ZIP для Mac и контрольные суммы доступны на GitHub.",
+    "Aktuelle stabile Version. Für Mac ab macOS 12. Die Mac-App ist nicht von Apple notarisiert. Portable ZIPs für Mac und Prüfsummen findest du auf GitHub.",
   ),
   contrast: tr("Change", "Изменение", "Änderung"),
   noPage: tr("Page not found", "Страница не найдена", "Seite nicht gefunden"),

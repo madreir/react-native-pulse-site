@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 export const asset = "Pulse-RN-macOS-arm64.zip";
-export function releaseURL(repo) {
+export function releaseURL(repo, filename = asset) {
   if (
     !/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9._-]{1,100}$/.test(repo) ||
     [".", ".."].includes(repo.split("/")[1])
   )
     throw Error("Expected RELEASE_REPO=owner/repo");
-  return `https://github.com/${repo}/releases/latest/download/${asset}`;
+  return `https://github.com/${repo}/releases/latest/download/${filename}`;
 }
 function origin(value) {
   const u = new URL(value);
@@ -32,14 +32,25 @@ if (docs === site) throw Error("For a single host omit DOCS_URL.");
 export const localFile = resolve(
   process.env.LOCAL_ZIP || "../ReactNativePerformanceInspector/dist/" + asset,
 );
-const repo = process.env.RELEASE_REPO;
-export const download = repo
-  ? releaseURL(repo)
-  : process.env.LOCAL_ZIP || (!process.env.SITE_URL && existsSync(localFile))
+const repo = process.env.RELEASE_REPO || "denbka/react-native-pulse";
+export const platforms = [
+  ["macOS", "Apple silicon", "DMG", "Pulse-RN-macOS-arm64.dmg"],
+  ["macOS", "Intel", "DMG", "Pulse-RN-macOS-x64.dmg"],
+  ["Windows", "x64", "ZIP", "Pulse-RN-Windows-x64.zip"],
+  ["Linux", "x64", "TAR.GZ", "Pulse-RN-Linux-x64.tar.gz"],
+].map(([os, chip, format, filename]) => ({
+  os,
+  chip,
+  format,
+  filename,
+  url: releaseURL(repo, filename),
+}));
+export const releases = "https://github.com/" + repo + "/releases/latest";
+export const download =
+  process.env.LOCAL_ZIP && !process.env.RELEASE_REPO
     ? "/downloads/" + asset
     : "";
-if (download.startsWith("/") && !existsSync(localFile))
-  throw Error("Missing local ZIP");
+if (download && !existsSync(localFile)) throw Error("Missing local ZIP");
 export const prefix = (lang) => (lang === "en" ? "/" : "/" + lang + "/");
 export function context(standalone) {
   const target = standalone ? "dist-docs" : "dist";
