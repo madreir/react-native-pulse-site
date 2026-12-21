@@ -18,7 +18,7 @@ const main = context(false),
 const langs = Object.keys(languages);
 const read = (target, path) => readFileSync(join(target, path), "utf8");
 function check(original, ctx, source) {
-  const u = new URL(original, new URL(source, ctx.base));
+  const u = new URL(original, new URL(ctx.publicPath(source), ctx.base));
   if (original === releases || platforms.some((p) => p.url === original))
     return;
   const target =
@@ -28,9 +28,11 @@ function check(original, ctx, source) {
         ? separate.target
         : null;
   assert.ok(target, original);
-  const file = u.pathname.endsWith("/")
-    ? u.pathname + "index.html"
-    : u.pathname;
+  const mount = target === main.target ? main.mount : separate.mount;
+  assert.ok(u.pathname.startsWith(mount + "/"), source + " → " + original);
+  const file =
+    u.pathname.slice(mount.length) +
+    (u.pathname.endsWith("/") ? "index.html" : "");
   assert.ok(statSync(join(target, file)).size > 0, file);
   if (u.hash)
     assert.ok(
@@ -91,14 +93,18 @@ for (const ctx of [main, separate]) {
     for (const g of standalone ? guides : [null, ...guides]) {
       const path = ctx.path(lang, g?.slug ?? null);
       const page = read(target, path + "index.html");
-      assert.ok(page.includes('<html lang="' + lang + '">'));
+      assert.ok(
+        page.includes(
+          '<html lang="' + lang + '" data-root="' + ctx.publicPath("/") + '">',
+        ),
+      );
       assert.equal((page.match(/<h1>/g) || []).length, 1);
       assert.ok(!page.includes(">undefined</"));
       if (!g || !g.slug)
         for (const { url } of platforms)
           assert.ok(page.includes('href="' + url + '"'), url);
       if ((!g || !g.slug) && download)
-        assert.ok(page.includes('href="' + download + '"'));
+        assert.ok(page.includes('href="' + ctx.publicPath(download) + '"'));
       const canonical = new URL(
         g ? ctx.doc(lang, g.slug) : ctx.home(lang),
         ctx.base,
@@ -113,7 +119,7 @@ for (const ctx of [main, separate]) {
           .href;
         assert.ok(page.includes('hreflang="' + l + '" href="' + alt + '"'));
       }
-      for (const m of page.matchAll(/(?:href|src)="([^"]+)"/g))
+      for (const m of page.matchAll(/(?:href|src|data-index)="([^"]+)"/g))
         check(m[1], ctx, path);
       n++;
     }

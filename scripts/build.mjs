@@ -36,13 +36,13 @@ for (const lang of Object.keys(languages)) {
       path.endsWith("/") && path !== prefixPath
         ? path.slice(0, -1) + ".md"
         : path + "index.md";
-    put(path + "index.html", html(ctx, lang, g, md));
+    put(path + "index.html", html(ctx, lang, g, ctx.publicPath(md)));
     const canonicalMD = new URL(
       g && ctx.standalone && !g.slug
         ? url + "index.md"
         : g && ctx.standalone
           ? url.slice(0, -1) + ".md"
-          : md,
+          : ctx.publicPath(md),
       ctx.base,
     ).href;
     const title = g ? g.title[lang] : t.top;
@@ -90,13 +90,16 @@ for (const lang of Object.keys(languages)) {
   );
   put(prefixPath + "llms-full.txt", all.join("\n"));
   put(prefixPath + "search.json", JSON.stringify(search));
-  const error = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 · Pulse RN</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h1>404</h1><p>${t.noPage}</p><a href="${ctx.doc(lang)}">${t.docs} →</a></main></html>`;
+  const error = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 · Pulse RN</title><link rel="stylesheet" href="${ctx.publicPath("/style.css")}"><main class="wrap"><h1>404</h1><p>${t.noPage}</p><a href="${ctx.doc(lang)}">${t.docs} →</a></main></html>`;
   put(prefixPath + "404/index.html", error);
   if (lang === "en") put("404.html", error);
 }
 put(
   "robots.txt",
-  "User-agent: *\nAllow: /\nSitemap: " + ctx.base + "/sitemap.xml\n",
+  "User-agent: *\nAllow: /\nSitemap: " +
+    ctx.base +
+    ctx.mount +
+    "/sitemap.xml\n",
 );
 put(
   "sitemap.xml",

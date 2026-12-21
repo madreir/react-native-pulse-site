@@ -1,8 +1,10 @@
+import { context } from "../src/config.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 const docs = process.argv.includes("--docs");
-const root = resolve(docs ? "dist-docs" : "dist");
+const { target, mount } = context(docs);
+const root = resolve(target);
 const mime = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -27,6 +29,8 @@ const listener = createServer(async (req, res) => {
     pathname = decodeURIComponent(
       new URL(req.url, "http://127.0.0.1").pathname,
     );
+    if (!pathname.startsWith(mount + "/")) throw Error();
+    pathname = pathname.slice(mount.length);
     const file = resolve(
       root,
       "." + pathname + (pathname.endsWith("/") ? "index.html" : ""),
@@ -53,6 +57,6 @@ const listener = createServer(async (req, res) => {
 });
 listener.listen(port, "127.0.0.1", () =>
   console.log(
-    "Pulse RN · http://127.0.0.1:" + listener.address().port + "/ru/",
+    "Pulse RN · http://127.0.0.1:" + listener.address().port + mount + "/ru/",
   ),
 );

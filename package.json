@@ -13,6 +13,7 @@
     "docs:build": "node scripts/build.mjs --docs",
     "build": "npm run site:build && npm run docs:build",
     "docs:check": "node scripts/check.mjs",
+    "check:release": "node scripts/verify-release.mjs",
     "test": "npm run build && npm run docs:check",
     "preview": "node scripts/serve.mjs",
     "preview:docs": "node scripts/serve.mjs --docs"

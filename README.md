@@ -2,6 +2,19 @@
 
 Независимый статический сайт для инспектора React Native. Сборка работает на Node.js 22+ без установки пакетов. Сайт использует две демонстрационные серии из Pulse RN 0.2. Персональные сессии из SQLite ему недоступны.
 
+## GitHub Pages
+
+[Сайт](https://denbka.github.io/react-native-pulse-site/) · [Русская версия](https://denbka.github.io/react-native-pulse-site/ru/) · [Подключение](https://denbka.github.io/react-native-pulse-site/ru/docs/)
+
+В настройках Pages в качестве Source выбран GitHub Actions. [Публикация](.github/workflows/pages.yml) запускается при каждом пуше в main. В Pages отправляется только `dist`. Перед публикацией проверяются маршруты всех языков и наличие четырёх файлов в одном стабильном релизе приложения. Проверку скачивания можно повторить через `node scripts/verify-release.mjs`.
+
+Для проверки с тем же префиксом пути локально выполните команды ниже. Укажите свободный порт, если 7392 уже занят.
+
+```sh
+SITE_PATH=/react-native-pulse-site npm test
+SITE_PATH=/react-native-pulse-site npm run preview
+```
+
 ## Локальный запуск
 
 ```sh

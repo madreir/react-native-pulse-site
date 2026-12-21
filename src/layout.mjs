@@ -58,18 +58,18 @@ function chart(lang, t) {
    .join("")}</div>
  <div class="under"><span>Pixel 8 Pro · ${t.start}</span><span>${num(demo[0].startup)} → <b>${num(demo[1].startup)} ${t.ms}</b></span></div></div>`;
 }
-function downloads(t) {
+function downloads(t, publicPath) {
   return `<section class="downloads" id="downloads"><div class="download-heading"><h2>${t.download}</h2><a href="${releases}">GitHub Releases ↗</a></div>
     <div class="platforms">${platforms.map(({ os, chip, format, url }) => `<a class="download" href="${url}"><span><strong>${os}</strong><small>${chip} · ${format}</small></span>${iconDownload}</a>`).join("")}</div>
-    <small>${t.bundled}</small>${download ? `<a download href="${download}" class="local-zip">Local ZIP · macOS arm64</a>` : ""}</section>`;
+    <small>${t.bundled}</small>${download ? `<a download href="${publicPath(download)}" class="local-zip">Local ZIP · macOS arm64</a>` : ""}</section>`;
 }
-function landing({ t, lang, home, doc, selector }) {
+function landing({ t, lang, home, doc, selector, publicPath }) {
   return `<header class="wrap top">${brand(home)}<nav><a href="${doc()}">${t.docs}</a><a href="#features">${t.features}</a><a href="${doc("privacy")}">${t.privacy}</a></nav>${selector}</header>
  <main id="main" class="wrap">
  <section class="hero"><div><p class="kicker">${t.top}</p><h1>${t.headline}<span>.</span></h1>
  <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a><a class="btn" href="#downloads">${iconDownload}${t.download}</a></div>
  <small>${t.note}</small></div>${chart(lang, t)}</section>
- ${downloads(t)}
+ ${downloads(t, publicPath)}
  <section class="features" id="features"><h2>${t.features}</h2><ul>${features.map(([slug, icon, name, description]) => `<li><a href="${doc(slug)}">${svg(icon, 22)}<span><b>${name[lang]}</b>${description[lang]}</span></a></li>`).join("")}</ul></section>
  <section class="callout"><div><h2>${t.title2}</h2><p>${t.text2}</p></div><a class="btn" href="${doc("storage")}#two">${t.example}${arrow}</a></section></main>
  <footer class="wrap"><div>${brand(home)}<div class="langs">${Object.entries(
@@ -77,14 +77,14 @@ function landing({ t, lang, home, doc, selector }) {
  )
    .map(
      ([l, name]) =>
-       `<a href="${prefix(l)}" lang="${l}" data-locale="${l}">${name}</a>`,
+       `<a href="${publicPath(prefix(l))}" lang="${l}" data-locale="${l}">${name}</a>`,
    )
    .join("")}</div></div>
  <div><b>${t.g0}</b><a href="${doc()}">${t.docs}</a><a href="${doc("compare")}">${t.result}</a><a href="${doc("privacy")}">${t.privacy}</a></div>
  <div><b>${t.g2}</b>${["plugins", "automation", "storage"].map((slug) => `<a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]}</a>`).join("")}</div>
- <div><b>${t.ai}</b><a href="${prefix(lang)}llms.txt">llms.txt</a><a href="${prefix(lang)}llms-full.txt">${t.full}</a><a href="${doc("mcp")}">MCP</a></div></footer>`;
+ <div><b>${t.ai}</b><a href="${publicPath(prefix(lang))}llms.txt">llms.txt</a><a href="${publicPath(prefix(lang))}llms-full.txt">${t.full}</a><a href="${doc("mcp")}">MCP</a></div></footer>`;
 }
-function article({ t, lang, home, doc, selector, g, md }) {
+function article({ t, lang, home, doc, selector, g, md, publicPath }) {
   const idx = guides.indexOf(g);
   const chapter = (x) =>
     `<a href="${doc(x.slug)}" ${x === g ? 'aria-current="page"' : ""}>${x.title[lang]}</a>`;
@@ -111,7 +111,7 @@ function article({ t, lang, home, doc, selector, g, md }) {
  <div class="book"><nav id="chapters" aria-label="${t.groups}">${nav}</nav>
  <main id="main"><div class="crumb"><a href="${home}">${t.about}</a> / <a href="${doc()}">${t.docs}</a><a href="${md}">Markdown ↗</a></div>
  <h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p>
- ${!g.slug ? downloads(t) : ""}
+ ${!g.slug ? downloads(t, publicPath) : ""}
  ${g.sections.map((x) => `<section><h2 id="${x.id}"><a href="#${x.id}">${x.title[lang]}</a></h2>${x.body.map(block).join("")}</section>`).join("")}
  <div class="related"><b>${t.more}</b>${g.related.map((slug) => chapter(guides.find((x) => x.slug === slug))).join("")}</div>
  <div class="pager">${[guides[idx - 1], guides[idx + 1]].map((x, i) => (x ? `<a href="${doc(x.slug)}"><small>${i ? t.next + " →" : "← " + t.prev}</small>${x.title[lang]}</a>` : "<div></div>")).join("")}</div>
@@ -124,7 +124,9 @@ export function html(ctx, lang, g, md) {
   const localized = (l) => (g ? ctx.doc(l, slug) : ctx.home(l));
   const url = (l) => new URL(localized(l), ctx.base).href;
   const title = (g ? g.title[lang] : t.top) + " · Pulse RN";
+  const publicPath = ctx.publicPath;
   const vars = {
+    publicPath,
     t,
     lang,
     home: ctx.home(lang),
@@ -133,11 +135,11 @@ export function html(ctx, lang, g, md) {
     g,
     md,
   };
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  return `<!doctype html><html lang="${lang}" data-root="${publicPath("/")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${title}</title><meta name="description" content="${escape(g ? g.lead[lang] : t.intro)}">
  <link rel="canonical" href="${url(lang)}">${[...Object.keys(languages), "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l === "x-default" ? "en" : l)}">`).join("")}
- <link rel="alternate" type="text/markdown" href="${md}"><link rel="icon" href="/pulse.svg">
- <script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>
- </head><body class="${g ? "docs" : "landing"}" data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.manually}" data-empty="${t.empty}" data-index="${prefix(lang)}search.json">
+ <link rel="alternate" type="text/markdown" href="${md}"><link rel="icon" href="${publicPath("/pulse.svg")}">
+ <script src="${publicPath("/theme.js")}"></script><link rel="stylesheet" href="${publicPath("/style.css")}"><script defer src="${publicPath("/site.js")}"></script>
+ </head><body class="${g ? "docs" : "landing"}" data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.manually}" data-empty="${t.empty}" data-index="${publicPath(prefix(lang))}search.json">
  <a href="#main" class="skip">${t.skip}</a>${g ? article(vars) : landing(vars)}</body></html>`;
 }

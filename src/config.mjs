@@ -51,14 +51,18 @@ export const download =
     ? "/downloads/" + asset
     : "";
 if (download && !existsSync(localFile)) throw Error("Missing local ZIP");
+export const sitePath = (process.env.SITE_PATH || "").replace(/\/$/, "");
+if (sitePath && !/^\/[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(sitePath))
+  throw Error("Expected SITE_PATH=/repository");
 export const prefix = (lang) => (lang === "en" ? "/" : "/" + lang + "/");
 export function context(standalone) {
   const target = standalone ? "dist-docs" : "dist";
   const base = standalone ? docs || "http://127.0.0.1:7393" : site;
-  const docBase = docs || (standalone ? base : site);
-  const home = (lang) => (standalone ? site : "") + prefix(lang);
+  const mount = standalone ? "" : sitePath;
+  const publicPath = (path) => mount + path;
+  const home = (lang) => (standalone ? site : "") + sitePath + prefix(lang);
   const doc = (lang, slug = "") =>
-    (!standalone && docs ? docs : "") +
+    (!standalone && docs ? docs : mount) +
     prefix(lang) +
     (standalone || docs ? "" : "docs/") +
     (slug ? slug + "/" : "");
@@ -66,5 +70,5 @@ export function context(standalone) {
     slug === null
       ? prefix(lang)
       : prefix(lang) + (standalone ? "" : "docs/") + (slug ? slug + "/" : "");
-  return { target, standalone, base, home, doc, docBase, path };
+  return { target, standalone, base, home, doc, mount, publicPath, path };
 }

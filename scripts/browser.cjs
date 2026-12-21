@@ -1,7 +1,7 @@
 const { chromium } = require("playwright-core");
 const a = require("node:assert/strict");
 const fs = require("node:fs/promises");
-const base = "http://127.0.0.1:7392";
+const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const ctx = await browser.newContext({
@@ -110,6 +110,10 @@ const base = "http://127.0.0.1:7392";
       }
     }
     {
+      if (process.env.TEST_SITE) {
+        console.log("Public site checks passed");
+        return;
+      }
       await go("http://127.0.0.1:7393/ru/storage/");
       await click("button.search");
       await p.locator("dialog input").fill("PULSE_DB");
