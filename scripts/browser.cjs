@@ -69,7 +69,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await click("button[data-copy]");
     a.equal(
       await p.evaluate(() => navigator.clipboard.readText()),
-      "cargo run --release --locked",
+      "cargo run --release --locked --manifest-path desktop/Cargo.toml",
     );
     await p.keyboard.press("Control+k");
     await p.locator("dialog input").fill("observeStorage");

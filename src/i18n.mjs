@@ -12,9 +12,9 @@ export const labels = {
   dark: tr("Dark", "Тёмная", "Dunkel"),
   light: tr("Light", "Светлая", "Hell"),
   top: tr(
-    "Local inspector for React Native",
-    "Локальный инспектор React Native",
-    "Lokaler Inspektor für React Native",
+    "Desktop inspector for React Native",
+    "Десктопный инспектор React Native",
+    "Desktop-Inspektor für React Native",
   ),
   headline: tr(
     "Compare two builds",
@@ -30,9 +30,9 @@ export const labels = {
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
   connect: tr("Connect an app", "Подключить приложение", "App verbinden"),
   note: tr(
-    "No account required. Data stays on your computer.",
-    "Без регистрации. Данные остаются на вашем компьютере.",
-    "Ohne Konto. Die Daten bleiben auf deinem Rechner.",
+    "Dedicated window. Standalone CLI. Data stays on your computer.",
+    "Своё окно и отдельный CLI. Данные остаются на компьютере.",
+    "Eigenes Fenster und separate CLI. Die Daten bleiben auf deinem Rechner.",
   ),
   demo: tr("Demo data", "Демоданные", "Demodaten"),
   result: tr(
@@ -88,9 +88,9 @@ export const labels = {
   ),
   example: tr("Show example", "Смотреть пример", "Beispiel ansehen"),
   bundled: tr(
-    "Latest stable release. macOS 12+ requires Apple silicon or Intel. The Mac app is not notarized. Portable Mac ZIPs and checksums are on GitHub.",
-    "Последняя стабильная версия. Для Mac нужна macOS 12 или новее. Приложение не проходило нотариализацию Apple. ZIP для Mac и контрольные суммы доступны на GitHub.",
-    "Aktuelle stabile Version. Für Mac ab macOS 12. Die Mac-App ist nicht von Apple notarisiert. Portable ZIPs für Mac und Prüfsummen findest du auf GitHub.",
+    "Tauri 2 desktop app and CLI. Requires macOS 12+, WebView2 on Windows or WebKitGTK 4.1 on Linux. Mac builds are not notarized. Checksums are on GitHub.",
+    "Приложение на Tauri 2 и CLI. Нужны macOS 12+, WebView2 на Windows или WebKitGTK 4.1 на Linux. Сборки для Mac без нотариализации. Контрольные суммы на GitHub.",
+    "Desktop-App mit Tauri 2 und CLI. Benötigt macOS 12+, WebView2 unter Windows oder WebKitGTK 4.1 unter Linux. Mac-Builds sind nicht notarisiert. Prüfsummen auf GitHub.",
   ),
   contrast: tr("Change", "Изменение", "Änderung"),
   noPage: tr("Page not found", "Страница не найдена", "Seite nicht gefunden"),
