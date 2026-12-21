@@ -1,0 +1,226 @@
+export const languages = { en: "English", ru: "Русский", de: "Deutsch" };
+export const tr = (en, ru, de) => ({ en, ru, de });
+export const labels = {
+  skip: tr("Skip to content", "К содержанию", "Zum Inhalt"),
+  docs: tr("Docs", "Документация", "Dokumentation"),
+  about: tr("Overview", "О продукте", "Überblick"),
+  features: tr("Features", "Возможности", "Funktionen"),
+  privacy: tr("Privacy", "Приватность", "Datenschutz"),
+  theme: tr("Theme", "Тема", "Design"),
+  language: tr("Language", "Язык", "Sprache"),
+  auto: tr("System", "Авто", "System"),
+  dark: tr("Dark", "Тёмная", "Dunkel"),
+  light: tr("Light", "Светлая", "Hell"),
+  top: tr(
+    "Local inspector for React Native",
+    "Локальный инспектор React Native",
+    "Lokaler Inspektor für React Native",
+  ),
+  headline: tr(
+    "Compare two builds",
+    "Сравните две сборки",
+    "Zwei Builds vergleichen",
+  ),
+  intro: tr(
+    "See how startup, memory, FPS and screen times changed. Trace a slowdown to a component, a request or a store update.",
+    "Сравните время запуска, память, FPS и скорость открытия экранов. Проверьте, какой компонент, запрос или действие в сторе связаны с задержкой.",
+    "Vergleiche Startzeit, Speicher, FPS und Ladezeiten. Verfolge Verzögerungen bis zur Komponente, zur Anfrage oder zur Änderung im Store.",
+  ),
+  cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
+  download: tr("Download for Mac", "Скачать для Mac", "Für Mac laden"),
+  connect: tr("Connect an app", "Подключить приложение", "App verbinden"),
+  note: tr(
+    "No account required. Data stays on your computer.",
+    "Без регистрации. Данные остаются на вашем компьютере.",
+    "Ohne Konto. Die Daten bleiben auf deinem Rechner.",
+  ),
+  demo: tr("Demo data", "Демоданные", "Demodaten"),
+  result: tr(
+    "How to compare builds",
+    "Как сравнить сборки",
+    "So vergleichst du Builds",
+  ),
+  memory: tr("Memory", "Память", "Speicher"),
+  screens: tr("Screens", "Экраны", "Ansichten"),
+  start: tr("Startup", "Запуск", "Startzeit"),
+  ms: tr("ms", "мс", "ms"),
+  next: tr("Next", "Далее", "Weiter"),
+  prev: tr("Previous", "Назад", "Zurück"),
+  copy: tr("Copy", "Копировать", "Kopieren"),
+  copied: tr("Copied", "Скопировано", "Kopiert"),
+  manually: tr(
+    "Select and copy",
+    "Выделите и скопируйте",
+    "Markieren und kopieren",
+  ),
+  search: tr(
+    "Search the docs",
+    "Поиск по документации",
+    "Dokumentation durchsuchen",
+  ),
+  empty: tr(
+    "No results. Try a method name.",
+    "Ничего не найдено. Попробуйте имя метода.",
+    "Keine Treffer. Versuche einen Methodennamen.",
+  ),
+  close: tr("Close", "Закрыть", "Schließen"),
+  menu: tr("Menu", "Разделы", "Menü"),
+  toc: tr("On this page", "На этой странице", "Auf dieser Seite"),
+  more: tr("See also", "По теме", "Siehe auch"),
+  g0: tr("Getting started", "Начало работы", "Erste Schritte"),
+  g1: tr("Inspect your app", "Диагностика", "Diagnose"),
+  g2: tr("Developer tools", "Разработчикам", "Entwicklerwerkzeuge"),
+  ai: tr("For AI assistants", "Для ИИ-агентов", "Für KI-Assistenten"),
+  full: tr(
+    "All guides in one file",
+    "Все статьи одним файлом",
+    "Alle Anleitungen in einer Datei",
+  ),
+  title2: tr(
+    "Two libraries, one history",
+    "Две библиотеки в одной истории",
+    "Zwei Bibliotheken, ein Verlauf",
+  ),
+  text2: tr(
+    "Give each store a name. Filter reads and writes by library and jump to the exact moment in the timeline.",
+    "Задайте имя каждому хранилищу. Отфильтруйте чтения и записи по библиотеке и откройте нужный момент на шкале событий.",
+    "Benenne jeden Speicher. Filtere Lese- und Schreibvorgänge nach Bibliothek und öffne den passenden Moment in der Zeitleiste.",
+  ),
+  example: tr("Show example", "Смотреть пример", "Beispiel ansehen"),
+  bundled: tr(
+    "Download includes the inspector, agent and examples for macOS on Apple silicon.",
+    "В архиве для macOS на Apple silicon лежат инспектор, агент и примеры.",
+    "Das Archiv für macOS mit Apple-Chip enthält Inspektor, Agent und Beispiele.",
+  ),
+  contrast: tr("Change", "Изменение", "Änderung"),
+  noPage: tr("Page not found", "Страница не найдена", "Seite nicht gefunden"),
+  groups: tr("Chapters", "Разделы", "Kapitel"),
+  all: tr("All topics", "Все разделы", "Alle Themen"),
+};
+export function localize(lang) {
+  return Object.fromEntries(
+    Object.entries(labels).map(([k, v]) => [k, v[lang]]),
+  );
+}
+export const features = [
+  [
+    "compare",
+    "M3 19V5m0 14h18M7 15l4-4 3 2 6-7m-4 0h4v4",
+    tr("Build comparison", "Сравнение сборок", "Build-Vergleich"),
+    tr(
+      "Compare two runs or whole series.",
+      "Сравните два запуска или две серии.",
+      "Einzelne Läufe oder ganze Messreihen.",
+    ),
+  ],
+  [
+    "timeline",
+    "M2 12h5l3-9 4 18 3-9h5",
+    tr("Timeline and insights", "Шкала событий", "Zeitachse und Hinweise"),
+    tr(
+      "Jump from a warning to the event.",
+      "Перейдите от подсказки к событию.",
+      "Vom Hinweis direkt zum Ereignis.",
+    ),
+  ],
+  [
+    "renders",
+    "M21 11a9 9 0 0 0-16-5l-2 2m0-5v5h5m-5 5a9 9 0 0 0 16 5l2-2m0 5v-5h-5",
+    tr("React renders", "Рендеры React", "React-Renderings"),
+    tr(
+      "Inspect commits, props and hooks.",
+      "Изучите коммиты, props и хуки.",
+      "Commits, Props und Hooks untersuchen.",
+    ),
+  ],
+  [
+    "memory",
+    "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+    tr("Memory and FPS", "Память и FPS", "Speicher und FPS"),
+    tr(
+      "Spot heap growth and JS stalls.",
+      "Найдите рост памяти и паузы JS.",
+      "Speicherwachstum und JS-Pausen finden.",
+    ),
+  ],
+  [
+    "network",
+    "M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4",
+    tr("Network", "Сеть", "Netzwerk"),
+    tr(
+      "Compare responses and export HAR.",
+      "Сравните ответы и выгрузите HAR.",
+      "Antworten vergleichen und HAR exportieren.",
+    ),
+  ],
+  [
+    "state",
+    "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+    tr("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
+    tr(
+      "Connect eight built-in adapters.",
+      "Подключите нужные из восьми адаптеров.",
+      "Acht integrierte Adapter zur Auswahl.",
+    ),
+  ],
+  [
+    "storage",
+    "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
+    tr("Storage", "Хранилища", "Datenspeicher"),
+    tr(
+      "Filter operations by library.",
+      "Отберите операции одной библиотеки.",
+      "Vorgänge nach Bibliothek filtern.",
+    ),
+  ],
+  [
+    "secure",
+    "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
+    tr("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
+    tr(
+      "Read metadata on demand.",
+      "Посмотрите метаданные по запросу.",
+      "Metadaten bei Bedarf anzeigen.",
+    ),
+  ],
+  [
+    "profile",
+    "M4 20v-6h5v6m0 0V4h6v16m0 0v-9h5v9M2 20h20",
+    tr("Crashes and CPU", "Сбои и CPU", "Abstürze und CPU"),
+    tr(
+      "Explore Hermes profiles and crash logs.",
+      "Откройте профиль Hermes и отчёт о сбое.",
+      "Hermes-Profile und Absturzberichte öffnen.",
+    ),
+  ],
+  [
+    "automation",
+    "M3 4h18v16H3zM7 9l3 3-3 3m6 0h4",
+    tr("Scenarios and CI", "Сценарии и CI", "Szenarien und CI"),
+    tr(
+      "Test regressions against budgets.",
+      "Проверьте регрессии по порогам.",
+      "Grenzwerte in der CI prüfen.",
+    ),
+  ],
+  [
+    "plugins",
+    "M8 3v6m8-6v6M5 9h14v3a7 7 0 1 1-14 0zM12 19v3",
+    tr("Plugins and API", "Плагины и API", "Plugins und API"),
+    tr(
+      "Add metrics with JS, HTTP or WASM.",
+      "Добавьте метрики через JS, HTTP и WASM.",
+      "Mit JS, HTTP oder WASM erweitern.",
+    ),
+  ],
+  [
+    "mcp",
+    "M8 5H5v14h3m8-14h3v14h-3M8 12h8m-4-4v8",
+    tr("Local MCP", "Локальный MCP", "Lokales MCP"),
+    tr(
+      "Query recordings from your editor.",
+      "Изучайте записи прямо в редакторе.",
+      "Messungen im Editor abrufen.",
+    ),
+  ],
+];

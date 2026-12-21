@@ -1,0 +1,59 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+export const asset = "Pulse-RN-macOS-arm64.zip";
+export function releaseURL(repo) {
+  if (
+    !/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9._-]{1,100}$/.test(repo) ||
+    [".", ".."].includes(repo.split("/")[1])
+  )
+    throw Error("Expected RELEASE_REPO=owner/repo");
+  return `https://github.com/${repo}/releases/latest/download/${asset}`;
+}
+function origin(value) {
+  const u = new URL(value);
+  if (
+    !(
+      u.protocol === "https:" ||
+      (u.protocol === "http:" &&
+        ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname))
+    ) ||
+    u.username ||
+    u.password ||
+    u.pathname !== "/" ||
+    u.search ||
+    u.hash
+  )
+    throw Error("Use an HTTPS origin or a loopback origin without a path");
+  return u.origin;
+}
+export const site = origin(process.env.SITE_URL || "http://127.0.0.1:7392");
+export const docs = process.env.DOCS_URL ? origin(process.env.DOCS_URL) : "";
+if (docs === site) throw Error("For a single host omit DOCS_URL.");
+export const localFile = resolve(
+  process.env.LOCAL_ZIP || "../ReactNativePerformanceInspector/dist/" + asset,
+);
+const repo = process.env.RELEASE_REPO;
+export const download = repo
+  ? releaseURL(repo)
+  : process.env.LOCAL_ZIP || (!process.env.SITE_URL && existsSync(localFile))
+    ? "/downloads/" + asset
+    : "";
+if (download.startsWith("/") && !existsSync(localFile))
+  throw Error("Missing local ZIP");
+export const prefix = (lang) => (lang === "en" ? "/" : "/" + lang + "/");
+export function context(standalone) {
+  const target = standalone ? "dist-docs" : "dist";
+  const base = standalone ? docs || "http://127.0.0.1:7393" : site;
+  const docBase = docs || (standalone ? base : site);
+  const home = (lang) => (standalone ? site : "") + prefix(lang);
+  const doc = (lang, slug = "") =>
+    (!standalone && docs ? docs : "") +
+    prefix(lang) +
+    (standalone || docs ? "" : "docs/") +
+    (slug ? slug + "/" : "");
+  const path = (lang, slug) =>
+    slug === null
+      ? prefix(lang)
+      : prefix(lang) + (standalone ? "" : "docs/") + (slug ? slug + "/" : "");
+  return { target, standalone, base, home, doc, docBase, path };
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pulse-rn-docs",
+  "type": "module",
+  "private": true,
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "site:dev": "npm run dev",
+    "site:build": "node scripts/build.mjs",
+    "docs:build": "node scripts/build.mjs --docs",
+    "build": "npm run site:build && npm run docs:build",
+    "docs:check": "node scripts/check.mjs",
+    "test": "npm run build && npm run docs:check",
+    "preview": "node scripts/serve.mjs",
+    "preview:docs": "node scripts/serve.mjs --docs"
+  }
+}

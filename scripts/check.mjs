@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import {
+  asset,
+  context,
+  docs,
+  download,
+  prefix,
+  releaseURL,
+} from "../src/config.mjs";
+import { guides } from "../src/guides.mjs";
+import { features, languages, labels } from "../src/i18n.mjs";
+const main = context(false),
+  separate = context(true);
+const langs = Object.keys(languages);
+const read = (target, path) => readFileSync(join(target, path), "utf8");
+function check(original, ctx, source) {
+  const u = new URL(original, new URL(source, ctx.base));
+  if (
+    download &&
+    original === download &&
+    original.startsWith("https://github.com/")
+  )
+    return;
+  const target =
+    u.origin === main.base
+      ? main.target
+      : u.origin === separate.base
+        ? separate.target
+        : null;
+  assert.ok(target, original);
+  const file = u.pathname.endsWith("/")
+    ? u.pathname + "index.html"
+    : u.pathname;
+  assert.ok(statSync(join(target, file)).size > 0, file);
+  if (u.hash)
+    assert.ok(
+      read(target, file).includes('id="' + u.hash.slice(1) + '"'),
+      source + " → " + original,
+    );
+}
+const translated = (obj) =>
+  langs.forEach((l) =>
+    assert.ok(typeof obj[l] === "string" && obj[l].trim(), JSON.stringify(obj)),
+  );
+for (const item of Object.values(labels)) translated(item);
+for (const [, , name, description] of features) {
+  translated(name);
+  translated(description);
+}
+assert.equal(guides.length, new Set(guides.map((g) => g.slug)).size);
+for (const g of guides) {
+  translated(g.title);
+  translated(g.lead);
+  assert.equal(g.sections.length, new Set(g.sections.map((x) => x.id)).size);
+  for (const x of g.sections) {
+    translated(x.title);
+    x.body.forEach((b) => {
+      if (!b.syntax) translated(b);
+      else if (b.syntax === "json") JSON.parse(b.source);
+    });
+  }
+}
+assert.equal(
+  releaseURL("owner/project"),
+  "https://github.com/owner/project/releases/latest/download/" + asset,
+);
+for (const bad of [
+  "",
+  "../secrets",
+  "user/a/b",
+  "user/..",
+  "owner/r?x",
+  "<user>/app",
+  "https://github.com/user/repo",
+])
+  assert.throws(() => releaseURL(bad));
+let n = 0;
+for (const ctx of [main, separate]) {
+  const { standalone, target } = ctx;
+  for (const lang of langs) {
+    const root = prefix(lang);
+    const search = JSON.parse(read(target, root + "search.json"));
+    assert.ok(search.some((row) => row.text.includes("observeStorage")));
+    for (const item of search) check(item.href, ctx, root);
+    const llms = read(target, root + "llms.txt");
+    for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
+    assert.ok(read(target, root + "llms-full.txt").includes("pulse-rn-agent"));
+    for (const g of standalone ? guides : [null, ...guides]) {
+      const path = ctx.path(lang, g?.slug ?? null);
+      const page = read(target, path + "index.html");
+      assert.ok(page.includes('<html lang="' + lang + '">'));
+      assert.equal((page.match(/<h1>/g) || []).length, 1);
+      assert.ok(!page.includes(">undefined</"));
+      if ((!g || !g.slug) && download)
+        assert.ok(page.includes('href="' + download + '"'));
+      const canonical = new URL(
+        g ? ctx.doc(lang, g.slug) : ctx.home(lang),
+        ctx.base,
+      ).href;
+      assert.ok(page.includes('rel="canonical" href="' + canonical + '"'));
+      if (!docs || !g || standalone)
+        assert.ok(
+          read(target, "sitemap.xml").includes("<loc>" + canonical + "</loc>"),
+        );
+      for (const l of langs) {
+        const alt = new URL(g ? ctx.doc(l, g.slug) : ctx.home(l), ctx.base)
+          .href;
+        assert.ok(page.includes('hreflang="' + l + '" href="' + alt + '"'));
+      }
+      for (const m of page.matchAll(/(?:href|src)="([^"]+)"/g))
+        check(m[1], ctx, path);
+      n++;
+    }
+  }
+}
+console.log(
+  n,
+  "pages validated · links, headings, downloads, translations, search, Markdown and sitemap",
+);

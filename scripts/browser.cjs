@@ -1,0 +1,121 @@
+const { chromium } = require("playwright-core");
+const a = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const base = "http://127.0.0.1:7392";
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const ctx = await browser.newContext({
+    locale: "en",
+    colorScheme: "light",
+    viewport: { width: 1440, height: 910 },
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  const p = await ctx.newPage();
+  const shot = (name, fullPage = false) =>
+    process.env.SCREENSHOTS
+      ? p.screenshot({
+          path: process.env.SCREENSHOTS + "/web-" + name + ".png",
+          fullPage,
+        })
+      : undefined;
+  const click = (s) => p.locator(s).first().click();
+  const go = async (url) => {
+    const r = await p.goto(url);
+    a.equal(r.status(), 200);
+    a.ok(await p.locator("h1").isVisible());
+  };
+  const width = async (n) => p.setViewportSize({ width: n, height: 860 });
+  const fit = async () =>
+    a.equal(
+      await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+      false,
+      p.url(),
+    );
+  p.setDefaultTimeout(4000);
+  p.on("pageerror", (err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+  try {
+    await go(base + "/ru/");
+    await shot("home", true);
+    await click("[aria-controls=plot-1]");
+    a.ok(await p.locator("#plot-1").isVisible());
+    await click("[aria-controls=plot-2]");
+    a.match(await p.locator("#plot-2").innerText(), /218/);
+    if (
+      (await p.locator(".download").count()) &&
+      (await p.locator(".download").getAttribute("href")).startsWith("/")
+    ) {
+      const promise = p.waitForEvent("download");
+      await click(".download");
+      const file = await promise;
+      a.equal(file.suggestedFilename(), "Pulse-RN-macOS-arm64.zip");
+      a.deepEqual(
+        await fs.readFile(await file.path()),
+        await fs.readFile("dist/downloads/Pulse-RN-macOS-arm64.zip"),
+      );
+      console.log("download bytes OK");
+    }
+    await click(".primary");
+    await shot("docs");
+    await click("button[data-copy]");
+    a.equal(
+      await p.evaluate(() => navigator.clipboard.readText()),
+      "cargo run --release --locked",
+    );
+    await p.keyboard.press("Control+k");
+    await p.locator("dialog input").fill("observeStorage");
+    await p.locator("#results a").first().waitFor();
+    await p.keyboard.press("Enter");
+    await p.waitForURL(/storage\/#two/);
+    await click("summary[aria-label]");
+    await click("a[data-locale=de]");
+    await p.waitForURL(/de\/docs\/storage\/#two/);
+    await p.selectOption("#theme", "dark");
+    await shot("dark");
+    await p.selectOption("#theme", "light");
+    await width(390);
+    await go(base + "/ru/");
+    await shot("mobile");
+    await click(".primary");
+    await shot("mobile-doc");
+    await click("#menu");
+    await click('#chapters a[href$="/state/"]');
+    await p.waitForURL(/state\//);
+    console.log("chart, code copy, search, language, mobile nav OK");
+    for (const locale of ["", "de/", "ru/"]) {
+      for (const slug of [
+        "",
+        "docs/",
+        "docs/storage/",
+        "docs/automation/",
+        "docs/compare/",
+        "docs/memory/",
+        "docs/secure/",
+        "docs/mcp/",
+      ]) {
+        await go(base + "/" + locale + slug);
+        for (const n of [320, 390, 768, 910, 1150, 1440]) {
+          await width(n);
+          await fit();
+        }
+      }
+    }
+    {
+      await go("http://127.0.0.1:7393/ru/storage/");
+      await click("button.search");
+      await p.locator("dialog input").fill("PULSE_DB");
+      await p.locator("#results a").first().click();
+      a.ok(p.url().includes("7393/ru/"));
+      await click(".bar .brand");
+      a.equal(p.url(), base + "/ru/");
+    }
+    console.log("all viewport checks passed");
+  } catch (e) {
+    await shot("error");
+    throw e;
+  } finally {
+    await browser.close();
+  }
+})();

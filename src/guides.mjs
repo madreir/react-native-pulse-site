@@ -1,0 +1,702 @@
+import { tr as t } from "./i18n.mjs";
+const guide = (slug, group, title, lead, related, ...sections) => ({
+  slug,
+  group,
+  title,
+  lead,
+  related,
+  sections,
+});
+const section = (id, title, ...body) => ({ id, title, body });
+const code = (syntax, source) => ({ syntax, source });
+const shell = (source) => code("sh", source);
+const js = (source) => code("ts", source);
+export const guides = [
+  guide(
+    "",
+    0,
+    t("Quick start", "Быстрый старт", "Schnellstart"),
+    t(
+      "Open the built-in demo, then connect a development build. The JavaScript agent has no runtime dependencies.",
+      "Откройте демо, затем подключите отладочную сборку. У JS-агента нет внешних зависимостей.",
+      "Öffne die Demo und verbinde anschließend einen Entwicklungsbuild. Der JavaScript-Agent hat keine Laufzeitabhängigkeiten.",
+    ),
+    ["agent", "compare", "storage"],
+    section(
+      "launch",
+      t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
+      t(
+        "On a Mac with Apple silicon, unzip the archive into a writable folder and open `Pulse.command`. Keep the terminal open. For a source checkout, run the command below with Rust and Cargo.",
+        "На Mac с Apple silicon распакуйте архив в доступную для записи папку и откройте `Pulse.command`. Оставьте терминал открытым. Если у вас исходники, выполните команду ниже с установленными Rust и Cargo.",
+        "Entpacke das Archiv auf einem Mac mit Apple-Chip in einen beschreibbaren Ordner. Öffne `Pulse.command` und lasse das Terminal geöffnet. Für den Quellcode brauchst du Rust und Cargo.",
+      ),
+      shell("cargo run --release --locked"),
+      t(
+        "Open `http://127.0.0.1:7391`. In Compare, look for Cart. Build B starts faster, but Cart takes 24 ms longer to open.",
+        "Откройте `http://127.0.0.1:7391`. В Compare найдите Cart. В демо сборка B запускается быстрее, но корзина открывается на 24 мс дольше.",
+        "Öffne `http://127.0.0.1:7391` und suche in Compare nach Cart. Build B startet in der Demo schneller, doch der Warenkorb braucht 24 ms länger.",
+      ),
+    ),
+    section(
+      "install",
+      t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
+      t(
+        "From the React Native project root, replace the path with your extracted folder. The same agent folder is in the source tree. No pod or Gradle changes are needed for this step.",
+        "В корне RN-приложения подставьте путь к распакованной папке. Такой же каталог agent есть в исходниках. Для этого шага не нужны изменения в Podfile и Gradle.",
+        "Führe den Befehl im React-Native-Projekt mit deinem entpackten Pfad aus. Der Quellcode enthält denselben Ordner agent. Podfile und Gradle bleiben unverändert.",
+      ),
+      shell('npm install -D --install-links "/path/to/Pulse RN/agent"'),
+    ),
+    section(
+      "device",
+      t(
+        "3. Connect a device",
+        "3. Подключите устройство",
+        "3. Gerät verbinden",
+      ),
+      t(
+        "The iOS Simulator can use the default address. For Android, run the following command with ADB connected. A physical iPhone needs a separate tunnel to the computer’s loopback interface.",
+        "Для iOS Simulator оставьте адрес по умолчанию. На Android с подключённым ADB выполните команду ниже. Для физического iPhone нужен отдельный туннель к локальному адресу компьютера.",
+        "Der iOS-Simulator verwendet die Standardadresse. Führe für Android mit verbundenem ADB den folgenden Befehl aus. Ein echtes iPhone braucht einen eigenen Tunnel zur Loopback-Adresse des Rechners.",
+      ),
+      shell("adb reverse tcp:7391 tcp:7391"),
+    ),
+    section(
+      "start",
+      t("4. Record a session", "4. Запишите сессию", "4. Sitzung aufzeichnen"),
+      t(
+        "Create `inspector.ts` next to the entry file. Use a short build label and the actual device name.",
+        "Создайте `inspector.ts` рядом с точкой входа. Укажите метку сборки и название устройства.",
+        "Lege neben dem Einstiegspunkt `inspector.ts` an. Trage Build und Gerätenamen ein.",
+      ),
+      js(`export const pulse: import('pulse-rn-agent').Agent | undefined = __DEV__
+  ? require('pulse-rn-agent').start({
+      mode: 'light',
+      build: 'v1',
+      device: 'Pixel 8',
+    })
+  : undefined`),
+      t(
+        "Place `import './inspector'` first in the entry file. Restart the app completely. Look for v1 in Sessions after the first batch. Use test data only.",
+        "Добавьте `import './inspector'` первым импортом в точку входа. Полностью перезапустите приложение. После первой отправки в Sessions появится v1. Используйте тестовые данные.",
+        "Setze `import './inspector'` an den Anfang der Einstiegsdatei. Starte die App vollständig neu. Nach der ersten Übertragung erscheint v1 in Sessions. Verwende Testdaten.",
+      ),
+    ),
+  ),
+  guide(
+    "agent",
+    0,
+    t("Agent settings", "Настройки агента", "Agent einrichten"),
+    t(
+      "Start once before registering the root component. Import the same pulse instance in every module.",
+      "Запустите агент один раз до регистрации корневого компонента. Во всех модулях импортируйте один и тот же pulse.",
+      "Starte den Agent einmal vor der Registrierung der Stammkomponente. Nutze überall dieselbe Instanz.",
+    ),
+    ["", "renders", "privacy"],
+    section(
+      "modes",
+      t("Recording modes", "Режимы записи", "Aufnahmemodi"),
+      t(
+        "`light` collects startup, available JS samples, request metadata and errors. It skips renders, bodies, state values and the JS delay timer. Turn on individual features as needed.",
+        "`light` собирает старт, доступные метрики JS, метаданные запросов и ошибки. Рендеры, тела сообщений, значения состояния и таймер задержек JS выключены. Включайте их по одному.",
+        "`light` zeichnet Start, verfügbare JS-Messwerte, Anfragemetadaten und Fehler auf. Renderings, Inhalte, Zustandswerte und der JS-Verzögerungstimer sind deaktiviert.",
+      ),
+      t(
+        "`inspect` is the default when mode is omitted. It also collects renders and payloads. `profile` adds prop reference analysis and checkpoints when screens close.",
+        "`inspect` используется при пропуске mode и включает рендеры и содержимое сообщений. `profile` дополнительно анализирует ссылки props и ставит контрольные точки при закрытии экранов.",
+        "Ohne mode gilt `inspect` mit Renderings und Inhalten. `profile` ergänzt die Prüfung von Prop-Referenzen und Messpunkte beim Schließen von Ansichten.",
+      ),
+      js(`const options = {
+  mode: 'light' as const,
+  renders: true,
+  include: (name: string) => name.startsWith('Cart'),
+  ignoreURL: (url: string) => url.includes('/login'),
+  interval: 1500,
+}`),
+    ),
+    section(
+      "events",
+      t("Limit collection", "Ограничение сбора", "Aufzeichnung begrenzen"),
+      t(
+        "Pass options into `start`. Disable `network`, `memory` or `errors` individually. `samples: false` skips startup, JS FPS and periodic heap samples. `filter(event)` can discard events. The queue holds 512 events. The usual flush interval is one second.",
+        "Передайте настройки в `start`. По отдельности отключаются `network`, `memory` и `errors`. `samples: false` убирает старт, JS FPS и периодические замеры heap. `filter(event)` позволяет пропускать события. Очередь вмещает 512 событий, обычный интервал отправки равен секунде.",
+        "Übergib die Optionen an `start`. Schalte `network`, `memory` oder `errors` einzeln ab. `samples: false` überspringt Start, JS-FPS und periodische Heap-Messungen. `filter(event)` verwirft Ereignisse. Die Warteschlange fasst 512 Ereignisse und wird normalerweise jede Sekunde geleert.",
+      ),
+    ),
+    section(
+      "stop",
+      t(
+        "Stop or change settings",
+        "Остановка и смена настроек",
+        "Anhalten und ändern",
+      ),
+      t(
+        "`await pulse?.flush()` sends pending events. `await pulse?.stop()` also removes listeners. A second start reuses the active agent. Restart the app to change build labels or modes. Connect app in the inspector also offers a standalone JS file and types.",
+        "`await pulse?.flush()` отправляет очередь. `await pulse?.stop()` также снимает подписки. Повторный start возвращает работающий агент. Для смены режима или сборки перезапустите приложение. В Connect app можно скачать отдельный JS-файл и типы.",
+        "`await pulse?.flush()` sendet wartende Ereignisse. `await pulse?.stop()` entfernt auch Listener. Ein erneuter Start verwendet den aktiven Agent. Starte die App für andere Modi oder Builds neu. Connect app bietet auch eine einzelne JS-Datei mit Typen.",
+      ),
+    ),
+  ),
+  guide(
+    "compare",
+    0,
+    t("Compare builds", "Сравнение сборок", "Builds vergleichen"),
+    t(
+      "Use the same device, scenario, data and recording options. Change only the build label and the code under test.",
+      "Сохраните устройство, сценарий, данные и настройки записи. Меняйте только проверяемый код и метку сборки.",
+      "Halte Gerät, Ablauf, Daten und Einstellungen konstant. Ändere nur den getesteten Code und die Build-Kennung.",
+    ),
+    ["memory", "automation", "timeline"],
+    section(
+      "pair",
+      t("Choose A and B", "Выбор A и B", "A und B auswählen"),
+      t(
+        "Restart each build fully. Choose A as the baseline and B as the candidate in Sessions. Compare shows the change from A to B. Lower time and memory are better. Higher FPS is better. A dash means no sample.",
+        "Полностью перезапустите каждую сборку. В Sessions выберите исходную A и проверяемую B. В Compare показано изменение B относительно A. Меньше времени и памяти лучше, для FPS лучше больше. Прочерк означает отсутствие замера.",
+        "Starte jeden Build neu. Wähle in Sessions A als Basis und B als Kandidaten. Compare zeigt die Änderung von A zu B. Weniger Zeit und Speicher sowie höhere FPS sind besser. Ein Strich steht für fehlende Werte.",
+      ),
+    ),
+    section(
+      "screens",
+      t("Time a screen", "Открытие экрана", "Ansicht messen"),
+      t(
+        "For React Navigation Stack, pass the listeners below. If you have listeners already, combine them. The agent measures transitionStart to transitionEnd when opening.",
+        "Для Stack в React Navigation добавьте слушатели. Если свои уже есть, объедините обработчики. Агент измерит открытие от transitionStart до transitionEnd.",
+        "Übergib für React Navigation Stack diese Listener. Führe vorhandene Handler zusammen. Der Agent misst das Öffnen von transitionStart bis transitionEnd.",
+      ),
+      code(
+        "tsx",
+        "<Stack.Navigator screenListeners={pulse?.screenListeners}>\n  {/* screens */}\n</Stack.Navigator>",
+      ),
+      t(
+        "For data readiness, start the timer at navigation and call the returned function once content is visible.",
+        "Для времени до данных запустите таймер при переходе и вызовите полученную функцию при появлении контента.",
+        "Starte die Messung beim Navigieren und rufe die Funktion auf, sobald die Inhalte sichtbar sind.",
+      ),
+      js("const ready = pulse?.startScreen('Cart / data')\n// …\nready?.()"),
+    ),
+    section(
+      "series",
+      t("Repeat the test", "Повторные прогоны", "Test wiederholen"),
+      t(
+        "Sessions → Compare all runs groups up to 100 sessions per build, device and source. Inspect median and p95. Export report saves the comparison. Use the separate series files for CI.",
+        "Sessions → Compare all runs собирает до 100 сессий на сочетание сборки, устройства и источника. Проверьте медиану и p95. Export report сохраняет сравнение. Для CI выгрузите отдельные файлы серий.",
+        "Sessions → Compare all runs gruppiert bis zu 100 Sitzungen je Build, Gerät und Quelle. Prüfe Median und p95. Export report speichert den Vergleich. Für CI brauchst du die getrennten Messreihen.",
+      ),
+    ),
+  ),
+  guide(
+    "timeline",
+    1,
+    t("Timeline and insights", "Шкала и подсказки", "Zeitachse und Hinweise"),
+    t(
+      "Start with Insights. Pick one slowdown and inspect its surroundings.",
+      "Начните с Insights. Выберите одно замедление и проверьте, что происходило рядом.",
+      "Öffne Insights und untersuche die Ereignisse um eine Verzögerung.",
+    ),
+    ["renders", "state", "network"],
+    section(
+      "rules",
+      t("Read the evidence", "Как читать подсказки", "Hinweise prüfen"),
+      t(
+        "Look for repeated GET or HEAD requests, screens taking at least 500 ms, JS stalls, repeated errors and render bursts. Results are based on retained events.",
+        "Проверьте повторные GET или HEAD, открытие экранов от 500 мс, задержки JS, повторяющиеся ошибки и частые рендеры. Анализ использует сохранившиеся события.",
+        "Prüfe wiederholte GET- oder HEAD-Anfragen, Ansichten ab 500 ms, JS-Pausen, wiederkehrende Fehler und häufige Renderings. Grundlage sind die noch gespeicherten Ereignisse.",
+      ),
+    ),
+    section(
+      "filter",
+      t("Narrow the time range", "Фильтр по времени", "Zeitraum eingrenzen"),
+      t(
+        "Click a timestamp. Filter Timeline by event type and milliseconds since the session started. Add a marker before an action to find it again.",
+        "Нажмите на время события. В Timeline задайте тип и интервал в миллисекундах от начала сессии. Поставьте метку перед действием, чтобы быстро найти его.",
+        "Klicke auf eine Zeitmarke. Filtere die Timeline nach Ereignistyp und Millisekunden seit Sitzungsbeginn. Markiere wichtige Aktionen im Code.",
+      ),
+      js("pulse?.mark('Checkout / tap')"),
+    ),
+  ),
+  guide(
+    "renders",
+    1,
+    t("Component renders", "Рендеры компонентов", "Komponenten-Renderings"),
+    t(
+      "Use inspect or enable renders in light mode. The agent reads completed React commits through the DevTools hook.",
+      "Выберите inspect или включите renders в light. Агент анализирует завершённые React-коммиты через DevTools hook.",
+      "Nutze inspect oder aktiviere renders in light. Der Agent liest abgeschlossene React-Commits über den DevTools-Hook.",
+    ),
+    ["agent", "state", "profile"],
+    section(
+      "commit",
+      t("Find an update", "Поиск обновления", "Update finden"),
+      t(
+        "Open Re-renders and choose a component. Check mounts, updates, average, total and p95. Select a row to isolate an instance and commit. Check props, state, hooks, context, ref and parent.",
+        "Откройте Re-renders и выберите компонент. Проверьте монтирования, обновления, среднее, сумму и p95. Нажмите строку для конкретного экземпляра и коммита. Проверьте props, state, хуки, контекст, ref и родителя.",
+        "Wähle unter Re-renders eine Komponente. Prüfe Mounts, Updates, Mittelwert, Summe und p95. Eine Zeile zeigt Instanz und Commit. Prüfe Props, Zustand, Hooks, Kontext, Ref und Elternkomponente.",
+      ),
+    ),
+    section(
+      "detail",
+      t("Check references", "Проверка ссылок", "Referenzen prüfen"),
+      js(
+        "const options = {\n  mode: 'profile' as const,\n  profileComponent: (name: string) => name === 'CartItem',\n}",
+      ),
+      t(
+        "Pass these options to start. A new reference with similar values can point to avoidable work. Duration includes children. Self time is estimated. Missing profiling fields or an unavailable hook limit the details. Nearby events suggest where to investigate.",
+        "Передайте настройки в start. Новая ссылка с похожими значениями может объяснить лишнюю работу. Длительность включает дочерние элементы, собственное время оценочное. Детали зависят от хука и полей профилирования. Соседние события подсказывают, что проверить.",
+        "Übergib diese Optionen an start. Neue Referenzen mit ähnlichen Werten können unnötige Arbeit auslösen. Die Dauer enthält Kindkomponenten. Die Eigenzeit ist geschätzt. Details hängen vom Hook und den Profildaten ab. Zeitlich nahe Ereignisse liefern Hinweise.",
+      ),
+    ),
+  ),
+
+  guide(
+    "memory",
+    1,
+    t("Memory and FPS", "Память и FPS", "Speicher und FPS"),
+    t(
+      "JS and Android measure different things. Compare runs from the same source.",
+      "JS и Android измеряют разные показатели. Сравнивайте прогоны из одного источника.",
+      "JS und Android messen unterschiedliche Größen. Vergleiche Läufe aus derselben Quelle.",
+    ),
+    ["compare", "profile", "timeline"],
+    section(
+      "js",
+      t("JavaScript thread", "Поток JavaScript", "JavaScript-Thread"),
+      t(
+        "The agent samples requestAnimationFrame and JS heap when available. Startup uses rnStartupTiming or the time from agent start to the first JS frame. `thread: true` reports timer delays from 50 ms to under 5 s.",
+        "Агент замеряет requestAnimationFrame и доступный JS heap. Для старта берёт rnStartupTiming или время от включения агента до первого JS-кадра. `thread: true` отмечает задержки таймера от 50 мс до 5 с.",
+        "Der Agent misst requestAnimationFrame und, wenn verfügbar, den JS-Heap. Die Startzeit stammt aus rnStartupTiming oder reicht vom Agent-Start bis zum ersten JS-Frame. `thread: true` erfasst Timer-Verzögerungen ab 50 ms und unter 5 s.",
+      ),
+    ),
+    section(
+      "checkpoints",
+      t("Investigate retention", "Поиск утечек", "Speicherwachstum prüfen"),
+      t(
+        "Call release after the real cleanup. Repeat the same flow at least four times. Compare checkpoints in Memory & FPS. Sustained growth warrants a heap investigation.",
+        "Вызовите release после реальной отписки. Повторите один сценарий минимум четыре раза. В Memory & FPS сравните контрольные точки. При устойчивом росте стоит проверить heap.",
+        "Rufe release nach dem Abmelden auf. Wiederhole denselben Ablauf mindestens viermal. Vergleiche die Messpunkte in Memory & FPS. Anhaltendes Wachstum ist ein Grund für eine Heap-Analyse.",
+      ),
+      js(
+        "const release = pulse?.track('Cart subscription')\n// …\nrelease?.()\npulse?.checkpoint('After cart')",
+      ),
+    ),
+    section(
+      "android",
+      t("Android without JS", "Android без JS", "Android ohne JS"),
+      t(
+        "From the extracted folder, use ADB with an installed app. This command force-stops the process and discards unsaved work. It records launch time, process PSS, HWUI frame estimates and available deadline misses for 60 seconds.",
+        "В распакованной папке запустите команду для установленного приложения с ADB. Она принудительно остановит процесс. Несохранённые данные потеряются. За 60 секунд запишутся запуск, PSS процесса, оценка FPS по HWUI и доступные пропуски дедлайнов.",
+        "Nutze im entpackten Ordner ADB mit einer installierten App. Der Befehl beendet den Prozess und verwirft ungespeicherte Daten. Er erfasst Startzeit, Prozess-PSS, geschätzte HWUI-FPS und verfügbare Fristüberschreitungen für 60 Sekunden.",
+      ),
+      shell("./pulse-rn android com.example.shop v1 60"),
+    ),
+  ),
+  guide(
+    "network",
+    1,
+    t("Network and errors", "Сеть и ошибки", "Netzwerk und Fehler"),
+    t(
+      "Open Network for the request waterfall and endpoint statistics. Select a request to see details.",
+      "Откройте Network для диаграммы запросов и статистики адресов. Нажмите на запрос для подробностей.",
+      "Öffne Network für das Wasserfalldiagramm und die Endpunktstatistik. Klicke für Details auf eine Anfrage.",
+    ),
+    ["privacy", "profile", "timeline"],
+    section(
+      "request",
+      t("Inspect a response", "Анализ ответа", "Antwort untersuchen"),
+      t(
+        "Fetch and XHR expose method, URL, status, duration and available headers. `bodies: true` adds supported request and response bodies. GraphQL operation names help sort calls. Compare JSON across builds or export the loaded rows as HAR. Review copied cURL before running it.",
+        "Для fetch и XHR видны метод, URL, статус, время и доступные заголовки. `bodies: true` добавит поддерживаемые тела запросов и ответов. Для GraphQL доступны имена операций. Сравните JSON двух сборок или выгрузите загруженные строки в HAR. Проверяйте cURL перед исполнением.",
+        "Fetch und XHR liefern Methode, URL, Status, Dauer und verfügbare Header. `bodies: true` ergänzt unterstützte Anfrage- und Antwortinhalte. GraphQL-Operationsnamen helfen beim Zuordnen. Vergleiche JSON beider Builds oder exportiere geladene Zeilen als HAR. Prüfe cURL vor der Ausführung.",
+      ),
+      t(
+        "Native-only traffic, binary and large payloads may be missing. Enable `sockets: true` before opening a WebSocket to see sent and received messages.",
+        "Трафик из нативного кода, бинарные и большие тела могут отсутствовать. Для отправленных и полученных сообщений включите `sockets: true` до открытия WebSocket.",
+        "Rein nativer Verkehr, Binärdaten und große Inhalte können fehlen. Aktiviere `sockets: true` vor dem Öffnen eines WebSockets, um gesendete und empfangene Nachrichten zu sehen.",
+      ),
+    ),
+    section(
+      "mock",
+      t("Simulate an outage", "Имитация сбоя", "Ausfall simulieren"),
+      t(
+        "Pass `allowMocks: true` to start in a test build. Set one exact fetch method and URL in Network. Use status 0 for offline or add up to 30 seconds of latency. Changes and Remove mock take effect on the next successful batch.",
+        "В тестовой сборке передайте `allowMocks: true` в start. В Network задайте одну пару метода и точного URL для fetch. Статус 0 имитирует отсутствие сети, задержка до 30 секунд. Изменение и Remove mock применятся со следующей успешной отправкой событий.",
+        "Übergib `allowMocks: true` in einem Testbuild. Wähle in Network eine exakte Kombination aus fetch-Methode und URL. Status 0 simuliert fehlendes Netz, die Verzögerung beträgt bis zu 30 Sekunden. Änderungen und Remove mock greifen mit der nächsten erfolgreichen Übertragung.",
+      ),
+    ),
+    section(
+      "errors",
+      t("Catch exceptions", "Обработка исключений", "Ausnahmen erfassen"),
+      t(
+        "Errors groups console.error, available global exceptions, rejected promises and failed requests. Capture handled exceptions from a catch block or an Error Boundary. A process crash can interrupt delivery.",
+        "Errors группирует console.error, доступные глобальные исключения, отклонённые Promise и ошибки запросов. Из catch или Error Boundary передайте перехваченную ошибку вручную. При аварийном выходе отправка может прерваться.",
+        "Errors gruppiert console.error, verfügbare globale Ausnahmen, abgelehnte Promises und fehlgeschlagene Anfragen. Erfasse behandelte Fehler in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
+      ),
+      js("pulse?.captureError(error, 'Checkout')"),
+    ),
+  ),
+  guide(
+    "state",
+    1,
+    t("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
+    t(
+      "Attach adapters once to the stores your app already uses. Open State to inspect changes.",
+      "Один раз подключите адаптеры к существующим сторам. Откройте State для просмотра изменений.",
+      "Verbinde die Adapter einmal mit den vorhandenen Stores. Öffne State für die Änderungen.",
+    ),
+    ["renders", "storage", "plugins"],
+    section(
+      "instances",
+      t("Separate stores", "Разделение сторов", "Stores unterscheiden"),
+      js(
+        "const off = pulse?.scope('Checkout').zustand(useCheckout)\npulse?.scope('Catalog').query(queryClient)",
+      ),
+      t(
+        "Choose a label in All libraries. Even two Zustand stores can have separate scopes. Light mode keeps field names. Enable stateValues only on test data. Call `off?.()` to unsubscribe.",
+        "Выберите метку в All libraries. Даже двум сторам Zustand можно дать разные имена через scope. В light сохраняются названия полей. Включайте stateValues только на тестовых данных. Для отписки вызовите `off?.()`.",
+        "Wähle eine Bezeichnung in All libraries. Auch zwei Zustand-Stores erhalten eigene Namen per scope. Light zeichnet Feldnamen auf. Nutze stateValues nur mit Testdaten. `off?.()` beendet das Abonnement.",
+      ),
+    ),
+    section(
+      "adapters",
+      t("Available adapters", "Доступные адаптеры", "Verfügbare Adapter"),
+      t(
+        "Add Redux middleware in configureStore. Pick the other subscriptions you need after creating their store, query, actor or form.",
+        "Добавьте middleware Redux в configureStore. Из остальных подписок выберите нужные после создания стора, запроса, актора или формы.",
+        "Ergänze die Redux-Middleware in configureStore. Wähle die übrigen Abonnements nach dem Erstellen von Store, Abfrage, Actor oder Formular.",
+      ),
+      js(`middleware: getDefault => pulse
+  ? getDefault().concat(pulse.redux)
+  : getDefault()`),
+      js(`pulse?.zustand(useCart, 'Cart')
+pulse?.query(queryClient) // TanStack Query
+pulse?.mobx(spy) // MobX
+pulse?.jotai(store, cartAtom, 'Cart')
+pulse?.apollo(client, PRODUCTS_QUERY, variables)
+pulse?.xstate(actor)
+pulse?.form(form) // React Hook Form`),
+      t(
+        "State pairs a render with the nearest preceding action within 150 ms. Reproduce the change to verify causality.",
+        "State связывает обновление с ближайшим действием за предыдущие 150 мс. Для проверки причины воспроизведите изменение отдельно.",
+        "State ordnet ein Update der letzten Aktion innerhalb von 150 ms zu. Wiederhole die Änderung, um die Ursache zu prüfen.",
+      ),
+    ),
+  ),
+  guide(
+    "storage",
+    1,
+    t("Storage history", "История хранилищ", "Speicherverlauf"),
+    t(
+      "Name each library in your shared storage service. Calls through the returned objects appear in one session.",
+      "Дайте каждой библиотеке имя в общем сервисе хранилищ. Вызовы через возвращённые объекты попадут в одну сессию.",
+      "Benenne jede Bibliothek im gemeinsamen Speicherdienst. Aufrufe über die zurückgegebenen Objekte erscheinen in einer Sitzung.",
+    ),
+    ["secure", "state", "privacy"],
+    section(
+      "two",
+      t("Two libraries", "Две библиотеки", "Zwei Bibliotheken"),
+      t(
+        "If both packages are already installed, put this module next to inspector.ts. Import auth and settings in the app. No additional native module is required for history.",
+        "Если обе библиотеки уже установлены, положите модуль рядом с inspector.ts. Импортируйте auth и settings в приложении. Для истории дополнительный нативный модуль не нужен.",
+        "Sind beide Pakete installiert, lege dieses Modul neben inspector.ts ab. Importiere auth und settings in der App. Für den Verlauf ist kein weiteres natives Modul erforderlich.",
+      ),
+      js(`import { Platform } from 'react-native'
+import * as Keychain from 'react-native-keychain'
+import * as SecureStore from 'expo-secure-store'
+import { pulse } from './inspector'
+
+const area = Platform.OS === 'ios' ? 'keychain' : 'keystore'
+export const auth = pulse?.observeStorage(Keychain, {
+  area, name: 'Auth · Keychain',
+}) ?? Keychain
+
+export const settings = pulse?.observeStorage(SecureStore, {
+  area, name: 'App · SecureStore',
+}) ?? SecureStore`),
+      js(
+        "await auth.hasGenericPassword()\nawait settings.getItemAsync('theme')",
+      ),
+    ),
+    section(
+      "history",
+      t("Read the history", "Как читать историю", "Verlauf lesen"),
+      t(
+        "Open Keychain or Keystore and select All libraries. See completion time, library, method, result and duration. OK includes normal false or null returns. Click a row to open Timeline. The last 500 operations are shared across stores.",
+        "Откройте Keychain или Keystore и фильтр All libraries. В строке видны время завершения, библиотека, метод, результат и длительность. OK включает штатный возврат false или null. Нажмите строку для перехода в Timeline. Лимит в 500 последних операций общий для хранилищ.",
+        "Öffne Keychain oder Keystore und den Filter All libraries. Die Zeile zeigt Abschlusszeit, Bibliothek, Methode, Ergebnis und Dauer. OK umfasst reguläre Rückgaben von false oder null. Ein Klick öffnet Timeline. Alle Speicher teilen sich die letzten 500 Vorgänge.",
+      ),
+      t(
+        "Direct imports elsewhere and native calls bypass the wrapper. The area selects the tab. A snapshot cannot identify the original writer of an existing item.",
+        "Прямые импорты в других файлах и нативные вызовы обойдут обёртку. Поле area задаёт вкладку. По снимку уже существующей записи определить её автора нельзя.",
+        "Direkte Importe und native Aufrufe umgehen den Wrapper. area wählt den Reiter. Aus einer Momentaufnahme lässt sich der ursprüngliche Verfasser eines Eintrags nicht ableiten.",
+      ),
+    ),
+    section(
+      "plain",
+      t(
+        "AsyncStorage and MMKV",
+        "AsyncStorage и MMKV",
+        "AsyncStorage und MMKV",
+      ),
+      js(
+        "const undo = pulse?.storage(mmkv, { name: 'Preferences' })\npulse?.storage(AsyncStorage, { name: 'Cache' })",
+      ),
+      t(
+        "This wraps writable methods in place. Pass `methods` for custom names. Ordinary values are off by default. For sensitive storage always set the secure area.",
+        "Это оборачивает изменяемые методы на месте. Для нестандартных имён укажите `methods`. Значения по умолчанию выключены. Для защищённого хранилища всегда задавайте соответствующую область.",
+        "Dies umschließt beschreibbare Methoden direkt. Eigene Namen gehören in `methods`. Werte bleiben standardmäßig aus. Gib für sensible Speicher immer den geschützten Bereich an.",
+      ),
+    ),
+  ),
+  guide(
+    "secure",
+    1,
+    t("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
+    t(
+      "Inspect metadata available to this app. Passwords, tokens and key bytes are excluded.",
+      "Просматривайте доступные приложению метаданные. Пароли, токены и байты ключей исключены.",
+      "Sieh Metadaten ein, auf die die App zugreifen kann. Passwörter, Tokens und Schlüsselmaterial bleiben ausgeschlossen.",
+    ),
+    ["storage", "privacy"],
+    section(
+      "ios",
+      t("iOS services", "Сервисы iOS", "iOS-Dienste"),
+      t(
+        "Call this from a debug button with a Keychain provider supporting getAllGenericPasswordServices. It lists generic password services.",
+        "Вызовите из отладочной кнопки с провайдером Keychain, который поддерживает getAllGenericPasswordServices. Получите список сервисов generic password.",
+        "Nutze eine Debug-Schaltfläche und einen Keychain-Anbieter mit getAllGenericPasswordServices. So erhältst du eine Liste der Dienste für generische Passwörter.",
+      ),
+      js("await pulse?.keychain(Keychain, { name: 'Auth · Keychain' })"),
+    ),
+    section(
+      "native",
+      t(
+        "Optional native snapshot",
+        "Нативный снимок по запросу",
+        "Optionale native Momentaufnahme",
+      ),
+      t(
+        "Install the module from the extracted archive and rebuild the debug app. Run the second command only for iOS.",
+        "Установите модуль из архива и пересоберите отладочное приложение. Вторая команда нужна только на iOS.",
+        "Installiere das Modul aus dem Archiv und erstelle den Debug-Build neu. Der zweite Befehl gilt nur für iOS.",
+      ),
+      shell(
+        'npm install --install-links "/path/to/Pulse RN/native/secure"\n(cd ios && pod install)',
+      ),
+      js(`if (pulse) {
+  await require('pulse-rn-secure-metadata')
+    .snapshot(pulse, { name: 'System' })
+}`),
+      t(
+        "iOS returns visible item attributes. Android shows metadata for app keys. A key may protect multiple records. The latest snapshot shows up to 100 rows per provider. Labels like #1 apply within one snapshot. `showNames: true` reveals available names. Use only with test data.",
+        "iOS возвращает доступные атрибуты записей. Android показывает метаданные ключей приложения. Один ключ может защищать несколько записей. В последнем снимке до 100 строк на источник. Метки вида #1 действуют в пределах снимка. `showNames: true` раскрывает доступные имена. Используйте только тестовые данные.",
+        "iOS liefert sichtbare Attribute. Android zeigt Metadaten der App-Schlüssel. Ein Schlüssel kann mehrere Einträge schützen. Der letzte Stand enthält bis zu 100 Zeilen je Quelle. Nummern wie #1 gelten für eine Momentaufnahme. `showNames: true` zeigt verfügbare Namen. Nutze nur Testdaten.",
+      ),
+    ),
+  ),
+
+  guide(
+    "profile",
+    1,
+    t("Hermes and crashes", "Hermes и сбои", "Hermes und Abstürze"),
+    t(
+      "Open Profiler in a real session to import a file up to 16 MiB.",
+      "Откройте Profiler в реальной сессии для импорта файла до 16 МиБ.",
+      "Öffne Profiler in einer echten Sitzung und importiere eine Datei bis 16 MiB.",
+    ),
+    ["network", "memory"],
+    section(
+      "cpu",
+      t("Read a flamegraph", "Чтение flamegraph", "Flamegraph lesen"),
+      t(
+        "Import a CDP CPU profile or a Hermes profile with stackFrames and samples. Width reflects sample count. Click a block to zoom. For a Metro target exposing Profiler, list targets first and replace TARGET_ID below. Use Node.js 22+ in the extracted folder.",
+        "Загрузите профиль CPU в формате CDP или Hermes со stackFrames и samples. Ширина блока отражает число сэмплов. Нажмите блок для увеличения. Если цель Metro поддерживает Profiler, выведите список и подставьте TARGET_ID. Запускайте из папки архива с Node.js 22+.",
+        "Importiere ein CDP-CPU-Profil oder ein Hermes-Profil mit stackFrames und samples. Die Breite zeigt die Anzahl der Samples. Klicke zum Vergrößern. Unterstützt das Metro-Ziel Profiler, liste zuerst die Ziele auf und ersetze TARGET_ID. Nutze Node.js 22+ im entpackten Ordner.",
+      ),
+      shell(
+        "node scripts/capture.mjs\nnode scripts/capture.mjs TARGET_ID 10 cpu.cpuprofile\n./pulse-rn import SESSION_ID cpu cpu.cpuprofile",
+      ),
+    ),
+    section(
+      "crash",
+      t(
+        "Native crash reports",
+        "Нативные отчёты о сбоях",
+        "Native Absturzberichte",
+      ),
+      t(
+        "Import an iOS .ips report or an Android crash or ANR log. Check Errors. Collect and symbolicate system logs separately. Remove private data first.",
+        "Импортируйте iOS .ips или журнал Android со сбоем или ANR. Проверьте Errors. Системные журналы собираются и символицируются отдельно. Удалите личные данные до загрузки.",
+        "Importiere einen iOS-Bericht im .ips-Format oder ein Android-Absturz- oder ANR-Protokoll. Prüfe Errors. Sammle und symbolisiere Systemberichte separat. Entferne vorher private Daten.",
+      ),
+      shell("./pulse-rn import SESSION_ID crash crash.ips"),
+    ),
+  ),
+  guide(
+    "automation",
+    2,
+    t("Scenarios and CI", "Сценарии и CI", "Szenarien und CI"),
+    t(
+      "Run these commands from the extracted folder. Keep the inspector running. Use the same absolute PULSE_DB path in both terminals.",
+      "Работайте из папки архива при запущенном инспекторе. В обоих терминалах используйте одинаковый абсолютный путь PULSE_DB.",
+      "Führe die Befehle im entpackten Ordner mit laufendem Inspektor aus. Nutze in beiden Terminals denselben absoluten PULSE_DB-Pfad.",
+    ),
+    ["compare", "mcp", "plugins"],
+    section(
+      "scenario",
+      t("Repeat a flow", "Повторение сценария", "Ablauf wiederholen"),
+      t(
+        "Adapt examples/scenario.json and its flow file. Use an installed maestro, detox or node driver. Each of the 1–100 runs must create exactly one fresh session with matching build and device. Run trusted files only.",
+        "Измените examples/scenario.json и файл сценария. Нужен установленный драйвер maestro, detox или node. Каждый из 1–100 повторов должен создать одну новую сессию с указанными build и device. Запускайте только доверенные файлы.",
+        "Passe examples/scenario.json und die Ablaufdatei an. Installiere maestro, detox oder node. Jeder der 1–100 Läufe muss genau eine neue Sitzung mit passendem Build und Gerät erzeugen. Nutze nur vertrauenswürdige Dateien.",
+      ),
+      code(
+        "json",
+        `{
+  "driver": "maestro", "file": "product-flow.yaml",
+  "build": "v1", "device": "Pixel 8",
+  "repeat": 5, "timeout_s": 120
+}`,
+      ),
+      shell("./pulse-rn run examples/scenario.json > baseline.json"),
+    ),
+    section(
+      "ci",
+      t("Enforce performance budgets", "Проверка порогов", "Grenzwerte prüfen"),
+      t(
+        "Repeat with the other build and write candidate.json. Alternatively, supply existing session IDs. Select metrics and thresholds in ci/budgets.json. The sample requires three runs per build.",
+        "Повторите для новой сборки и сохраните candidate.json. Можно указать ID уже записанных сессий. Выберите метрики и пороги в ci/budgets.json. Пример требует три прогона каждой сборки.",
+        "Wiederhole den Ablauf mit dem neuen Build für candidate.json. Alternativ nutze vorhandene Sitzungs-IDs. Setze Metriken und Grenzen in ci/budgets.json. Das Beispiel verlangt drei Läufe je Build.",
+      ),
+      shell(
+        "./pulse-rn runs A1,A2,A3 > baseline.json\n./pulse-rn runs B1,B2,B3 > candidate.json\n./pulse-rn check baseline.json candidate.json ci/budgets.json",
+      ),
+      t(
+        "Exit codes are 0 for pass, 2 for budget failure and 1 for invalid input or execution errors. Source templates are in .github/workflows/performance.yml and ci/gitlab.yml.",
+        "Код 0 означает успех, 2 — нарушение бюджета, 1 — неверные данные или ошибку запуска. Шаблоны в исходниках лежат в .github/workflows/performance.yml и ci/gitlab.yml.",
+        "Exitcode 0 bedeutet Erfolg, 2 eine Grenzwertverletzung und 1 ungültige Daten oder Ausführungsfehler. Vorlagen findest du in .github/workflows/performance.yml und ci/gitlab.yml.",
+      ),
+    ),
+  ),
+  guide(
+    "plugins",
+    2,
+    t("Plugins and HTTP API", "Плагины и HTTP API", "Plugins und HTTP-API"),
+    t(
+      "Open Plugins for built-in adapters. Use the SDK to report a custom metric.",
+      "Откройте Plugins для просмотра готовых адаптеров. Для собственной метрики используйте SDK.",
+      "Öffne Plugins für vorhandene Adapter. Melde eigene Messwerte mit dem SDK.",
+    ),
+    ["state", "mcp", "privacy"],
+    section(
+      "sdk",
+      t("Register a plugin", "Регистрация плагина", "Plugin registrieren"),
+      js(`const remove = pulse?.install({
+  api: 1,
+  id: 'cache',
+  setup({ metric }) {
+    metric('Items', cache.size, 'items')
+  },
+})`),
+      t(
+        "Use a unique ID. setup can return a cleanup function. Plugins execute inside the application. In the browser, Plugins also runs a local WASM analyzer up to 64 KiB with no imports. See plugins/frame-ms.wat.",
+        "Укажите уникальный ID. Из setup можно вернуть функцию очистки. Код плагина работает внутри приложения. В браузере Plugins также запускает локальный WASM-анализатор до 64 КиБ без импортов. Пример в plugins/frame-ms.wat.",
+        "Vergib eine eindeutige ID. setup kann eine Aufräumfunktion zurückgeben. Plugins laufen in der App. Plugins führt im Browser auch lokale WASM-Analysen bis 64 KiB ohne Importe aus. Siehe plugins/frame-ms.wat.",
+      ),
+    ),
+    section(
+      "api",
+      t("Local HTTP v1", "Локальный HTTP v1", "Lokales HTTP v1"),
+      shell(
+        "curl -fsS http://127.0.0.1:7391/api/v1/sessions\ncurl -fsS http://127.0.0.1:7391/api/v1/summary/demo-b",
+      ),
+      t(
+        "Read /analysis/{id}, /timeline/{id} and /events/{id}/{type} under the same prefix. For POST /events send application/json with a unique session ID, 1–512 events and at most 512 KiB. See docs/api.md in the archive for the full contract.",
+        "По тому же префиксу доступны /analysis/{id}, /timeline/{id} и /events/{id}/{type}. Для POST /events передайте application/json с уникальным ID сессии, 1–512 событиями и размером до 512 КиБ. Полная спецификация в docs/api.md внутри архива.",
+        "Unter demselben Präfix liegen /analysis/{id}, /timeline/{id} und /events/{id}/{type}. Sende für POST /events application/json mit eindeutiger Sitzungs-ID, 1–512 Ereignissen und höchstens 512 KiB. Der vollständige Vertrag steht in docs/api.md im Archiv.",
+      ),
+      code(
+        "json",
+        `{
+  "session": {"id":"test-1","build":"v1","device":"Lab","source":"custom"},
+  "events": [{"type":"metric","at":100,"plugin":"Cache",
+              "name":"Items","value":12,"unit":"items"}]
+}`,
+      ),
+    ),
+  ),
+  guide(
+    "mcp",
+    2,
+    t("MCP for editors", "MCP для редактора", "MCP für Editoren"),
+    t(
+      "Connect an MCP client over stdio to query local sessions.",
+      "Подключите MCP-клиент по stdio для работы с локальными сессиями.",
+      "Verbinde einen MCP-Client über stdio für lokale Sitzungen.",
+    ),
+    ["automation", "privacy"],
+    section(
+      "setup",
+      t("Client configuration", "Настройка клиента", "Client einrichten"),
+      t(
+        "Replace both paths and adapt the configuration to your editor. Use the same database as the inspector. A connected client may send data to a model.",
+        "Замените оба пути и адаптируйте формат под свой редактор. Используйте базу запущенного инспектора. Подключённый клиент может отправлять данные модели.",
+        "Ersetze beide Pfade und passe das Format an deinen Editor an. Nutze dieselbe Datenbank wie der Inspektor. Der Client kann Daten an ein Modell senden.",
+      ),
+      code(
+        "json",
+        `{
+  "mcpServers": {
+    "pulse": {
+      "command": "/path/to/Pulse RN/pulse-rn",
+      "args": ["mcp"],
+      "env": { "PULSE_DB": "/path/to/Pulse RN/pulse.sqlite" }
+    }
+  }
+}`,
+      ),
+    ),
+    section(
+      "tools",
+      t("First query", "Первый запрос", "Erste Abfrage"),
+      t(
+        "Ask the client to list sessions with pulse_list_sessions and summarize one with pulse_get_insights. The tools also cover renders, requests, errors, memory, timeline and build comparisons. Recording tools mark a range in the MCP process. Only pass a trusted scenario path after mcp to enable scenario execution.",
+        "Попросите вызвать pulse_list_sessions и разобрать одну сессию через pulse_get_insights. Также доступны рендеры, запросы, ошибки, память, события и сравнение сборок. Команды записи ставят границы внутри процесса MCP. Для разрешения запуска сценария передайте путь к доверенному файлу после mcp.",
+        "Lasse mit pulse_list_sessions die Sitzungen auflisten und mit pulse_get_insights eine auswerten. Weitere Werkzeuge liefern Renderings, Anfragen, Fehler, Speicher, Zeitachse und Vergleiche. Aufnahmen markieren einen Bereich im MCP-Prozess. Übergib nur für gewünschte Ausführung einen vertrauenswürdigen Szenariopfad nach mcp.",
+      ),
+    ),
+  ),
+  guide(
+    "privacy",
+    2,
+    t(
+      "Privacy and cleanup",
+      "Приватность и очистка",
+      "Datenschutz und Bereinigung",
+    ),
+    t(
+      "Use test data in development builds. Keep the inspector on loopback.",
+      "Работайте на тестовых данных в отладочной сборке. Оставляйте инспектор на локальном адресе.",
+      "Nutze Testdaten in Entwicklungsbuilds. Belasse den Inspektor auf der Loopback-Adresse.",
+    ),
+    ["agent", "secure", "network"],
+    section(
+      "data",
+      t("What gets stored", "Что сохраняется", "Gespeicherte Daten"),
+      t(
+        "Local processes can access the API without a password. SQLite is unencrypted. Headers, URLs, errors, payloads and store values can contain personal data even after masking. Review files before sharing. Enable only the collectors you need.",
+        "API доступен локальным процессам без пароля. SQLite хранит данные без шифрования. Даже после маскирования в заголовках, URL, ошибках, телах и состоянии могут остаться личные данные. Проверяйте файлы перед отправкой. Включайте только нужные сборщики.",
+        "Lokale Prozesse erreichen die API ohne Passwort. SQLite ist unverschlüsselt. Header, URLs, Fehler, Inhalte und Zustandswerte können trotz Maskierung persönliche Daten enthalten. Prüfe Exporte vor der Weitergabe. Aktiviere nur benötigte Funktionen.",
+      ),
+    ),
+    section(
+      "cleanup",
+      t("End a session", "Завершение сессии", "Sitzung beenden"),
+      t(
+        "Stop the agent before deleting the session in Sessions. Otherwise the next batch can recreate it. Remove exported HAR, reports and profiles separately. Stop the inspector with Ctrl+C.",
+        "Перед удалением в Sessions остановите агент. Иначе следующая отправка может создать сессию заново. Удалите экспортированные HAR, отчёты и профили отдельно. Для остановки инспектора нажмите Ctrl+C.",
+        "Stoppe den Agent vor dem Löschen in Sessions. Sonst kann die nächste Übertragung die Sitzung erneut anlegen. Entferne HAR-Dateien, Berichte und Profile separat. Beende den Inspektor mit Strg+C.",
+      ),
+      js("await pulse?.stop()"),
+    ),
+  ),
+];
