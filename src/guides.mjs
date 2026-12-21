@@ -41,6 +41,16 @@ export const guides = [
         "Pulse RN öffnet ein eigenes Fenster und startet die lokale Erfassung. Suche in Compare nach Cart. Build B startet in der Demo schneller, doch der Warenkorb braucht 24 ms länger. Lass das Fenster während der Aufnahme geöffnet.",
       ),
       t(
+        "Upgrading from 0.3 or earlier? Install the new version once. From 0.4, Pulse RN checks GitHub Releases at startup and once a day while open. It verifies the Sigstore signature on the release manifest and the downloaded archive’s checksum. Choose `Install and restart` between recordings or `Later` to keep working.",
+        "Если у вас версия 0.3 или ниже, один раз установите новую сборку. Начиная с 0.4, Pulse RN проверяет GitHub Releases при запуске и раз в сутки, пока открыто окно. Приложение проверяет подпись Sigstore у списка файлов и контрольную сумму скачанного архива. В перерыве между записями нажмите `Install and restart`. Чтобы продолжить работу, выберите `Later`.",
+        "Du nutzt noch Version 0.3 oder älter? Installiere die neue Version einmal von Hand. Ab 0.4 prüft Pulse RN beim Start und danach täglich, solange das Fenster geöffnet ist, ob es bei GitHub Releases ein Update gibt. Die App prüft die Sigstore-Signatur der Dateiliste und die Prüfsumme des Downloads. Wähle zwischen Aufnahmen `Install and restart` oder arbeite mit `Later` weiter.",
+      ),
+      t(
+        "Use Inspector → Check for updates to resume or check manually. Turn off Inspector → Automatic updates to stop background checks. The app needs a writable folder. Saved sessions and the agent in your project stay in place. On Windows and Linux, update the separate CLI and SDK manually.",
+        "Вернуться к установке или проверить обновления можно в Inspector → Check for updates. Чтобы отключить фоновые проверки, снимите флажок Inspector → Automatic updates. Для установки нужна папка с правом записи. Сессии и агент в проекте сохраняются. На Windows и Linux отдельные CLI и SDK обновляйте вручную.",
+        "Über Inspector → Check for updates kannst du die Installation fortsetzen oder manuell suchen. Deaktiviere Inspector → Automatic updates, um die Suche im Hintergrund abzuschalten. Der Installationsordner muss beschreibbar sein. Sitzungen und der Agent im Projekt bleiben erhalten. Unter Windows und Linux aktualisierst du die separate CLI und das SDK von Hand.",
+      ),
+      t(
         "Only for a source build, install stable Rust and the Tauri 2 prerequisites for your platform, then run this command from the repository root.",
         "Для запуска из исходников установите стабильный Rust и системные зависимости Tauri 2. Выполните команду в корне репозитория. Для готовой сборки этот шаг можно пропустить.",
         "Nur für den Start aus dem Quellcode brauchst du stabiles Rust und die Systemvoraussetzungen für Tauri 2. Führe diesen Befehl im Projektstamm aus.",
@@ -70,6 +80,11 @@ export const guides = [
         "Der iOS-Simulator verwendet die Standardadresse. Führe für Android mit verbundenem ADB den folgenden Befehl aus. Ein echtes iPhone braucht einen eigenen Tunnel zur Loopback-Adresse des Rechners.",
       ),
       shell("adb reverse tcp:7391 tcp:7391"),
+      t(
+        "To debug both simulators at once, give each a different `device` label. With multiple Android devices, select one with `adb -s emulator-5554 reverse tcp:7391 tcp:7391` using its ID from `adb devices`. Use React Native DevTools for Hermes breakpoints. Choose `mode: 'profile'` in Pulse RN to inspect re-renders after resuming.",
+        "Чтобы отлаживать оба симулятора одновременно, задайте разные имена в `device`. Если Android-устройств несколько, выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` с идентификатором из `adb devices`. Ставьте точки останова Hermes в React Native DevTools. Для просмотра ререндеров после продолжения работы выберите в Pulse RN `mode: 'profile'`.",
+        "Vergib unterschiedliche Namen für `device`, wenn du beide Simulatoren gleichzeitig verwendest. Nutze bei mehreren Android-Geräten `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit der ID aus `adb devices`. Setze Hermes-Haltepunkte in React Native DevTools. Mit `mode: 'profile'` siehst du nach dem Fortsetzen die erneuten Renderings in Pulse RN.",
+      ),
     ),
     section(
       "start",
