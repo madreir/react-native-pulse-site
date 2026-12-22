@@ -164,9 +164,9 @@ export const features = [
     "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
     tr("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
     tr(
-      "Connect eight built-in adapters.",
-      "Подключите нужные из восьми адаптеров.",
-      "Acht integrierte Adapter zur Auswahl.",
+      "Expand current store trees from eight adapters.",
+      "Раскройте дерево стора в одном из восьми адаптеров.",
+      "Live-Bäume für acht Adapter durchsuchen.",
     ),
   ],
   [

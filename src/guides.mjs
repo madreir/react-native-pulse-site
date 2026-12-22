@@ -41,9 +41,9 @@ export const guides = [
         "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
       ),
       t(
-        "Agent 0.5.4 sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
-        "В простое агент 0.5.4 периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
-        "Der Agent 0.5.4 sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
+        "Agent 0.5.5 sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
+        "В простое агент 0.5.5 периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
+        "Der Agent 0.5.5 sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
       ),
       t(
         "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
@@ -51,9 +51,9 @@ export const guides = [
         "Unter dem Pulse RN-Logo steht die Version der laufenden App. Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
       ),
       t(
-        "Upgrading from 0.3 or earlier? Install the new version once. From 0.4, Pulse RN checks GitHub Releases at startup and once a day while open. It verifies the Sigstore signature on the release manifest and the downloaded archive’s checksum. Choose `Install and restart` between recordings or `Later` to keep working.",
-        "Если у вас версия 0.3 или ниже, один раз установите новую сборку. Начиная с 0.4, Pulse RN проверяет GitHub Releases при запуске и раз в сутки, пока открыто окно. Приложение проверяет подпись Sigstore у списка файлов и контрольную сумму скачанного архива. В перерыве между записями нажмите `Install and restart`. Чтобы продолжить работу, выберите `Later`.",
-        "Du nutzt noch Version 0.3 oder älter? Installiere die neue Version einmal von Hand. Ab 0.4 prüft Pulse RN beim Start und danach täglich, solange das Fenster geöffnet ist, ob es bei GitHub Releases ein Update gibt. Die App prüft die Sigstore-Signatur der Dateiliste und die Prüfsumme des Downloads. Wähle zwischen Aufnahmen `Install and restart` oder arbeite mit `Later` weiter.",
+        "Upgrading from a build released before the GitHub account rename? Install 0.5.5 or later manually once. Earlier builds trust a different workflow identity. Pulse RN verifies the Sigstore signature and archive checksum. It checks GitHub Releases on startup and daily. Choose `Install and restart` between recordings.",
+        "Если вы установили Pulse RN до переименования аккаунта GitHub, один раз установите 0.5.5 или новее вручную. Прежняя версия ожидает подпись со старым именем. Pulse RN проверяет подпись Sigstore и контрольную сумму архива. Проверка обновлений идёт при запуске и раз в сутки. Между записями выберите `Install and restart`.",
+        "Installiere nach der Umbenennung des GitHub-Kontos einmal manuell Version 0.5.5 oder neuer. Ältere Builds erwarten die alte Workflow-Identität. Pulse RN prüft die Sigstore-Signatur und die Prüfsumme des Archivs. Die Suche läuft beim Start und täglich. Wähle zwischen Aufnahmen `Install and restart`.",
       ),
       t(
         "Use Inspector → Check for updates to resume or check manually. Turn off Inspector → Automatic updates to stop background checks. The app needs a writable folder. Saved sessions and the agent in your project stay in place. On Windows and Linux, update the separate CLI and SDK manually.",
@@ -149,12 +149,21 @@ export const guides = [
 }`),
     ),
     section(
+      "language",
+      t("Desktop language", "Язык приложения", "Sprache der App"),
+      t(
+        "Select Inspector → Settings → Language. Choose System, English, Russian or German. Pulse stores this choice locally and preserves payloads, logs and code.",
+        "В Inspector → Settings → Language выберите язык системы, английский, русский или немецкий. Настройка сохраняется на компьютере. Содержимое запросов, логов и кода остаётся в оригинале.",
+        "Wähle unter Inspector → Settings → Language die Systemsprache, Englisch, Russisch oder Deutsch. Die Auswahl wird lokal gespeichert. Anfragedaten, Logs und Code bleiben im Original.",
+      ),
+    ),
+    section(
       "events",
       t("Limit collection", "Ограничение сбора", "Aufzeichnung begrenzen"),
       t(
-        "Pass options into `start`. Disable `network`, `memory` or `errors` individually. `samples: false` skips startup, JS FPS and periodic heap samples. `filter(event)` can discard events. The queue holds 512 events. The usual flush interval is one second.",
-        "Передайте настройки в `start`. По отдельности отключаются `network`, `memory` и `errors`. `samples: false` убирает старт, JS FPS и периодические замеры heap. `filter(event)` позволяет пропускать события. Очередь вмещает 512 событий, обычный интервал отправки равен секунде.",
-        "Übergib die Optionen an `start`. Schalte `network`, `memory` oder `errors` einzeln ab. `samples: false` überspringt Start, JS-FPS und periodische Heap-Messungen. `filter(event)` verwirft Ereignisse. Die Warteschlange fasst 512 Ereignisse und wird normalerweise jede Sekunde geleert.",
+        "Pass options into `start`. Disable `network`, `memory` or `errors` individually. `samples: false` skips startup, JS FPS and periodic heap samples. `filter(event)` can discard events. The queue holds 512 events. The first event schedules a batch after 75 ms by default. Set `interval` to adjust the delay (minimum 40 ms).",
+        "Передайте настройки в `start`. По отдельности отключаются `network`, `memory` и `errors`. `samples: false` убирает старт, JS FPS и периодические замеры heap. `filter(event)` позволяет пропускать события. Очередь вмещает 512 событий, первое событие запускает отправку пакета через 75 мс. Параметр `interval` задаёт задержку от 40 мс.",
+        "Übergib die Optionen an `start`. Schalte `network`, `memory` oder `errors` einzeln ab. `samples: false` überspringt Start, JS-FPS und periodische Heap-Messungen. `filter(event)` verwirft Ereignisse. Die Warteschlange fasst 512 Ereignisse und sendet standardmäßig 75 ms nach dem ersten Ereignis. Mit `interval` sind mindestens 40 ms möglich.",
       ),
     ),
     section(
@@ -242,9 +251,9 @@ export const guides = [
       "filter",
       t("Narrow the time range", "Фильтр по времени", "Zeitraum eingrenzen"),
       t(
-        "Timeline shows the newest events first. Scroll continuously through the retained history. Below the list, select an event type and a time range in milliseconds since startup, then choose Apply. Use Filter to include text or Hide matching to exclude it. Filters stay with each view in the current recording. Use Latest to return to incoming events.",
-        "В Timeline новые события идут первыми. Прокручивайте всю сохранённую историю без переключения страниц. Под списком выберите тип события и интервал в миллисекундах от начала записи, затем нажмите Apply. Поле Filter оставляет совпадения, Hide matching скрывает их. У каждого экрана свои фильтры на время записи. Кнопка Latest возвращает к новым событиям.",
-        "In der Timeline stehen neue Ereignisse oben. Scrolle ohne Seitenwechsel durch die gespeicherten Einträge. Wähle unter der Liste Ereignistyp und Zeitraum in Millisekunden seit Aufnahmestart und klicke auf Apply. Filter zeigt Treffer an, Hide matching blendet sie aus. Jede Ansicht behält ihre Filter für die aktuelle Aufnahme. Mit Latest gelangst du zu neuen Ereignissen.",
+        "Use the checkboxes above Timeline to combine Network, Errors, State, Storage and other events. The newest event appears first. For equal timestamps, the most recently recorded event comes first. Use All events to clear or select every type. Enter a time range in milliseconds below the list and choose Apply. Use Filter and Hide matching to search. Scrolling back freezes your position. Latest returns to live updates.",
+        "В Timeline отметьте флажками Network, Errors, State, Storage и другие события. Новые события сверху. Если время совпадает, выше будет записанное позже. All events выбирает или снимает все флажки. Под лентой задайте диапазон в миллисекундах и нажмите Apply. Поле Filter оставляет совпадения, Hide matching скрывает их. При прокрутке позиция сохраняется. Кнопка Latest возвращает к новым событиям.",
+        "Kombiniere Network, Errors, State, Storage und weitere Typen mit den Kontrollkästchen über der Timeline. Neuere Einträge stehen oben, bei gleicher Zeit zuerst der zuletzt erfasste. All events schaltet alle Typen um. Gib unter der Liste einen Zeitraum in Millisekunden ein und wähle Apply. Filter zeigt Treffer an, Hide matching blendet sie aus. Beim Zurückscrollen bleibt die Position erhalten. Latest zeigt neue Einträge.",
       ),
       js("pulse?.mark('Checkout / tap')"),
     ),
@@ -377,6 +386,16 @@ export const guides = [
       ),
     ),
     section(
+      "frames",
+      t("JS and UI frame rates", "Частота кадров JS и UI", "JS- und UI-Bildrate"),
+      t(
+        "Memory & FPS shows the latest JS callback rate, the session mean and minimum, and the last 60 seconds. With Reanimated 3 and its Babel plugin, render PulseUIFrames once near the root for separate UI samples. Both measure callbacks over about a second. DevTools can use a different time window. Memory is shown only when the runtime reports it.",
+        "В Memory & FPS видны последний замер JS FPS, среднее, минимум и график за 60 секунд. Если установлен Reanimated 3 с Babel-плагином, добавьте PulseUIFrames один раз в корень для отдельного UI FPS. Считаются вызовы за интервал около секунды. Окно замера в DevTools может отличаться. Память видна, если движок передаёт её размер.",
+        "Memory & FPS zeigt die letzte JS-Bildrate, Mittelwert, Minimum und den Verlauf der letzten 60 Sekunden. Mit Reanimated 3 und dem Babel-Plugin genügt einmal PulseUIFrames an der Wurzel für UI-Werte. Beide zählen Aufrufe über etwa eine Sekunde. DevTools kann ein anderes Zeitfenster nutzen. Speicherwerte hängen von der Laufzeit ab.",
+      ),
+      js("const Frames = __DEV__ ? require('@madreir/react-native-pulse/reanimated').PulseUIFrames : null\n\n{Frames && pulse ? <Frames pulse={pulse} /> : null}"),
+    ),
+    section(
       "checkpoints",
       t("Investigate retention", "Поиск утечек", "Speicherwachstum prüfen"),
       t(
@@ -404,9 +423,9 @@ export const guides = [
     1,
     t("Network and errors", "Сеть и ошибки", "Netzwerk und Fehler"),
     t(
-      "Open Network for the request waterfall and endpoint statistics. Select a request to see details.",
-      "Откройте Network для диаграммы запросов и статистики адресов. Нажмите на запрос для подробностей.",
-      "Öffne Network für das Wasserfalldiagramm und die Endpunktstatistik. Klicke für Details auf eine Anfrage.",
+      "Select Network and Errors in Timeline. Click a request for details or open Top endpoints to see request counts and timing.",
+      "В Timeline включите Network и Errors. Нажмите на запрос для просмотра деталей или откройте Top endpoints для статистики по адресам.",
+      "Aktiviere Network und Errors in der Timeline. Öffne eine Anfrage für Details oder Top endpoints für Häufigkeiten und Zeiten.",
     ),
     ["privacy", "profile", "timeline"],
     section(
@@ -423,9 +442,9 @@ export const guides = [
         "Durchsuche bis zu 5.000 Anfragen pro Sitzung einschließlich erfasster Inhalte. Rust liefert beim Scrollen kurze Vorschauen. Öffne eine Zeile für Header und Inhalte. Top endpoints gruppiert nach Methode und URL. Der HAR-Export enthält alle gespeicherten Anfragen, auch die ausgefilterten.",
       ),
       t(
-        "Below Network, select an HTTP method or `failed` to see transport failures and HTTP status codes from 400. Type a host in Hide matching to remove its traffic from the view. In WebSocket, filter by direction.",
-        "Под списком Network выберите метод HTTP или `failed`, чтобы оставить сбои соединения и ответы с кодом от 400. Введите домен в Hide matching, чтобы скрыть запросы к нему. В WebSocket можно отобрать сообщения по направлению.",
-        "Wähle unter Network eine HTTP-Methode oder `failed` für Verbindungsfehler und HTTP-Statuscodes ab 400. Gib in Hide matching einen Host ein, um seine Anfragen auszublenden. In WebSocket kannst du nach Richtung filtern.",
+        "Below Timeline, select an HTTP method or `failed` to see transport failures and HTTP status codes from 400. Type a host in Hide matching to remove its traffic from the view. In WebSocket, filter by direction.",
+        "Под лентой Timeline выберите метод HTTP или `failed`, чтобы оставить сбои соединения и ответы с кодом от 400. Введите домен в Hide matching, чтобы скрыть запросы к нему. В WebSocket можно отобрать сообщения по направлению.",
+        "Wähle unter der Timeline eine HTTP-Methode oder `failed` für Verbindungsfehler und HTTP-Statuscodes ab 400. Gib in Hide matching einen Host ein, um seine Anfragen auszublenden. In WebSocket kannst du nach Richtung filtern.",
       ),
       t(
         "In light mode, pass `bodies: true` and repeat the request with test data. Older recordings only contain the fields that reached Pulse RN. A GET request can have no body. A 204 response has no content. Status 0 means no HTTP response was available.",
@@ -442,23 +461,23 @@ export const guides = [
       "mock",
       t("Simulate an outage", "Имитация сбоя", "Ausfall simulieren"),
       t(
-        "Pass `allowMocks: true` to start in a test build. Set one exact fetch method and URL in Network. Use status 0 for offline or add up to 30 seconds of latency. Changes and Remove mock take effect on the next successful batch.",
-        "В тестовой сборке передайте `allowMocks: true` в start. В Network задайте одну пару метода и точного URL для fetch. Статус 0 имитирует отсутствие сети, задержка до 30 секунд. Изменение и Remove mock применятся со следующей успешной отправкой событий.",
-        "Übergib `allowMocks: true` in einem Testbuild. Wähle in Network eine exakte Kombination aus fetch-Methode und URL. Status 0 simuliert fehlendes Netz, die Verzögerung beträgt bis zu 30 Sekunden. Änderungen und Remove mock greifen mit der nächsten erfolgreichen Übertragung.",
+        "Pass `allowMocks: true` to start in a test build. Set one exact fetch method and URL in Timeline. Use status 0 for offline or add up to 30 seconds of latency. Changes and Remove mock take effect on the next successful batch.",
+        "В тестовой сборке передайте `allowMocks: true` в start. В Timeline задайте одну пару метода и точного URL для fetch. Статус 0 имитирует отсутствие сети, задержка до 30 секунд. Изменение и Remove mock применятся со следующей успешной отправкой событий.",
+        "Übergib `allowMocks: true` in einem Testbuild. Wähle in der Timeline eine exakte Kombination aus fetch-Methode und URL. Status 0 simuliert fehlendes Netz, die Verzögerung beträgt bis zu 30 Sekunden. Änderungen und Remove mock greifen mit der nächsten erfolgreichen Übertragung.",
       ),
     ),
     section(
       "errors",
       t("Catch exceptions", "Обработка исключений", "Ausnahmen erfassen"),
       t(
-        "Use the checkboxes under Errors to show or hide Network, Local JS, Redux, Console, Promise and Native. They also filter the groups of repeated messages. Native covers imported crash reports. Use `captureError` in a catch block or Error Boundary for handled failures. A crash can interrupt delivery.",
-        "Под списком Errors отключите ненужные источники — Network, Local JS, Redux, Console, Promise или Native. Выбор действует и на группы повторяющихся сообщений. В Native попадают импортированные отчёты о сбоях. В catch или Error Boundary вызовите `captureError` для обработанной ошибки. При аварийном выходе отправка может прерваться.",
-        "Blende unter Errors die Quellen Network, Local JS, Redux, Console, Promise und Native einzeln ein oder aus. Die Auswahl filtert auch Gruppen wiederholter Meldungen. Native enthält importierte Absturzberichte. Melde behandelte Fehler mit `captureError` in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
+        "Use the checkboxes under Timeline to show or hide Network, Local JS, Redux, Console, Promise and Native. They also filter the groups of repeated messages. Native covers imported crash reports. Use `captureError` in a catch block or Error Boundary for handled failures. A crash can interrupt delivery.",
+        "Под лентой Timeline отключите ненужные источники — Network, Local JS, Redux, Console, Promise или Native. Выбор действует и на группы повторяющихся сообщений. В Native попадают импортированные отчёты о сбоях. В catch или Error Boundary вызовите `captureError` для обработанной ошибки. При аварийном выходе отправка может прерваться.",
+        "Blende unter der Timeline die Quellen Network, Local JS, Redux, Console, Promise und Native einzeln ein oder aus. Die Auswahl filtert auch Gruppen wiederholter Meldungen. Native enthält importierte Absturzberichte. Melde behandelte Fehler mit `captureError` in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
       ),
       t(
-        "Select a row in Errors to read the message and available stack trace. For a failed HTTP request, Related request shows the recorded response headers and body alongside the request. This requires the matching network event to still be in the session.",
-        "Выберите строку в Errors, чтобы прочитать сообщение и доступный стек вызовов. У ошибок HTTP раздел Related request показывает записанные заголовки и тело ответа вместе с запросом, если он ещё хранится в сессии.",
-        "Öffne in Errors einen Eintrag, um die Meldung und den verfügbaren Stacktrace zu lesen. Bei HTTP-Fehlern zeigt Related request die Anfrage sowie die erfassten Header und den Inhalt der Antwort, solange die Anfrage in der Sitzung gespeichert ist.",
+        "Select a row in Timeline → Errors to read the message and available stack trace. For a failed HTTP request, Related request shows the recorded response headers and body alongside the request. This requires the matching network event to still be in the session.",
+        "Выберите строку в Timeline → Errors, чтобы прочитать сообщение и доступный стек вызовов. У ошибок HTTP раздел Related request показывает записанные заголовки и тело ответа вместе с запросом, если он ещё хранится в сессии.",
+        "Öffne in Timeline → Errors einen Eintrag, um die Meldung und den verfügbaren Stacktrace zu lesen. Bei HTTP-Fehlern zeigt Related request die Anfrage sowie die erfassten Header und den Inhalt der Antwort, solange die Anfrage in der Sitzung gespeichert ist.",
       ),
       js("pulse?.captureError(error, 'Checkout')"),
     ),
@@ -468,11 +487,21 @@ export const guides = [
     1,
     t("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
     t(
-      "Attach adapters once to the stores your app already uses. Open State to inspect changes.",
-      "Один раз подключите адаптеры к существующим сторам. Откройте State для просмотра изменений.",
-      "Verbinde die Adapter einmal mit den vorhandenen Stores. Öffne State für die Änderungen.",
+      "Open State to expand live stores. In Timeline, check State for the ordered action history.",
+      "Раскрывайте дерево подключённых сторов в State. Для просмотра истории действий отметьте State в Timeline.",
+      "Klappe die verbundenen Stores unter State auf. Aktiviere State in der Timeline für die chronologische Aktionsliste.",
     ),
     ["renders", "storage", "plugins"],
+    section(
+      "tree",
+      t("Current state", "Текущее состояние", "Aktueller Zustand"),
+      t(
+        "Live trees require the desktop app, `__DEV__` and a loopback connection. Expand a key to fetch its children. The agent skips getters and masks sensitive fields. Live preview works in light mode. Explicit `stateValues: false` also disables preview unless `liveState: true` is set. Use `allowStatePath` to restrict branches. Live snapshots stay out of recordings.",
+        "Для дерева нужны десктопное приложение, `__DEV__` и локальное подключение. Раскройте ключ, чтобы запросить дочерние ветви. Агент пропускает геттеры и маскирует чувствительные поля. Дерево работает в light. Явное `stateValues: false` отключает и просмотр, вернуть только его можно через `liveState: true`. Ограничивайте ветви через `allowStatePath`. Живые снимки не попадают в историю.",
+        "Live-Daten erfordern die Desktop-App, `__DEV__` und eine Loopback-Verbindung. Öffne einen Schlüssel, um Unterzweige anzufordern. Getter werden übersprungen und sensible Felder maskiert. Die Ansicht funktioniert im Light-Modus. Bei `stateValues: false` ist sie nur mit `liveState: true` aktiv. Begrenze Zweige mit `allowStatePath`. Live-Aufnahmen bleiben außerhalb der Datenbank.",
+      ),
+      js("const unsubscribe = pulse?.inspectState('Cart', () => cart.getState())\npulse?.mobx(spy, () => toJS(store))"),
+    ),
     section(
       "instances",
       t("Separate stores", "Разделение сторов", "Stores unterscheiden"),
@@ -480,9 +509,9 @@ export const guides = [
         "const off = pulse?.scope('Checkout').zustand(useCheckout)\npulse?.scope('Catalog').query(queryClient)",
       ),
       t(
-        "Choose a label in All libraries. Even two Zustand stores can have separate scopes. Light mode keeps field names. Enable stateValues only on test data. Call `off?.()` to unsubscribe.",
-        "Выберите метку в All libraries. Даже двум сторам Zustand можно дать разные имена через scope. В light сохраняются названия полей. Включайте stateValues только на тестовых данных. Для отписки вызовите `off?.()`.",
-        "Wähle eine Bezeichnung in All libraries. Auch zwei Zustand-Stores erhalten eigene Namen per scope. Light zeichnet Feldnamen auf. Nutze stateValues nur mit Testdaten. `off?.()` beendet das Abonnement.",
+        "Even two Zustand stores can have separate scopes. Light mode keeps field names. Enable stateValues only on test data. Call `off?.()` to unsubscribe.",
+        "Даже двум сторам Zustand можно дать разные имена через scope. В light сохраняются названия полей. Включайте stateValues только на тестовых данных. Для отписки вызовите `off?.()`.",
+        "Auch zwei Zustand-Stores erhalten eigene Namen per scope. Light zeichnet Feldnamen auf. Nutze stateValues nur mit Testdaten. `off?.()` beendet das Abonnement.",
       ),
     ),
     section(
@@ -495,7 +524,7 @@ export const guides = [
       ),
       t(
         "With `pulse.redux` and errors enabled, the agent reports exceptions thrown by reducers or downstream middleware, rejected Redux Toolkit actions and actions with `error: true` or an Error object. The Redux entry includes the action type and available error message and stack. It omits the action payload.",
-        "При подключённом `pulse.redux` агент фиксирует исключения в редьюсерах и следующих middleware, отклонённые действия Redux Toolkit и действия с `error: true` или объектом Error. В Errors → Redux видны тип действия, а при наличии и сообщение со стеком вызовов. Содержимое payload в запись ошибки не копируется. Отключить сбор ошибок можно через `errors: false`.",
+        "При подключённом `pulse.redux` агент фиксирует исключения в редьюсерах и следующих middleware, отклонённые действия Redux Toolkit и действия с `error: true` или объектом Error. В Timeline → Errors → Redux видны тип действия, а при наличии и сообщение со стеком вызовов. Содержимое payload в запись ошибки не копируется. Отключить сбор ошибок можно через `errors: false`.",
         "Wenn `pulse.redux` und die Fehlererfassung aktiv sind, meldet der Agent Ausnahmen aus Reducern und nachfolgender Middleware, abgelehnte Redux-Toolkit-Aktionen und Aktionen mit `error: true` oder einem Error-Objekt. Der Redux-Eintrag enthält den Aktionstyp und, falls verfügbar, Meldung und Stacktrace. Die Payload wird nicht in den Fehlereintrag kopiert.",
       ),
       js(`middleware: getDefault => pulse
@@ -509,9 +538,9 @@ pulse?.apollo(client, PRODUCTS_QUERY, variables)
 pulse?.xstate(actor)
 pulse?.form(form) // React Hook Form`),
       t(
-        "State pairs a render with the nearest preceding action within 150 ms. Reproduce the change to verify causality.",
-        "State связывает обновление с ближайшим действием за предыдущие 150 мс. Для проверки причины воспроизведите изменение отдельно.",
-        "State ordnet ein Update der letzten Aktion innerhalb von 150 ms zu. Wiederhole die Änderung, um die Ursache zu prüfen.",
+        "Timeline → Session summary pairs a render with the nearest preceding action within 150 ms. Reproduce the change to verify causality.",
+        "Timeline → Session summary связывает обновление с ближайшим действием за предыдущие 150 мс. Для проверки причины воспроизведите изменение отдельно.",
+        "Timeline → Session summary ordnet ein Update der letzten Aktion innerhalb von 150 ms zu. Wiederhole die Änderung, um die Ursache zu prüfen.",
       ),
     ),
   ),
@@ -554,14 +583,23 @@ export const settings = pulse?.observeStorage(SecureStore, {
       "history",
       t("Read the history", "Как читать историю", "Verlauf lesen"),
       t(
-        "Open Keychain or Keystore and select All libraries. See completion time, library, method, result and duration. OK includes normal false or null returns. Click a row to open Timeline. The last 500 operations are shared across stores.",
-        "Откройте Keychain или Keystore и фильтр All libraries. В строке видны время завершения, библиотека, метод, результат и длительность. OK включает штатный возврат false или null. Нажмите строку для перехода в Timeline. Лимит в 500 последних операций общий для хранилищ.",
-        "Öffne Keychain oder Keystore und den Filter All libraries. Die Zeile zeigt Abschlusszeit, Bibliothek, Methode, Ergebnis und Dauer. OK umfasst reguläre Rückgaben von false oder null. Ein Klick öffnet Timeline. Alle Speicher teilen sich die letzten 500 Vorgänge.",
+        "Check Storage in Timeline and search by library name. Each row shows the completion time, method, result and duration. OK includes normal false or null returns. The last 500 operations are shared across libraries.",
+        "Отметьте Storage в Timeline и введите имя библиотеки в поиске. В строке видны время завершения, метод, результат и длительность. OK включает штатный возврат false или null. Лимит в 500 последних операций общий для библиотек.",
+        "Aktiviere Storage in der Timeline und suche nach der Bibliothek. Jede Zeile zeigt Zeitpunkt, Methode, Ergebnis und Dauer. OK umfasst reguläre Rückgaben von false oder null. Alle Bibliotheken teilen sich die letzten 500 Vorgänge.",
       ),
       t(
         "Direct imports elsewhere and native calls bypass the wrapper. The area selects the tab. A snapshot cannot identify the original writer of an existing item.",
         "Прямые импорты в других файлах и нативные вызовы обойдут обёртку. Поле area задаёт вкладку. По снимку уже существующей записи определить её автора нельзя.",
         "Direkte Importe und native Aufrufe umgehen den Wrapper. area wählt den Reiter. Aus einer Momentaufnahme lässt sich der ursprüngliche Verfasser eines Eintrags nicht ableiten.",
+      ),
+    ),
+    section(
+      "observed",
+      t("Storage tree", "Дерево хранилища", "Speicherbaum"),
+      t(
+        "Storage keeps up to 256 recently observed keys per ordinary library. `values: true` also stores ordinary values in history. For a current snapshot, provide `previewEntries`. Give each library a distinct name.",
+        "В Storage видно до 256 недавно замеченных ключей обычной библиотеки. Опция `values: true` запишет обычные значения и в историю. Для актуального снимка передайте `previewEntries`. Задайте каждой библиотеке своё имя.",
+        "Storage zeigt bis zu 256 zuletzt beobachtete Schlüssel je Bibliothek. `values: true` speichert ungeschützte Werte auch im Verlauf. Für aktuelle Daten nutze `previewEntries` und einen eigenen Namen pro Bibliothek.",
       ),
     ),
     section(
@@ -591,6 +629,16 @@ export const settings = pulse?.observeStorage(SecureStore, {
       "Sieh Metadaten ein, auf die die App zugreifen kann. Passwörter, Tokens und Schlüsselmaterial bleiben ausgeschlossen.",
     ),
     ["storage", "privacy"],
+    section(
+      "preview",
+      t("Test entries", "Тестовые записи", "Testeinträge"),
+      t(
+        "Enable `dangerAccess: true` in start only in local development. Supply a separate `previewEntries` reader for each library. In Storage → Keychain or Keystore, select Show development values. Values hide after 60 seconds, on navigation or loss of focus. Only return non-secret test data. Pulse does not enumerate system credentials or export private keys.",
+        "Включите `dangerAccess: true` в start только для локальной разработки. Передайте каждой библиотеке свою функцию `previewEntries`. В Storage → Keychain или Keystore нажмите «Показать тестовые значения». Данные скроются через 60 секунд, при уходе с экрана или потере фокуса. Возвращайте только несекретные тестовые данные. Pulse не перебирает системные пароли и не извлекает закрытые ключи.",
+        "Aktiviere `dangerAccess: true` in start nur für lokale Entwicklung. Gib jeder Bibliothek eine eigene Funktion `previewEntries`. Öffne Storage → Keychain oder Keystore und blende die Testwerte ein. Nach 60 Sekunden, bei Navigation oder Fokusverlust werden sie ausgeblendet. Nutze nur unkritische Testdaten. Pulse liest keine Systempasswörter oder privaten Schlüssel aus.",
+      ),
+      js("pulse?.storage(testLibrary, {\n  name: 'Test preferences', area: 'keychain',\n  previewEntries: async () => ({theme: await testLibrary.getItem('theme')}),\n})"),
+    ),
     section(
       "ios",
       t("iOS services", "Сервисы iOS", "iOS-Dienste"),
@@ -658,9 +706,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
         "Native Absturzberichte",
       ),
       t(
-        "Import an iOS .ips report or an Android crash or ANR log. Check Errors. Collect and symbolicate system logs separately. Remove private data first.",
-        "Импортируйте iOS .ips или журнал Android со сбоем или ANR. Проверьте Errors. Системные журналы собираются и символицируются отдельно. Удалите личные данные до загрузки.",
-        "Importiere einen iOS-Bericht im .ips-Format oder ein Android-Absturz- oder ANR-Protokoll. Prüfe Errors. Sammle und symbolisiere Systemberichte separat. Entferne vorher private Daten.",
+        "Import an iOS .ips report or an Android crash or ANR log. Check Timeline → Errors. Collect and symbolicate system logs separately. Remove private data first.",
+        "Импортируйте iOS .ips или журнал Android со сбоем или ANR. Проверьте Timeline → Errors. Системные журналы собираются и символицируются отдельно. Удалите личные данные до загрузки.",
+        "Importiere einen iOS-Bericht im .ips-Format oder ein Android-Absturz- oder ANR-Protokoll. Prüfe Timeline → Errors. Sammle und symbolisiere Systemberichte separat. Entferne vorher private Daten.",
       ),
       shell("./pulse-rn import SESSION_ID crash crash.ips"),
     ),
@@ -763,9 +811,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
         "Ersetze SESSION_ID durch eine id aus der ersten Antwort. Unter demselben Präfix liegen /analysis/{id}, /timeline/{id} und /events/{id}/{type}. Sende für POST /events application/json mit eindeutiger Sitzungs-ID, 1–512 Ereignissen und höchstens 512 KiB. Der vollständige Vertrag steht in docs/api.md im Archiv.",
       ),
       t(
-        "Use `/devices` to check current connections. Under `/rows/{id}`, use `timeline?kind=render` for renders or `error?hide=Network,Redux` to exclude two sources. Use `q` to find text and `exclude` to hide matches. Reuse the returned `anchor` with `offset` to scroll through up to 96 previews at a time.",
-        "Проверяйте подключения через `/devices`. Запрос `/rows/{id}/timeline?kind=render` выберет рендеры, а `/rows/{id}/error?hide=Network,Redux` скроет два источника ошибок. Поиск задаёт `q`, исключения — `exclude`. Передавайте полученный `anchor` вместе с `offset`, чтобы получать до 96 кратких строк за раз.",
-        "Prüfe Verbindungen mit `/devices`. Unter `/rows/{id}` zeigt `timeline?kind=render` die Renderings. Mit `error?hide=Network,Redux` blendest du zwei Fehlerquellen aus. Nutze `q` für die Suche und `exclude` zum Ausblenden. Übergib den erhaltenen `anchor` mit `offset` für bis zu 96 Kurzansichten pro Abruf.",
+        "Use `/devices` to check current connections. Under `/rows/{id}`, use `timeline?kind=network,state,error` to combine types or `error?hide=Network,Redux` to exclude two sources. Use `q` to find text and `exclude` to hide matches. Reuse the returned `anchor` with `offset` to scroll through up to 96 previews at a time.",
+        "Проверяйте подключения через `/devices`. Запрос `/rows/{id}/timeline?kind=network,state,error` объединит три типа, а `/rows/{id}/error?hide=Network,Redux` скроет два источника ошибок. Поиск задаёт `q`, исключения — `exclude`. Передавайте полученный `anchor` вместе с `offset`, чтобы получать до 96 кратких строк за раз.",
+        "Prüfe Verbindungen mit `/devices`. Unter `/rows/{id}` zeigt `timeline?kind=network,state,error` drei Ereignistypen. Mit `error?hide=Network,Redux` blendest du zwei Fehlerquellen aus. Nutze `q` für die Suche und `exclude` zum Ausblenden. Übergib den erhaltenen `anchor` mit `offset` für bis zu 96 Kurzansichten pro Abruf.",
       ),
       code(
         "json",

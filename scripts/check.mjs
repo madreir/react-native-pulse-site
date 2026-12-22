@@ -95,7 +95,7 @@ for (const ctx of [main, separate]) {
     assert.ok(guide.includes("Inspector → Settings"));
     assert.ok(guide.includes("No app connected"));
     assert.ok(guide.includes("Follow live"));
-    for (const term of ["Connected", "Disconnected", "deviceId", "Hide matching", "Local JS", "pulse.redux", "error?hide=Network,Redux"]) {
+    for (const term of ["dangerAccess", "previewEntries","liveState","inspectState","PulseUIFrames","Settings → Language","Session summary","Connected", "Disconnected", "deviceId", "Hide matching", "Local JS", "pulse.redux", "error?hide=Network,Redux"]) {
       assert.ok(guide.includes(term), `${lang} missing ${term}`);
     }
     assert.ok(guide.includes("Top endpoints"));
