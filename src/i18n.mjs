@@ -1,3 +1,4 @@
+import { version } from "./config.mjs";
 export const languages = { en: "English", ru: "Русский", de: "Deutsch" };
 export const tr = (en, ru, de) => ({ en, ru, de });
 export const labels = {
@@ -112,7 +113,7 @@ export function localize(lang) {
     Object.entries(labels).map(([k, v]) => [k, v[lang]]),
   );
 }
-export const installAgent = "npm install -D @madreir/react-native-pulse";
+export const installAgent = `npm install -D @madreir/react-native-pulse@${version}`;
 export const questions = [
   {
     slug: "debugger",

@@ -12,6 +12,7 @@ import {
   platforms,
   repository,
   releases,
+  version,
 } from "../src/config.mjs";
 import { guides } from "../src/guides.mjs";
 import { features, languages, labels, questions } from "../src/i18n.mjs";
@@ -123,15 +124,60 @@ for (const ctx of [main, separate]) {
       assert.ok(llms.includes(`](${link})`));
     for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
     const guide = read(target, root + "llms-full.txt");
-    const install = "npm install -D @madreir/react-native-pulse";
+    const install = `npm install -D @madreir/react-native-pulse@${version}`;
+    for (const option of [
+      "dangerAccess",
+      "previewEntries",
+      "liveState",
+      "allowStatePath",
+    ]) {
+      const mentions = search.filter((row) => row.text.includes(option));
+      assert.deepEqual(
+        mentions.map((row) => row.href),
+        [ctx.doc(lang) + "#install"],
+      );
+      assert.ok(
+        !guide.includes(option + ":"),
+        `${lang} uses retired option ${option}`,
+      );
+    }
+    for (const [slug, section, terms] of [
+      [
+        "state",
+        "tree",
+        ["inspectState", "Preferences", "Follow live", "__DEV__"],
+      ],
+      ["state", "history", ["stateValues: false", "Timeline"]],
+      [
+        "storage",
+        "observed",
+        ["********", "JSON", "light", "inspect", "profile"],
+      ],
+      ["storage", "plain", ["getAllKeys", "multiGet", "observeStorage"]],
+      [
+        "storage",
+        "two",
+        ["setItemAsync", "JSON.stringify", "pulse_demo", "contrast"],
+      ],
+      [
+        "secure",
+        "preview",
+        ["hasGenericPassword()", "settings.getItemAsync", "********"],
+      ],
+    ]) {
+      const href = ctx.doc(lang, slug) + "#" + section;
+      const row = search.find((entry) => entry.href === href);
+      for (const term of terms)
+        assert.ok(
+          row?.text.includes(term) && guide.includes(term),
+          `${href} missing ${term}`,
+        );
+    }
     assert.ok(guide.includes(install));
     assert.ok(guide.includes("Inspector → Settings"));
     assert.ok(guide.includes("No app connected"));
     assert.ok(guide.includes("Follow live"));
     for (const term of [
-      "dangerAccess",
-      "previewEntries",
-      "liveState",
       "inspectState",
       "PulseUIFrames",
       "Settings → Language",

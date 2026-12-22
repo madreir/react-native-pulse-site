@@ -1,3 +1,4 @@
+import { version } from "./config.mjs";
 import { installAgent, tr as t } from "./i18n.mjs";
 const guide = (slug, group, title, lead, related, ...sections) => ({
   slug,
@@ -21,7 +22,7 @@ export const guides = [
       "Установите Pulse RN и подключите отладочную сборку React Native для iOS или Android. Запишите первую сессию с JS-агентом без внешних зависимостей.",
       "Installiere Pulse RN und verbinde einen React-Native-Entwicklungsbuild für iOS oder Android. Der JavaScript-Agent benötigt keine Laufzeitabhängigkeiten.",
     ),
-    ["agent", "debugger", "overview", "storage"],
+    ["agent", "debugger", "overview", "state", "storage"],
     section(
       "launch",
       t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
@@ -41,9 +42,9 @@ export const guides = [
         "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
       ),
       t(
-        "Agent 0.5.5 sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
-        "В простое агент 0.5.5 периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
-        "Der Agent 0.5.5 sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
+        "The agent sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
+        "В простое агент периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
+        "Der Agent sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
       ),
       t(
         "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
@@ -51,9 +52,9 @@ export const guides = [
         "Unter dem Pulse RN-Logo steht die Version der laufenden App. Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
       ),
       t(
-        "Upgrading from a build released before the GitHub account rename? Install 0.5.5 or later manually once. Earlier builds trust a different workflow identity. Pulse RN verifies the Sigstore signature and archive checksum. It checks GitHub Releases on startup and daily. Choose `Install and restart` between recordings.",
-        "Если вы установили Pulse RN до переименования аккаунта GitHub, один раз установите 0.5.5 или новее вручную. Прежняя версия ожидает подпись со старым именем. Pulse RN проверяет подпись Sigstore и контрольную сумму архива. Проверка обновлений идёт при запуске и раз в сутки. Между записями выберите `Install and restart`.",
-        "Installiere nach der Umbenennung des GitHub-Kontos einmal manuell Version 0.5.5 oder neuer. Ältere Builds erwarten die alte Workflow-Identität. Pulse RN prüft die Sigstore-Signatur und die Prüfsumme des Archivs. Die Suche läuft beim Start und täglich. Wähle zwischen Aufnahmen `Install and restart`.",
+        "Upgrading from a build released before the GitHub account rename? Install the current desktop release manually once. Earlier builds trust a different workflow identity. Pulse RN verifies the Sigstore signature and archive checksum. It checks GitHub Releases on startup and daily. Choose `Install and restart` between recordings.",
+        "Если вы установили Pulse RN до переименования аккаунта GitHub, один раз установите актуальную версию вручную. Прежняя версия ожидает подпись со старым именем. Pulse RN проверяет подпись Sigstore и контрольную сумму архива. Проверка обновлений идёт при запуске и раз в сутки. Между записями выберите `Install and restart`.",
+        "Wenn dein Build aus der Zeit vor der Umbenennung des GitHub-Kontos stammt, installiere die aktuelle Version einmal manuell. Ältere Builds erwarten die alte Workflow-Identität. Pulse RN prüft die Sigstore-Signatur und die Prüfsumme des Archivs. Die Suche läuft beim Start und täglich. Wähle zwischen Aufnahmen `Install and restart`.",
       ),
       t(
         "Use Inspector → Check for updates to resume or check manually. Turn off Inspector → Automatic updates to stop background checks. The app needs a writable folder. Saved sessions and the agent in your project stay in place. On Windows and Linux, update the separate CLI and SDK manually.",
@@ -71,11 +72,21 @@ export const guides = [
       "install",
       t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
       t(
-        "Run this command in your React Native project. No Podfile or Gradle changes are needed. To connect without npm, choose Connect app → Standalone in Pulse RN. If the agent is already running, keep your current setup.",
-        "Выполните команду в корне проекта React Native. Podfile и Gradle менять не нужно. Для подключения без npm выберите Connect app → Standalone в Pulse RN. Если агент уже работает, оставьте текущую настройку.",
-        "Führe den Befehl im Stammverzeichnis deines React-Native-Projekts aus. Podfile und Gradle bleiben unverändert. Für die Einrichtung ohne npm wähle in Pulse RN Connect app → Standalone. Wenn der Agent bereits läuft, kannst du deine Einrichtung beibehalten.",
+        `For the live State and Storage trees, update both the desktop app and the agent to ${version}. Choose Inspector → Check for updates, then run this command in your React Native project. No Podfile or Gradle changes are needed.`,
+        `Для просмотра деревьев State и Storage обновите десктопное приложение и агент до ${version}. Выберите Inspector → Check for updates, затем выполните команду в проекте React Native. Podfile и Gradle менять не нужно.`,
+        `Aktualisiere die Desktop-App und den Agenten auf ${version}, um die Live-Bäume in State und Storage zu sehen. Wähle Inspector → Check for updates und führe diesen Befehl im React-Native-Projekt aus. Podfile und Gradle bleiben unverändert.`,
       ),
       shell(installAgent),
+      t(
+        "Without npm, replace both `pulse-rn.js` and `pulse-rn.d.ts` from Connect app → Standalone. The desktop updater leaves your project files untouched.",
+        "Если вы работаете без npm, замените файлы `pulse-rn.js` и `pulse-rn.d.ts` из Connect app → Standalone. При обновлении десктопного приложения файлы проекта остаются прежними.",
+        "Ohne npm ersetze `pulse-rn.js` und `pulse-rn.d.ts` über Connect app → Standalone. Das Desktop-Update lässt deine Projektdateien unverändert.",
+      ),
+      t(
+        "Upgrading an existing project? Remove `liveState`, `allowStatePath` and `dangerAccess` from `start` and `previewEntries` from your storage options. Reload the development build with test data. Both trees now work in every recording mode.",
+        "При обновлении проекта удалите `liveState`, `allowStatePath` и `dangerAccess` из `start`, а `previewEntries` из настроек хранилищ. Перезапустите отладочную сборку с тестовыми данными. Оба дерева теперь доступны во всех режимах записи.",
+        "Entferne beim Umstieg `liveState`, `allowStatePath` und `dangerAccess` aus `start` sowie `previewEntries` aus den Speicheroptionen. Lade den Entwicklungsbuild mit Testdaten neu. Beide Bäume sind in allen Aufnahmemodi verfügbar.",
+      ),
     ),
     section(
       "device",
@@ -139,6 +150,11 @@ export const guides = [
         "`inspect` is the default when mode is omitted. It also collects renders and payloads. `profile` adds prop reference analysis and checkpoints when screens close.",
         "`inspect` используется при пропуске mode и включает рендеры и содержимое сообщений. `profile` дополнительно анализирует ссылки props и ставит контрольные точки при закрытии экранов.",
         "Ohne mode gilt `inspect` mit Renderings und Inhalten. `profile` ergänzt die Prüfung von Prop-Referenzen und Messpunkte beim Schließen von Ansichten.",
+      ),
+      t(
+        "These modes affect recordings. State and Storage always open with every branch expanded. Neither `stateValues: false` nor `filter(event)` hides data in the live trees.",
+        "Режим определяет, что попадёт в запись. В State и Storage все ветви сразу раскрыты. Настройки `stateValues: false` и `filter(event)` не скрывают данные в этих деревьях.",
+        "Die Modi steuern die Aufzeichnung. In State und Storage sind alle Zweige beim Öffnen ausgeklappt. Weder `stateValues: false` noch `filter(event)` blenden Daten in den Live-Bäumen aus.",
       ),
       js(`const options = {
   mode: 'light' as const,
@@ -485,22 +501,52 @@ export const guides = [
   guide(
     "state",
     1,
-    t("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
+    t("State", "State", "State"),
     t(
-      "Inspect live Redux, Zustand and other stores in State. Select State in Timeline to trace the actions that changed your React Native app.",
-      "Откройте State, чтобы проверить текущее состояние Redux, Zustand и других сторов. Отметьте State в Timeline для просмотра истории действий.",
-      "Prüfe Redux, Zustand und weitere Stores live unter State. Aktiviere State in der Timeline, um die Aktionen in deiner React-Native-App nachzuvollziehen.",
+      "Open State to see the full tree of a connected Redux, Zustand or custom store. Use Timeline → State to find the action that changed a field.",
+      "В State видно всё дерево подключённого стора Redux, Zustand или собственного хранилища состояния. В Timeline → State найдите действие, которое изменило поле.",
+      "Unter State siehst du den ganzen Baum eines verbundenen Redux-, Zustand- oder eigenen Stores. Suche unter Timeline → State nach der Aktion, die ein Feld geändert hat.",
     ),
-    ["renders", "storage", "plugins"],
+    ["storage", "agent", "renders", "privacy"],
     section(
       "tree",
-      t("Current state", "Текущее состояние", "Aktueller Zustand"),
       t(
-        "Live trees require the desktop app, `__DEV__` and a loopback connection. Expand a key to fetch its children. The agent skips getters and masks sensitive fields. Live preview works in light mode. Explicit `stateValues: false` also disables preview unless `liveState: true` is set. Use `allowStatePath` to restrict branches. Live snapshots stay out of recordings.",
-        "Для дерева нужны десктопное приложение, `__DEV__` и локальное подключение. Раскройте ключ, чтобы запросить дочерние ветви. Агент пропускает геттеры и маскирует чувствительные поля. Дерево работает в light. Явное `stateValues: false` отключает и просмотр, вернуть только его можно через `liveState: true`. Ограничивайте ветви через `allowStatePath`. Живые снимки не попадают в историю.",
-        "Live-Daten erfordern die Desktop-App, `__DEV__` und eine Loopback-Verbindung. Öffne einen Schlüssel, um Unterzweige anzufordern. Getter werden übersprungen und sensible Felder maskiert. Die Ansicht funktioniert im Light-Modus. Bei `stateValues: false` ist sie nur mit `liveState: true` aktiv. Begrenze Zweige mit `allowStatePath`. Live-Aufnahmen bleiben außerhalb der Datenbank.",
+        "Inspect a live store",
+        "Как открыть дерево",
+        "Einen Store live ansehen",
       ),
-      js("const unsubscribe = pulse?.inspectState('Cart', () => cart.getState())\npulse?.mobx(spy, () => toJS(store))"),
+      t(
+        "Import `pulse` from `inspector.ts` and register a reader after creating your store. For a quick test, use this sample object. For your own store, replace the reader with `() => store.getState()`.",
+        "Импортируйте `pulse` из `inspector.ts` и зарегистрируйте функцию чтения после создания стора. Для проверки подойдёт тестовый объект из примера. Для своего стора замените функцию на `() => store.getState()`.",
+        "Importiere `pulse` aus `inspector.ts` und registriere nach dem Erstellen des Stores eine Lesefunktion. Probiere es mit diesem Testobjekt aus. Verwende für deinen Store `() => store.getState()`.",
+      ),
+      js(`import { pulse } from './inspector'
+
+const preferences = { theme: { name: 'dark', contrast: 2 } }
+const unsubscribe = pulse?.inspectState('Preferences', () => preferences)`),
+      t(
+        "Select the connected device in the desktop app. If you opened a saved session, choose Sessions → Follow live. Open State and find `Preferences → theme → name`. All branches open automatically in `light`, `inspect` and `profile`. You should see `dark` immediately. Search for a key or value, collapse a branch or choose Refresh to read the store again.",
+        "Выберите подключённое устройство в десктопном приложении. Если открыли запись, вернитесь к текущей сессии через Sessions → Follow live. В State найдите `Preferences → theme → name`. В `light`, `inspect` и `profile` все ветви сразу раскрыты. Вы увидите значение `dark`. Можно искать по ключу или значению, сворачивать ветви и обновлять снимок кнопкой Refresh.",
+        "Wähle in der Desktop-App das verbundene Gerät. Kehre aus einer gespeicherten Sitzung über Sessions → Follow live zurück. Öffne State und suche `Preferences → theme → name`. In `light`, `inspect` und `profile` sind alle Zweige aufgeklappt. Du siehst `dark` sofort. Suche nach Schlüsseln oder Werten, klappe Zweige ein oder lies den Store mit Refresh erneut aus.",
+      ),
+      t(
+        "Live trees require `__DEV__` and a local HTTP connection, by default `http://127.0.0.1:7391`. Use test data only. State shows values without masking, including sensitive fields. The agent skips getters and marks circular references. A warning appears if the snapshot exceeds the size or depth limit.",
+        "Для просмотра нужны `__DEV__` и локальное подключение по HTTP. Адрес по умолчанию — `http://127.0.0.1:7391`. Используйте только тестовые данные. В State все значения видны без маскирования, включая чувствительные поля. Агент пропускает геттеры и отмечает циклические ссылки. Если снимок слишком большой или глубокий, появится предупреждение.",
+        "Die Live-Ansicht braucht `__DEV__` und eine lokale HTTP-Verbindung, standardmäßig über `http://127.0.0.1:7391`. Nutze nur Testdaten. State zeigt alle Werte im Klartext, auch sensible Felder. Der Agent überspringt Getter und markiert Zirkelbezüge. Bei Überschreitung der Größen- oder Tiefengrenze erscheint eine Warnung.",
+      ),
+    ),
+    section(
+      "history",
+      t(
+        "Changes in Timeline",
+        "Изменения в Timeline",
+        "Änderungen in der Timeline",
+      ),
+      t(
+        "`inspectState` supplies the current tree. Call `unsubscribe?.()` to remove it. To record actions, use an adapter below. In `light`, Timeline records the names of changed fields. In `inspect` and `profile` it also records changes with sensitive fields masked by default. Set `stateValues: false` in `start` to keep only field names in any mode.",
+        "`inspectState` даёт текущее дерево. Вызовите `unsubscribe?.()`, чтобы убрать его. Для записи действий подключите один из адаптеров ниже. В режиме `light` Timeline сохраняет имена изменённых полей. В `inspect` и `profile` по умолчанию записываются и сами изменения. Агент маскирует чувствительные поля. Чтобы оставлять только имена в любом режиме, укажите `stateValues: false` в `start`.",
+        "`inspectState` liefert den aktuellen Baum. Mit `unsubscribe?.()` entfernst du ihn. Nutze einen der folgenden Adapter, um Aktionen aufzuzeichnen. In `light` erfasst die Timeline die Namen geänderter Felder. In `inspect` und `profile` speichert sie standardmäßig auch die Änderungen und maskiert sensible Felder. Mit `stateValues: false` in `start` bleiben in jedem Modus nur die Feldnamen im Verlauf.",
+      ),
     ),
     section(
       "instances",
@@ -509,9 +555,9 @@ export const guides = [
         "const off = pulse?.scope('Checkout').zustand(useCheckout)\npulse?.scope('Catalog').query(queryClient)",
       ),
       t(
-        "Even two Zustand stores can have separate scopes. Light mode keeps field names. Enable stateValues only on test data. Call `off?.()` to unsubscribe.",
-        "Даже двум сторам Zustand можно дать разные имена через scope. В light сохраняются названия полей. Включайте stateValues только на тестовых данных. Для отписки вызовите `off?.()`.",
-        "Auch zwei Zustand-Stores erhalten eigene Namen per scope. Light zeichnet Feldnamen auf. Nutze stateValues nur mit Testdaten. `off?.()` beendet das Abonnement.",
+        "Give each instance its own `scope`, even when both use Zustand. Call `off?.()` to unsubscribe.",
+        "Задайте каждому экземпляру свой `scope`, даже если оба используют Zustand. Для отписки вызовите `off?.()`.",
+        "Gib jeder Instanz einen eigenen `scope`, auch bei zwei Zustand-Stores. Mit `off?.()` beendest du das Abonnement.",
       ),
     ),
     section(
@@ -532,7 +578,7 @@ export const guides = [
   : getDefault()`),
       js(`pulse?.zustand(useCart, 'Cart')
 pulse?.query(queryClient) // TanStack Query
-pulse?.mobx(spy) // MobX
+pulse?.mobx(spy, () => toJS(store)) // MobX
 pulse?.jotai(store, cartAtom, 'Cart')
 pulse?.apollo(client, PRODUCTS_QUERY, variables)
 pulse?.xstate(actor)
@@ -547,20 +593,68 @@ pulse?.form(form) // React Hook Form`),
   guide(
     "storage",
     1,
-    t("Storage history", "История хранилищ", "Speicherverlauf"),
+    t("Storage", "Storage", "Storage"),
     t(
-      "Trace AsyncStorage and MMKV reads and writes in one session. Name each library in your shared storage service and call it through the returned wrapper.",
-      "Отслеживайте чтение и запись в AsyncStorage и MMKV в одной сессии. Задайте библиотекам имена в общем сервисе хранилищ и вызывайте их через полученные обёртки.",
-      "Verfolge Lese- und Schreibzugriffe auf AsyncStorage und MMKV in einer Sitzung. Benenne jede Bibliothek im Speicherdienst und nutze die zurückgegebenen Wrapper.",
+      "Inspect AsyncStorage, MMKV and secure storage in a live session. Storage expands JSON objects and arrays inside strings. Click the stars to reveal individual values.",
+      "В Storage можно посмотреть данные AsyncStorage, MMKV и защищённых хранилищ в текущей сессии. JSON-объекты и массивы внутри строк раскрываются в дерево. Нажмите на звёздочки, чтобы увидеть нужное значение.",
+      "Prüfe AsyncStorage, MMKV und geschützte Speicher in einer laufenden Sitzung. Storage klappt JSON-Objekte und Arrays in Zeichenketten auf. Klicke auf die Sternchen, um einzelne Werte einzublenden.",
     ),
     ["secure", "state", "privacy"],
     section(
-      "two",
-      t("Two libraries", "Две библиотеки", "Zwei Bibliotheken"),
+      "observed",
+      t("Read the tree", "Как читать дерево", "Den Baum lesen"),
       t(
-        "If both packages are already installed, put this module next to inspector.ts. Import auth and settings in the app. No additional native module is required for history.",
-        "Если обе библиотеки уже установлены, положите модуль рядом с inspector.ts. Импортируйте auth и settings в приложении. Для истории дополнительный нативный модуль не нужен.",
-        "Sind beide Pakete installiert, lege dieses Modul neben inspector.ts ab. Importiere auth und settings in der App. Für den Verlauf ist kein weiteres natives Modul erforderlich.",
+        "Select the connected device in the desktop app and open Storage. From a saved recording, choose Sessions → Follow live first. All branches start expanded in `light`, `inspect` and `profile`. Keys are visible. Click `********` next to a field to reveal its value. Click again to hide it.",
+        "Выберите подключённое устройство в десктопном приложении и откройте Storage. Из сохранённой записи сначала вернитесь через Sessions → Follow live. В `light`, `inspect` и `profile` все ветви сразу раскрыты. Имена ключей видны. Нажмите на `********` рядом с полем, чтобы увидеть его значение. Повторный клик скроет его.",
+        "Wähle in der Desktop-App das verbundene Gerät und öffne Storage. Kehre aus einer Aufnahme zuerst über Sessions → Follow live zurück. In `light`, `inspect` und `profile` sind alle Zweige aufgeklappt. Die Schlüssel sind sichtbar. Klicke neben einem Feld auf `********`, um den Wert einzublenden. Ein weiterer Klick verbirgt ihn.",
+      ),
+      t(
+        "Search matches keys and visible values. A value hides again when it changes, its branch collapses, you switch tabs or the window loses focus. Invalid JSON stays a string.",
+        "Поиск работает по ключам и видимым значениям. Значение снова скроется при изменении, сворачивании ветви, смене вкладки или потере фокуса окна. Если JSON не удалось разобрать, останется исходная строка.",
+        "Die Suche findet Schlüssel und sichtbare Werte. Ein Wert wird wieder verdeckt, wenn er sich ändert, du den Zweig einklappst, den Tab wechselst oder das Fenster den Fokus verliert. Ungültiges JSON bleibt eine Zeichenkette.",
+      ),
+      t(
+        "Use test data in `__DEV__` over local HTTP. The desktop receives the original values in memory. Stars only hide them on screen. Live snapshots stay out of recordings and exports.",
+        "Используйте тестовые данные в `__DEV__` и локальное подключение по HTTP. Исходные значения передаются в память десктопного приложения. Звёздочки скрывают их только на экране. Снимки дерева не попадают в запись и экспорт.",
+        "Nutze Testdaten in `__DEV__` über eine lokale HTTP-Verbindung. Die Desktop-App erhält die Originalwerte im Arbeitsspeicher. Sternchen verbergen sie nur auf dem Bildschirm. Live-Daten gelangen weder in Aufnahmen noch in Exporte.",
+      ),
+    ),
+    section(
+      "plain",
+      t(
+        "AsyncStorage and MMKV",
+        "AsyncStorage и MMKV",
+        "AsyncStorage und MMKV",
+      ),
+      js(`import AsyncStorage from '@react-native-async-storage/async-storage'
+import { pulse } from './inspector'
+
+export const cache = pulse?.observeStorage(AsyncStorage, {
+  name: 'Cache',
+}) ?? AsyncStorage`),
+      t(
+        "Use `cache` throughout your app. `observeStorage` returns a wrapper and works with read-only modules. For an MMKV instance with writable methods, `storage` wraps them in place. Call `undo?.()` to restore them.",
+        "Используйте `cache` в приложении. `observeStorage` возвращает обёртку и работает с модулями только для чтения. У экземпляра MMKV с изменяемыми методами `storage` оборачивает их на месте. Вызов `undo?.()` вернёт исходные методы.",
+        "Verwende `cache` in der App. `observeStorage` liefert einen Wrapper und funktioniert mit schreibgeschützten Modulen. Bei einer MMKV-Instanz mit beschreibbaren Methoden ersetzt `storage` die Methoden direkt. Mit `undo?.()` stellst du sie wieder her.",
+      ),
+      js("const undo = pulse?.storage(mmkv, { name: 'Preferences' })"),
+      t(
+        "With `getAllKeys` and `multiGet`, `getItem` or typed readers such as `getString`, the agent can read existing entries. If listing or reading keys is unavailable, the tree shows successful reads and writes observed during the current session.",
+        "Если у библиотеки есть `getAllKeys` и один из методов чтения (`multiGet`, `getItem` или типизированный метод вроде `getString`), агент может показать уже сохранённые записи. Если получить ключи или прочитать их не удалось, дерево строится по успешным чтениям и записям текущей сессии.",
+        "Mit `getAllKeys` und `multiGet`, `getItem` oder typisierten Methoden wie `getString` kann der Agent bestehende Einträge lesen. Kann er die Schlüssel nicht auflisten oder auslesen, zeigt der Baum die in der aktuellen Sitzung beobachteten erfolgreichen Lese- und Schreibvorgänge.",
+      ),
+    ),
+    section(
+      "two",
+      t(
+        "Two secure stores",
+        "Два защищённых хранилища",
+        "Zwei geschützte Speicher",
+      ),
+      t(
+        "If you use react-native-keychain and expo-secure-store, save this as `two-stores.ts` next to `inspector.ts`. Give each library a distinct `name`. Always set `area` for secure storage. It selects the Keychain or Keystore tab.",
+        "Если вы используете react-native-keychain и expo-secure-store, сохраните пример в `two-stores.ts` рядом с `inspector.ts`. Задайте библиотекам разные `name`. Для защищённого хранилища всегда указывайте `area`. От него зависит вкладка Keychain или Keystore.",
+        "Nutzt du react-native-keychain und expo-secure-store, speichere dieses Modul als `two-stores.ts` neben `inspector.ts`. Vergib für jede Bibliothek einen eigenen `name`. Setze bei geschützten Speichern immer `area`. Damit wählst du den Tab Keychain oder Keystore.",
       ),
       js(`import { Platform } from 'react-native'
 import * as Keychain from 'react-native-keychain'
@@ -575,8 +669,24 @@ export const auth = pulse?.observeStorage(Keychain, {
 export const settings = pulse?.observeStorage(SecureStore, {
   area, name: 'App · SecureStore',
 }) ?? SecureStore`),
-      js(
-        "await auth.hasGenericPassword()\nawait settings.getItemAsync('theme')",
+      t(
+        "Import the wrappers in your app. Run this from a debug button with a fresh test key.",
+        "Импортируйте обёртки в приложение. Вызовите эту функцию с отладочной кнопки. Для примера возьмите свободный тестовый ключ.",
+        "Importiere die Wrapper in deine App. Rufe diese Funktion über eine Debug-Schaltfläche mit einem freien Testschlüssel auf.",
+      ),
+      js(`import { auth, settings } from './two-stores'
+
+async function testStorage() {
+  if (!__DEV__) return
+  await auth.hasGenericPassword()
+  await settings.setItemAsync('pulse_demo', JSON.stringify({
+    theme: { name: 'dark', contrast: 2 },
+  }))
+}`),
+      t(
+        "In Storage → Keychain on iOS or Storage → Keystore on Android, find `App · SecureStore → pulse_demo → theme`. Click the stars beside `name`. You should see `dark` while `contrast` stays hidden. After the test, run `await settings.deleteItemAsync('pulse_demo')`.",
+        "Откройте Storage → Keychain на iOS или Storage → Keystore на Android. Найдите `App · SecureStore → pulse_demo → theme`. Нажмите на звёздочки рядом с `name`. Появится `dark`, а `contrast` останется скрытым. После проверки удалите тестовую запись через `await settings.deleteItemAsync('pulse_demo')`.",
+        "Öffne unter iOS Storage → Keychain oder unter Android Storage → Keystore. Suche `App · SecureStore → pulse_demo → theme`. Klicke auf die Sternchen neben `name`. Jetzt siehst du `dark`, während `contrast` verborgen bleibt. Lösche den Testeintrag danach mit `await settings.deleteItemAsync('pulse_demo')`.",
       ),
     ),
     section(
@@ -588,34 +698,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
         "Aktiviere Storage in der Timeline und suche nach der Bibliothek. Jede Zeile zeigt Zeitpunkt, Methode, Ergebnis und Dauer. OK umfasst reguläre Rückgaben von false oder null. Alle Bibliotheken teilen sich die letzten 500 Vorgänge.",
       ),
       t(
-        "Direct imports elsewhere and native calls bypass the wrapper. The area selects the tab. A snapshot cannot identify the original writer of an existing item.",
-        "Прямые импорты в других файлах и нативные вызовы обойдут обёртку. Поле area задаёт вкладку. По снимку уже существующей записи определить её автора нельзя.",
-        "Direkte Importe und native Aufrufe umgehen den Wrapper. area wählt den Reiter. Aus einer Momentaufnahme lässt sich der ursprüngliche Verfasser eines Eintrags nicht ableiten.",
-      ),
-    ),
-    section(
-      "observed",
-      t("Storage tree", "Дерево хранилища", "Speicherbaum"),
-      t(
-        "Storage keeps up to 256 recently observed keys per ordinary library. `values: true` also stores ordinary values in history. For a current snapshot, provide `previewEntries`. Give each library a distinct name.",
-        "В Storage видно до 256 недавно замеченных ключей обычной библиотеки. Опция `values: true` запишет обычные значения и в историю. Для актуального снимка передайте `previewEntries`. Задайте каждой библиотеке своё имя.",
-        "Storage zeigt bis zu 256 zuletzt beobachtete Schlüssel je Bibliothek. `values: true` speichert ungeschützte Werte auch im Verlauf. Für aktuelle Daten nutze `previewEntries` und einen eigenen Namen pro Bibliothek.",
-      ),
-    ),
-    section(
-      "plain",
-      t(
-        "AsyncStorage and MMKV",
-        "AsyncStorage и MMKV",
-        "AsyncStorage und MMKV",
-      ),
-      js(
-        "const undo = pulse?.storage(mmkv, { name: 'Preferences' })\npulse?.storage(AsyncStorage, { name: 'Cache' })",
-      ),
-      t(
-        "This wraps writable methods in place. Pass `methods` for custom names. Ordinary values are off by default. For sensitive storage always set the secure area.",
-        "Это оборачивает изменяемые методы на месте. Для нестандартных имён укажите `methods`. Значения по умолчанию выключены. Для защищённого хранилища всегда задавайте соответствующую область.",
-        "Dies umschließt beschreibbare Methoden direkt. Eigene Namen gehören in `methods`. Werte bleiben standardmäßig aus. Gib für sensible Speicher immer den geschützten Bereich an.",
+        "For ordinary storage, `values: true` adds eligible values to recorded operations after masking. For secure storage, history omits values and sizes. `showNames: true` can include key or service names in history. Neither setting changes the live tree.",
+        "Для обычных хранилищ `values: true` добавляет в историю доступные значения после маскирования. У защищённых хранилищ значения и их размер в историю не попадают. С `showNames: true` в ней могут появиться имена ключей или сервисов. При этом текущее дерево останется прежним.",
+        "Bei regulären Speichern nimmt `values: true` geeignete Werte nach der Maskierung in den Verlauf auf. Bei geschützten Speichern fehlen dort Werte und Größen. Mit `showNames: true` können Schlüssel- oder Dienstnamen im Verlauf erscheinen. Beide Optionen lassen den Live-Baum unverändert.",
       ),
     ),
   ),
@@ -624,20 +709,56 @@ export const settings = pulse?.observeStorage(SecureStore, {
     1,
     t("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
     t(
-      "Inspect metadata available to this app. Passwords, tokens and key bytes are excluded.",
-      "Просматривайте доступные приложению метаданные. Пароли, токены и байты ключей исключены.",
-      "Sieh Metadaten ein, auf die die App zugreifen kann. Passwörter, Tokens und Schlüsselmaterial bleiben ausgeschlossen.",
+      "See the test values your app reads or writes through a secure storage wrapper. Request a separate system snapshot for service names and key attributes.",
+      "Посмотрите тестовые значения, которые приложение читает или записывает через обёртку защищённого хранилища. Имена сервисов и атрибуты ключей можно запросить отдельным системным снимком.",
+      "Prüfe Testwerte, die deine App über einen Wrapper liest oder schreibt. Dienstnamen und Schlüsselattribute kannst du separat als Systemdaten abrufen.",
     ),
     ["storage", "privacy"],
     section(
       "preview",
-      t("Test entries", "Тестовые записи", "Testeinträge"),
       t(
-        "Enable `dangerAccess: true` in start only in local development. Supply a separate `previewEntries` reader for each library. In Storage → Keychain or Keystore, select Show development values. Values hide after 60 seconds, on navigation or loss of focus. Only return non-secret test data. Pulse does not enumerate system credentials or export private keys.",
-        "Включите `dangerAccess: true` в start только для локальной разработки. Передайте каждой библиотеке свою функцию `previewEntries`. В Storage → Keychain или Keystore нажмите «Показать тестовые значения». Данные скроются через 60 секунд, при уходе с экрана или потере фокуса. Возвращайте только несекретные тестовые данные. Pulse не перебирает системные пароли и не извлекает закрытые ключи.",
-        "Aktiviere `dangerAccess: true` in start nur für lokale Entwicklung. Gib jeder Bibliothek eine eigene Funktion `previewEntries`. Öffne Storage → Keychain oder Keystore und blende die Testwerte ein. Nach 60 Sekunden, bei Navigation oder Fokusverlust werden sie ausgeblendet. Nutze nur unkritische Testdaten. Pulse liest keine Systempasswörter oder privaten Schlüssel aus.",
+        "Why is the tree empty?",
+        "Почему дерево пустое?",
+        "Warum ist der Baum leer?",
       ),
-      js("pulse?.storage(testLibrary, {\n  name: 'Test preferences', area: 'keychain',\n  previewEntries: async () => ({theme: await testLibrary.getItem('theme')}),\n})"),
+      t(
+        "Open a live desktop session in `__DEV__` over local HTTP. Connect the library with `observeStorage`. Check `area` and select Keychain on iOS or Keystore on Android. If a tab is hidden, enable it in Inspector → Settings.",
+        "Откройте текущую сессию в десктопном приложении. Нужны `__DEV__` и локальное подключение по HTTP. Подключите библиотеку через `observeStorage`. Проверьте `area` и выберите Keychain на iOS или Keystore на Android. Если вкладка скрыта, включите её в Inspector → Settings.",
+        "Öffne eine Live-Sitzung in der Desktop-App mit `__DEV__` über lokales HTTP. Binde die Bibliothek mit `observeStorage` ein. Prüfe `area` und wähle Keychain unter iOS oder Keystore unter Android. Aktiviere ausgeblendete Tabs unter Inspector → Settings.",
+      ),
+      t(
+        "Only successful reads and writes through the wrapper in this session supply values. Direct imports of the original library, native calls and earlier operations bypass it. Pulse RN never requests credentials on its own. `hasGenericPassword()` checks existence only. Its call appears in Timeline, but it supplies no value for the tree.",
+        "Значения появляются после успешного чтения или записи через обёртку в этой сессии. Прямые импорты исходной библиотеки, нативные вызовы и операции до подключения обёртка не видит. Pulse RN сам не запрашивает пароли. Вызов `hasGenericPassword()` проверяет только наличие записи. Он появится в Timeline, но значения для дерева не вернёт.",
+        "Nur erfolgreiche Lese- und Schreibvorgänge über den Wrapper in dieser Sitzung liefern Werte. Direkte Importe der Bibliothek, native Aufrufe und frühere Vorgänge bleiben unsichtbar. Pulse RN fragt selbst keine Zugangsdaten ab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert. Der Aufruf erscheint in der Timeline, liefert aber keinen Wert für den Baum.",
+      ),
+      t(
+        "Using expo-secure-store alone? Call `testSecureStore()` from a debug button. It reads a test entry or creates one if the key is missing. No extra native module is required.",
+        "Если вы используете только expo-secure-store, вызовите `testSecureStore()` с отладочной кнопки. Функция прочитает тестовую запись или создаст её, если ключа ещё нет. Дополнительный нативный модуль не нужен.",
+        "Nutzt du nur expo-secure-store? Rufe `testSecureStore()` über eine Debug-Schaltfläche auf. Die Funktion liest einen Testeintrag oder legt ihn an, falls der Schlüssel fehlt. Dafür brauchst du kein zusätzliches natives Modul.",
+      ),
+      js(`import { Platform } from 'react-native'
+import * as SecureStore from 'expo-secure-store'
+import { pulse } from './inspector'
+
+const settings = pulse?.observeStorage(SecureStore, {
+  area: Platform.OS === 'ios' ? 'keychain' : 'keystore',
+  name: 'App · SecureStore',
+}) ?? SecureStore
+
+export async function testSecureStore() {
+  if (!__DEV__ || !pulse) return
+  const key = 'pulse_demo'
+  if ((await settings.getItemAsync(key)) === null) {
+    await settings.setItemAsync(key, JSON.stringify({
+      theme: { name: 'dark', contrast: 2 },
+    }))
+  }
+}`),
+      t(
+        "Find `pulse_demo` under `App · SecureStore`. Click `********` to show a single field and click the value to hide it. Removing an entry through the wrapper removes it from the tree. Use test data only. The desktop receives the original values even when they are hidden on screen.",
+        "Найдите `pulse_demo` в `App · SecureStore`. Нажмите `********`, чтобы увидеть одно поле, и нажмите на значение, чтобы скрыть его. Удаление записи через обёртку уберёт её из дерева. Используйте только тестовые данные. Компьютер получает исходные значения, даже когда они скрыты на экране.",
+        "Suche `pulse_demo` unter `App · SecureStore`. Klicke auf `********`, um ein Feld einzublenden, und auf den Wert, um ihn wieder zu verbergen. Löschst du den Eintrag über den Wrapper, verschwindet er aus dem Baum. Nutze nur Testdaten. Die Desktop-App erhält auch bei verdeckter Anzeige die Originalwerte.",
+      ),
     ),
     section(
       "ios",
@@ -657,9 +778,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
         "Optionale native Momentaufnahme",
       ),
       t(
-        "Install the module from the extracted archive and rebuild the debug app. Run the second command only for iOS.",
-        "Установите модуль из архива и пересоберите отладочное приложение. Вторая команда нужна только на iOS.",
-        "Installiere das Modul aus dem Archiv und erstelle den Debug-Build neu. Der zweite Befehl gilt nur für iOS.",
+        "The optional system snapshot contains metadata only. Install the module from the extracted archive and rebuild the debug app. Run the second command only for iOS.",
+        "В системном снимке только метаданные. Установите модуль из архива и пересоберите отладочное приложение. Вторая команда нужна только на iOS.",
+        "Die Systemaufnahme enthält nur Metadaten. Installiere das Modul aus dem Archiv und erstelle den Debug-Build neu. Der zweite Befehl gilt nur für iOS.",
       ),
       shell(
         'npm install --install-links "/path/to/Pulse RN/native/secure"\n(cd ios && pod install)',
@@ -883,6 +1004,11 @@ export const settings = pulse?.observeStorage(SecureStore, {
     section(
       "data",
       t("What gets stored", "Что сохраняется", "Gespeicherte Daten"),
+      t(
+        "The agent sends live State and Storage snapshots to the desktop app without redaction, including sensitive fields. The stars in Storage only hide values on screen. Snapshots stay in memory and are excluded from SQLite and exports. Timeline records events separately and can include state changes and ordinary storage values.",
+        "Агент передаёт снимки State и Storage в десктопное приложение целиком, включая чувствительные поля. Звёздочки в Storage скрывают значения только на экране. Снимки остаются в памяти и не попадают в SQLite и экспорт. В Timeline отдельно записываются события, в которых могут быть изменения состояния и значения обычных хранилищ.",
+        "Der Agent überträgt Live-Daten aus State und Storage einschließlich sensibler Felder ungeschwärzt an die Desktop-App. Die Sternchen in Storage verbergen Werte nur auf dem Bildschirm. Die Daten bleiben im Arbeitsspeicher und gelangen weder in SQLite noch in Exporte. Die Timeline zeichnet Ereignisse separat auf und kann Zustandsänderungen und Werte aus regulären Speichern enthalten.",
+      ),
       t(
         "Local processes can access the API without a password. SQLite is unencrypted. Headers, URLs, errors, payloads and store values can contain personal data even after masking. Review files before sharing. Enable only the collectors you need.",
         "API доступен локальным процессам без пароля. SQLite хранит данные без шифрования. Даже после маскирования в заголовках, URL, ошибках, телах и состоянии могут остаться личные данные. Проверяйте файлы перед отправкой. Включайте только нужные сборщики.",

@@ -3,6 +3,7 @@ const a = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
 (async () => {
+  const { installAgent } = await import("../src/i18n.mjs");
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const ctx = await browser.newContext({
     locale: "en",
@@ -81,7 +82,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       "cargo run --release --locked --manifest-path desktop/Cargo.toml",
     );
     await p.keyboard.press("Control+k");
-    await p.locator("dialog input").fill("observeStorage");
+    await p.locator("dialog input").fill("expo-secure-store");
     await p.locator("#results a").first().waitFor();
     await p.keyboard.press("Enter");
     await p.waitForURL(/storage\/#two/);
@@ -98,10 +99,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       .locator(".questions details")
       .filter({ hasText: "@madreir/react-native-pulse" });
     await install.locator("summary").click();
-    a.equal(
-      await install.locator("code").first().innerText(),
-      "npm install -D @madreir/react-native-pulse",
-    );
+    a.equal(await install.locator("code").first().innerText(), installAgent);
     await fit();
     await click(".primary");
     await shot("mobile-doc");
@@ -113,6 +111,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       for (const slug of [
         "",
         "docs/",
+        "docs/state/",
         "docs/storage/",
         "docs/automation/",
         "docs/overview/",
