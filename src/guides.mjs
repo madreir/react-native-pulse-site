@@ -17,9 +17,9 @@ export const guides = [
     0,
     t("Quick start", "Быстрый старт", "Schnellstart"),
     t(
-      "Connect a development build to start a local recording. The JavaScript agent has no runtime dependencies.",
-      "Подключите отладочную сборку, чтобы начать локальную запись. У JS-агента нет внешних зависимостей.",
-      "Verbinde einen Entwicklungsbuild für die lokale Aufzeichnung. Der JavaScript-Agent hat keine Laufzeitabhängigkeiten.",
+      "Install Pulse RN and connect an iOS or Android development build to record your first React Native session. The JavaScript agent has no runtime dependencies.",
+      "Установите Pulse RN и подключите отладочную сборку React Native для iOS или Android. Запишите первую сессию с JS-агентом без внешних зависимостей.",
+      "Installiere Pulse RN und verbinde einen React-Native-Entwicklungsbuild für iOS oder Android. Der JavaScript-Agent benötigt keine Laufzeitabhängigkeiten.",
     ),
     ["agent", "debugger", "overview", "storage"],
     section(
@@ -122,9 +122,9 @@ export const guides = [
     0,
     t("Agent settings", "Настройки агента", "Agent einrichten"),
     t(
-      "Start once before registering the root component. Import the same pulse instance in every module.",
-      "Запустите агент один раз до регистрации корневого компонента. Во всех модулях импортируйте один и тот же pulse.",
-      "Starte den Agent einmal vor der Registrierung der Stammkomponente. Nutze überall dieselbe Instanz.",
+      "Choose light, inspect or profile mode. Start the agent once before registering the root component and share the same pulse instance across modules.",
+      "Выберите режим light, inspect или profile. Запустите агент один раз до регистрации корневого компонента и используйте один экземпляр pulse во всех модулях.",
+      "Wähle light, inspect oder profile. Starte den Agenten einmal vor der Registrierung der Stammkomponente und nutze überall dieselbe pulse-Instanz.",
     ),
     ["", "renders", "privacy"],
     section(
@@ -185,9 +185,9 @@ export const guides = [
     0,
     t("Session overview", "Обзор сессии", "Sitzungsübersicht"),
     t(
-      "Overview shows the active session. Use it to find a slow screen or a component that updates frequently.",
-      "В Overview видна текущая сессия. Здесь можно найти медленный экран или компонент, который часто обновляется.",
-      "Overview zeigt die aktive Sitzung. Hier findest du langsame Ansichten und Komponenten, die häufig neu gerendert werden.",
+      "Check startup time, memory and FPS in Overview. Find slow screens and frequent component updates, then export a session report as JSON.",
+      "В Overview проверьте время запуска, память и FPS. Найдите медленные экраны и частые обновления компонентов, затем сохраните отчёт о сессии в JSON.",
+      "Prüfe Startzeit, Speicher und FPS in Overview. Finde langsame Ansichten und häufige Komponentenupdates und exportiere den Sitzungsbericht als JSON.",
     ),
     ["memory", "renders", "timeline"],
     section(
@@ -233,9 +233,9 @@ export const guides = [
     1,
     t("Timeline and insights", "Шкала и подсказки", "Zeitachse und Hinweise"),
     t(
-      "Start with Insights. Pick one slowdown and inspect its surroundings.",
-      "Начните с Insights. Выберите одно замедление и проверьте, что происходило рядом.",
-      "Öffne Insights und untersuche die Ereignisse um eine Verzögerung.",
+      "Pick a slowdown in Insights. Use Timeline to see which network requests, errors, state changes and React commits occurred at the same time.",
+      "Выберите замедление в Insights. В Timeline проверьте, какие запросы, ошибки, изменения состояния и коммиты React пришлись на тот же интервал.",
+      "Wähle in Insights eine Verzögerung aus. Die Timeline zeigt Netzwerkanfragen, Fehler, Zustandsänderungen und React-Commits im selben Zeitraum.",
     ),
     ["renders", "state", "network"],
     section(
@@ -263,9 +263,9 @@ export const guides = [
     1,
     t("Hermes debugger", "Отладчик Hermes", "Hermes-Debugger"),
     t(
-      "Set breakpoints, step through your app and inspect variables in the Pulse RN desktop window. Available from 0.5 with a Hermes development build and local Metro. No Pulse agent or native project changes required.",
-      "С версии 0.5 в окне Pulse RN можно ставить точки останова, выполнять код по шагам и смотреть переменные. Нужны отладочная сборка с Hermes и локальный Metro. Устанавливать агент Pulse RN и менять нативный проект не нужно.",
-      "Ab Version 0.5 kannst du im Desktopfenster von Pulse RN Haltepunkte setzen, den Code schrittweise ausführen und Variablen prüfen. Ein Entwicklungsbuild mit Hermes und ein lokaler Metro-Server genügen. Du brauchst weder den Pulse-Agenten noch Änderungen am nativen Projekt.",
+      "Set breakpoints and inspect JavaScript variables in Pulse RN 0.5 or later. A Hermes development build and local Metro server are enough. No agent or native changes required.",
+      "Ставьте точки останова и проверяйте переменные в Pulse RN 0.5 и новее. Достаточно отладочной сборки с Hermes и локального Metro. Агент и правки нативного кода не нужны.",
+      "Setze ab Pulse RN 0.5 Haltepunkte und prüfe Variablen. Ein Hermes-Entwicklungsbuild und lokales Metro genügen. Du brauchst weder Agent noch native Änderungen.",
     ),
     ["renders", "network", "profile"],
     section(
@@ -333,9 +333,9 @@ export const guides = [
     1,
     t("Component renders", "Рендеры компонентов", "Komponenten-Renderings"),
     t(
-      "Use inspect or enable renders in light mode. The agent reads completed React commits through the DevTools hook.",
-      "Выберите inspect или включите renders в light. Агент анализирует завершённые React-коммиты через DevTools hook.",
-      "Nutze inspect oder aktiviere renders in light. Der Agent liest abgeschlossene React-Commits über den DevTools-Hook.",
+      "Find out why a React component re-rendered. Use inspect or enable renders in light mode to read React commits through the DevTools hook.",
+      "Узнайте, почему компонент React отрисовался повторно. Выберите inspect или включите renders в light для анализа коммитов React через DevTools hook.",
+      "Finde die Ursache für erneute Renderings. Nutze inspect oder aktiviere renders im Modus light, um React-Commits über den DevTools-Hook zu lesen.",
     ),
     ["agent", "state", "profile"],
     section(
@@ -371,9 +371,9 @@ export const guides = [
     1,
     t("Memory and FPS", "Память и FPS", "Speicher und FPS"),
     t(
-      "Check which source provided memory and frame samples.",
-      "Проверьте источник замеров памяти и частоты кадров.",
-      "Prüfe die Quelle der Speicher- und Bildratenmessungen.",
+      "Track JavaScript heap growth and frame rate in Pulse RN. Compare JS and UI callbacks with Reanimated 3 and check which source supplied each sample.",
+      "Проверьте рост памяти в куче JavaScript и падение FPS. Сравните частоту вызовов JS и UI с Reanimated 3 и уточните источник каждого замера в Pulse RN.",
+      "Verfolge JS-Heap und Bildrate in Pulse RN. Vergleiche mit Reanimated 3 die Aufrufraten von JS- und UI-Callbacks und prüfe die Messquellen.",
     ),
     ["overview", "profile", "timeline"],
     section(
@@ -423,9 +423,9 @@ export const guides = [
     1,
     t("Network and errors", "Сеть и ошибки", "Netzwerk und Fehler"),
     t(
-      "Select Network and Errors in Timeline. Click a request for details or open Top endpoints to see request counts and timing.",
-      "В Timeline включите Network и Errors. Нажмите на запрос для просмотра деталей или откройте Top endpoints для статистики по адресам.",
-      "Aktiviere Network und Errors in der Timeline. Öffne eine Anfrage für Details oder Top endpoints für Häufigkeiten und Zeiten.",
+      "Inspect fetch and XHR requests, WebSocket messages and errors. Select Network and Errors in Timeline or open Top endpoints to find slow API calls.",
+      "Проверьте запросы fetch и XHR, сообщения WebSocket и ошибки. В Timeline включите Network и Errors, а в Top endpoints найдите медленные запросы API.",
+      "Prüfe fetch- und XHR-Anfragen, WebSocket-Nachrichten und Fehler. Wähle Network und Errors in der Timeline oder suche in Top endpoints nach langsamen API-Aufrufen.",
     ),
     ["privacy", "profile", "timeline"],
     section(
@@ -487,9 +487,9 @@ export const guides = [
     1,
     t("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
     t(
-      "Open State to expand live stores. In Timeline, check State for the ordered action history.",
-      "Раскрывайте дерево подключённых сторов в State. Для просмотра истории действий отметьте State в Timeline.",
-      "Klappe die verbundenen Stores unter State auf. Aktiviere State in der Timeline für die chronologische Aktionsliste.",
+      "Inspect live Redux, Zustand and other stores in State. Select State in Timeline to trace the actions that changed your React Native app.",
+      "Откройте State, чтобы проверить текущее состояние Redux, Zustand и других сторов. Отметьте State в Timeline для просмотра истории действий.",
+      "Prüfe Redux, Zustand und weitere Stores live unter State. Aktiviere State in der Timeline, um die Aktionen in deiner React-Native-App nachzuvollziehen.",
     ),
     ["renders", "storage", "plugins"],
     section(
@@ -549,9 +549,9 @@ pulse?.form(form) // React Hook Form`),
     1,
     t("Storage history", "История хранилищ", "Speicherverlauf"),
     t(
-      "Name each library in your shared storage service. Calls through the returned objects appear in one session.",
-      "Дайте каждой библиотеке имя в общем сервисе хранилищ. Вызовы через возвращённые объекты попадут в одну сессию.",
-      "Benenne jede Bibliothek im gemeinsamen Speicherdienst. Aufrufe über die zurückgegebenen Objekte erscheinen in einer Sitzung.",
+      "Trace AsyncStorage and MMKV reads and writes in one session. Name each library in your shared storage service and call it through the returned wrapper.",
+      "Отслеживайте чтение и запись в AsyncStorage и MMKV в одной сессии. Задайте библиотекам имена в общем сервисе хранилищ и вызывайте их через полученные обёртки.",
+      "Verfolge Lese- und Schreibzugriffe auf AsyncStorage und MMKV in einer Sitzung. Benenne jede Bibliothek im Speicherdienst und nutze die zurückgegebenen Wrapper.",
     ),
     ["secure", "state", "privacy"],
     section(
@@ -681,9 +681,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
     1,
     t("Hermes and crashes", "Hermes и сбои", "Hermes und Abstürze"),
     t(
-      "Open Profiler in a real session to import a file up to 16 MiB.",
-      "Откройте Profiler в реальной сессии для импорта файла до 16 МиБ.",
-      "Öffne Profiler in einer echten Sitzung und importiere eine Datei bis 16 MiB.",
+      "Import a Hermes or CDP CPU profile and explore the flamegraph. Open Profiler in a real session to load a profile or native crash report up to 16 MiB.",
+      "Изучите профиль CPU из Hermes или CDP на диаграмме Flamegraph. Откройте Profiler в реальной сессии и загрузите профиль или отчёт о сбое до 16 МиБ.",
+      "Untersuche ein CPU-Profil aus Hermes oder CDP im Flamegraph. Importiere im Profiler einer echten Sitzung ein Profil oder einen Absturzbericht bis 16 MiB.",
     ),
     ["network", "memory"],
     section(
@@ -830,9 +830,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
     2,
     t("MCP for editors", "MCP для редактора", "MCP für Editoren"),
     t(
-      "Connect an MCP client over stdio to query local sessions.",
-      "Подключите MCP-клиент по stdio для работы с локальными сессиями.",
-      "Verbinde einen MCP-Client über stdio für lokale Sitzungen.",
+      "Connect your editor to the local Pulse RN MCP server over stdio. Query React Native recordings for slow renders, network requests and memory usage.",
+      "Подключите редактор к локальному MCP-серверу Pulse RN по stdio. Найдите медленные рендеры, сетевые запросы и замеры памяти в записях React Native.",
+      "Verbinde deinen Editor über stdio mit dem lokalen MCP-Server von Pulse RN. Untersuche Renderzeiten, Netzwerkanfragen und Speicher in React-Native-Aufnahmen.",
     ),
     ["automation", "privacy"],
     section(

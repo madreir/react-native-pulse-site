@@ -14,6 +14,7 @@ const mime = {
   ".md": "text/markdown",
   ".xml": "application/xml",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
   ".zip": "application/zip",
 };
 const port = Number(process.env.PORT || (docs ? 7393 : 7392));
@@ -40,7 +41,10 @@ const listener = createServer(async (req, res) => {
     const type = mime[extname(file)] || "application/octet-stream";
     res.setHeader(
       "Content-Type",
-      type + (type === "application/zip" ? "" : "; charset=utf-8"),
+      type +
+        (["application/zip", "image/png"].includes(type)
+          ? ""
+          : "; charset=utf-8"),
     );
     res.setHeader("Content-Length", data.length);
     res.end(data);

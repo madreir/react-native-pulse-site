@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
-import { download, prefix, platforms, releases } from "./config.mjs";
+import {
+  agent,
+  download,
+  prefix,
+  platforms,
+  releases,
+  repository,
+} from "./config.mjs";
 import { guides } from "./guides.mjs";
-import { languages, features, localize } from "./i18n.mjs";
+import { languages, features, localize, questions } from "./i18n.mjs";
 const demo = JSON.parse(readFileSync(new URL("./demo.json", import.meta.url)));
 export const escape = (x) =>
   String(x)
@@ -67,12 +74,18 @@ function downloads(t, publicPath) {
 function landing({ t, lang, home, doc, selector, publicPath }) {
   return `<header class="wrap top">${brand(home)}<nav><a href="${doc()}">${t.docs}</a><a href="#features">${t.features}</a><a href="${doc("privacy")}">${t.privacy}</a></nav>${selector}</header>
  <main id="main" class="wrap">
- <section class="hero"><div><p class="kicker">${t.top}</p><h1>${t.headline}<span>.</span></h1>
+ <section class="hero"><div><p class="kicker">macOS · Windows · Linux</p><h1>${t.headline}<span>.</span></h1>
  <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a><a class="btn" href="#downloads">${iconDownload}${t.download}</a></div>
  <small>${t.note}</small></div>${chart(lang, t)}</section>
  ${downloads(t, publicPath)}
  <section class="features" id="features"><h2>${t.features}</h2><ul>${features.map(([slug, icon, name, description]) => `<li><a href="${doc(slug)}">${svg(icon, 22)}<span><b>${name[lang]}</b>${description[lang]}</span></a></li>`).join("")}</ul></section>
- <section class="callout"><div><h2>${t.title2}</h2><p>${t.text2}</p></div><a class="btn" href="${doc("storage")}#two">${t.example}${arrow}</a></section></main>
+ <section class="callout"><div><h2>${t.title2}</h2><p>${t.text2}</p></div><a class="btn" href="${doc("storage")}#two">${t.example}${arrow}</a></section>
+ <section class="questions"><h2>${t.questions}</h2>${questions
+   .map(
+     ({ slug, question, answer }) =>
+       `<details><summary>${escape(question[lang])}</summary><p>${escape(answer[lang])}</p><a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]} →</a></details>`,
+   )
+   .join("")}</section></main>
  <footer class="wrap"><div>${brand(home)}<div class="langs">${Object.entries(
    languages,
  )
@@ -80,8 +93,10 @@ function landing({ t, lang, home, doc, selector, publicPath }) {
      ([l, name]) =>
        `<a href="${publicPath(prefix(l))}" lang="${l}" data-locale="${l}">${name}</a>`,
    )
-   .join("")}</div></div>
- <div><b>${t.g0}</b><a href="${doc()}">${t.docs}</a><a href="${doc("overview")}">${t.result}</a><a href="${doc("privacy")}">${t.privacy}</a></div>
+   .join(
+     "",
+   )}</div><a href="${repository}">GitHub</a><a href="${agent}">${t.agent}</a></div>
+ <div><b>${t.g0}</b><a href="${doc()}">${t.docs}</a><a href="${doc("overview")}">${t.result}</a><a href="${doc("privacy")}">${t.privacy}</a><a href="${publicPath("/sitemap.xml")}">${t.sitemap}</a></div>
  <div><b>${t.g2}</b>${["plugins", "automation", "storage"].map((slug) => `<a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]}</a>`).join("")}</div>
  <div><b>${t.ai}</b><a href="${publicPath(prefix(lang))}llms.txt">llms.txt</a><a href="${publicPath(prefix(lang))}llms-full.txt">${t.full}</a><a href="${doc("mcp")}">MCP</a></div></footer>`;
 }
@@ -124,7 +139,44 @@ export function html(ctx, lang, g, md) {
   const slug = g?.slug ?? null;
   const localized = (l) => (g ? ctx.doc(l, slug) : ctx.home(l));
   const url = (l) => new URL(localized(l), ctx.base).href;
-  const title = (g ? g.title[lang] : t.top) + " · Pulse RN";
+  const title = g
+    ? g.title[lang] + " · " + t.guideBrand
+    : t.top + " · Pulse RN";
+  const description = g ? g.lead[lang] : t.intro;
+  const canonical = url(lang);
+  const image = new URL(ctx.publicPath("/timeline.png"), ctx.base).href;
+  const app = {
+    "@type": "SoftwareApplication",
+    "@id": new URL(ctx.home("en"), ctx.base).href + "#app",
+    name: "Pulse RN",
+    url: new URL(ctx.home(lang), ctx.base).href,
+    sameAs: repository,
+  };
+  const entity = g
+    ? {
+        "@type": "TechArticle",
+        headline: g.title[lang],
+        inLanguage: lang,
+        url: canonical,
+        about: app,
+      }
+    : {
+        ...app,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: ["macOS", "Windows", "Linux"],
+        screenshot: image,
+        downloadUrl: platforms.map((p) => p.url),
+        softwareHelp: {
+          "@type": "WebPage",
+          url: new URL(ctx.doc(lang), ctx.base).href,
+        },
+      };
+  const schema = JSON.stringify({
+    "@context": "https://schema.org",
+    ...entity,
+    description,
+    image,
+  }).replaceAll("<", "\\u003c");
   const publicPath = ctx.publicPath;
   const vars = {
     publicPath,
@@ -137,8 +189,12 @@ export function html(ctx, lang, g, md) {
     md,
   };
   return `<!doctype html><html lang="${lang}" data-root="${publicPath("/")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>${title}</title><meta name="description" content="${escape(g ? g.lead[lang] : t.intro)}">
- <link rel="canonical" href="${url(lang)}">${[...Object.keys(languages), "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l === "x-default" ? "en" : l)}">`).join("")}
+ <title>${escape(title)}</title><meta name="description" content="${escape(description)}">
+ <meta property="og:site_name" content="Pulse RN"><meta property="og:type" content="${g ? "article" : "website"}">
+ <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}">
+ <meta property="og:image" content="${image}"><meta property="og:image:alt" content="${escape(t.timelineAlt)}"><meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">${schema}</script>
+ <link rel="canonical" href="${canonical}">${[...Object.keys(languages), "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l === "x-default" ? "en" : l)}">`).join("")}
  <link rel="alternate" type="text/markdown" href="${md}"><link rel="icon" href="${publicPath("/pulse.svg")}">
  <script src="${publicPath("/theme.js")}"></script><link rel="stylesheet" href="${publicPath("/style.css")}"><script defer src="${publicPath("/site.js")}"></script>
  </head><body class="${g ? "docs" : "landing"}" data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.manually}" data-empty="${t.empty}" data-index="${publicPath(prefix(lang))}search.json">

@@ -12,9 +12,14 @@ export const labels = {
   dark: tr("Dark", "Тёмная", "Dunkel"),
   light: tr("Light", "Светлая", "Hell"),
   top: tr(
-    "Desktop inspector for React Native",
-    "Десктопный инспектор React Native",
-    "Desktop-Inspektor für React Native",
+    "React Native debugger and performance profiler",
+    "Отладчик и профилировщик React Native",
+    "Debugger und Performance-Profiler für React Native",
+  ),
+  guideBrand: tr(
+    "Pulse RN for React Native",
+    "Pulse RN для React Native",
+    "Pulse RN für React Native",
   ),
   headline: tr(
     "Debug React Native in one place",
@@ -22,17 +27,17 @@ export const labels = {
     "React Native in einem Fenster debuggen",
   ),
   intro: tr(
-    "Pause Hermes, inspect requests and see why components re-render. Rust processes traces locally so you can follow what happens as you use your app.",
-    "Ставьте точки останова в Hermes, изучайте запросы и находите причины ререндеров. Rust обрабатывает события локально, пока вы работаете с приложением.",
-    "Setze Haltepunkte in Hermes, prüfe Anfragen und finde die Ursachen für neue Renderings. Rust verarbeitet die Ereignisse lokal, während du die App nutzt.",
+    "Step through JavaScript in Hermes and see why components re-render. Pulse RN shows HTTP requests, memory usage and FPS in the same session.",
+    "Выполняйте JavaScript по шагам в Hermes и находите причины ререндеров. В одной сессии Pulse RN видны HTTP-запросы, расход памяти и FPS.",
+    "Gehe JavaScript in Hermes Schritt für Schritt durch und finde die Ursachen für Re-Renderings. Pulse RN zeigt HTTP-Anfragen, Speicherverbrauch und FPS in derselben Sitzung.",
   ),
   cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
   connect: tr("Connect an app", "Подключить приложение", "App verbinden"),
   note: tr(
-    "Dedicated window. Standalone CLI. Data stays on your computer.",
-    "Своё окно и отдельный CLI. Данные остаются на компьютере.",
-    "Eigenes Fenster und separate CLI. Die Daten bleiben auf deinem Rechner.",
+    "Desktop app and CLI. Rust processes recordings on your computer.",
+    "Приложение и CLI. Rust обрабатывает записи на вашем компьютере.",
+    "Desktop-App und CLI. Rust verarbeitet Aufnahmen lokal auf deinem Rechner.",
   ),
   demo: tr("Example session", "Пример сессии", "Beispielsitzung"),
   average: tr("Average", "Среднее", "Mittelwert"),
@@ -68,6 +73,15 @@ export const labels = {
   g1: tr("Inspect your app", "Диагностика", "Diagnose"),
   g2: tr("Developer tools", "Разработчикам", "Entwicklerwerkzeuge"),
   ai: tr("For AI assistants", "Для ИИ-агентов", "Für KI-Assistenten"),
+  sitemap: tr("Sitemap", "Карта сайта", "Sitemap"),
+  resources: tr("Project links", "Ссылки на проект", "Projektlinks"),
+  timelineAlt: tr(
+    "Pulse RN timeline showing an HTTP 409 response and a rejected Redux action",
+    "Шкала событий Pulse RN с ответом HTTP 409 и отклонённым действием Redux",
+    "Zeitachse von Pulse RN mit HTTP-409-Antwort und abgelehnter Redux-Aktion",
+  ),
+  agent: tr("Agent on npm", "Агент в npm", "Agent auf npm"),
+  questions: tr("Common questions", "Частые вопросы", "Häufige Fragen"),
   full: tr(
     "All guides in one file",
     "Все статьи одним файлом",
@@ -98,6 +112,47 @@ export function localize(lang) {
     Object.entries(labels).map(([k, v]) => [k, v[lang]]),
   );
 }
+export const questions = [
+  {
+    slug: "debugger",
+    question: tr(
+      "Can I debug Hermes without installing an npm package?",
+      "Как отлаживать Hermes без установки пакета из npm?",
+      "Kann ich Hermes ohne npm-Paket debuggen?",
+    ),
+    answer: tr(
+      "Start Metro and a React Native development build with Hermes. In Pulse RN, open Debugger and attach to the Metro target. Breakpoints and stepping work without the agent.",
+      "Запустите Metro и отладочную сборку React Native с Hermes. В Pulse RN откройте Debugger и подключитесь к приложению через Metro. Точки останова и пошаговая отладка работают без агента.",
+      "Starte Metro und einen React-Native-Entwicklungsbuild mit Hermes. Öffne den Debugger in Pulse RN und verbinde dich mit dem Metro-Ziel. Haltepunkte und Einzelschritte funktionieren ohne Agent.",
+    ),
+  },
+  {
+    slug: "renders",
+    question: tr(
+      "Why did my React Native component re-render?",
+      "Почему компонент React Native отрисовался повторно?",
+      "Warum wurde meine React-Native-Komponente erneut gerendert?",
+    ),
+    answer: tr(
+      "Run the agent in inspect mode and repeat the interaction. In Re-renders, select the component and a commit to see which props, state or hooks changed and what happened in the previous 500 ms.",
+      "Запустите агент в режиме inspect и повторите действие. В Re-renders выберите компонент и коммит. Проверьте, какие props, состояние или хуки изменились и что происходило за 500 мс до рендера.",
+      "Starte den Agenten im Modus inspect und wiederhole die Aktion. Wähle unter Re-renders die Komponente und einen Commit. Prüfe, welche Props, Zustände oder Hooks sich geändert haben und was in den 500 ms davor passiert ist.",
+    ),
+  },
+  {
+    slug: "network",
+    question: tr(
+      "How do I trace a failed API request?",
+      "Как найти причину ошибки API?",
+      "Wie untersuche ich eine fehlgeschlagene API-Anfrage?",
+    ),
+    answer: tr(
+      "In Timeline, enable Network and Errors and filter by failed. Open the request to check its HTTP status and timing. To inspect supported response bodies, enable bodies in the agent and repeat the request with test data.",
+      "В Timeline включите Network и Errors, затем выберите фильтр failed. Откройте запрос и проверьте HTTP-статус и время ответа. Чтобы увидеть тело ответа поддерживаемого типа, включите bodies в агенте и повторите запрос на тестовых данных.",
+      "Aktiviere in der Timeline Network und Errors und wähle den Filter failed. Öffne die Anfrage und prüfe HTTP-Status und Dauer. Aktiviere bodies im Agenten und wiederhole die Anfrage mit Testdaten, um unterstützte Antwortinhalte zu sehen.",
+    ),
+  },
+];
 export const features = [
   [
     "overview",
@@ -134,9 +189,9 @@ export const features = [
     "M21 11a9 9 0 0 0-16-5l-2 2m0-5v5h5m-5 5a9 9 0 0 0 16 5l2-2m0 5v-5h-5",
     tr("React renders", "Рендеры React", "React-Renderings"),
     tr(
-      "Inspect commits, props and hooks.",
-      "Изучите коммиты, props и хуки.",
-      "Commits, Props und Hooks untersuchen.",
+      "Trace re-renders to changes in props, state and hooks.",
+      "Найдите причину ререндера в изменениях props, состояния и хуков.",
+      "Re-Renderings auf Änderungen an Props, State und Hooks zurückführen.",
     ),
   ],
   [
@@ -154,9 +209,9 @@ export const features = [
     "M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4",
     tr("Network and errors", "Сеть и ошибки", "Netzwerk und Fehler"),
     tr(
-      "Search 5,000 requests and filter errors by source.",
-      "Поиск по 5 000 запросов и фильтр ошибок по источнику.",
-      "5.000 Anfragen durchsuchen und Fehler nach Quelle filtern.",
+      "Inspect fetch, XHR and WebSocket traffic. Export HTTP requests to HAR.",
+      "Проверьте трафик fetch, XHR и WebSocket. Экспортируйте запросы в HAR.",
+      "Datenverkehr von fetch, XHR und WebSocket prüfen. HTTP-Anfragen als HAR exportieren.",
     ),
   ],
   [
@@ -164,9 +219,9 @@ export const features = [
     "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
     tr("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
     tr(
-      "Expand current store trees from eight adapters.",
-      "Раскройте дерево стора в одном из восьми адаптеров.",
-      "Live-Bäume für acht Adapter durchsuchen.",
+      "Explore live stores and actions in Redux, Zustand and more.",
+      "Проверьте состояние и историю действий в Redux, Zustand и других сторах.",
+      "Aktuellen Zustand und Aktionen in Redux, Zustand und weiteren Stores prüfen.",
     ),
   ],
   [
@@ -174,9 +229,9 @@ export const features = [
     "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
     tr("Storage", "Хранилища", "Datenspeicher"),
     tr(
-      "Filter operations by library.",
-      "Отберите операции одной библиотеки.",
-      "Vorgänge nach Bibliothek filtern.",
+      "Trace reads and writes in AsyncStorage and MMKV.",
+      "Отслеживайте чтение и запись в AsyncStorage и MMKV.",
+      "Lese- und Schreibzugriffe in AsyncStorage und MMKV verfolgen.",
     ),
   ],
   [

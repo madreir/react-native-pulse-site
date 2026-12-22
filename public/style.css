@@ -375,6 +375,7 @@ footer a:not(.brand) {
   background: var(--accent);
 }
 .features h2,
+.questions h2,
 .callout h2 {
   font-size: 40px;
   line-height: 1.17;
@@ -410,6 +411,31 @@ footer a:not(.brand) {
 }
 .features svg {
   margin-top: 1px;
+}
+.questions {
+  margin-top: clamp(65px, 8vw, 110px);
+}
+.questions h2 {
+  margin-bottom: 28px;
+}
+.questions details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 18px;
+}
+.questions summary {
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.questions p {
+  max-width: 76ch;
+  margin-block: 12px;
+  color: var(--muted);
+}
+.questions a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .callout {
   justify-content: space-between;
@@ -535,11 +561,13 @@ aside {
   letter-spacing: -0.023em;
   margin-bottom: 4px;
 }
+.questions summary:after,
 #chapters summary:after {
   content: "›";
   font-size: 17px;
   line-height: 1;
 }
+.questions [open] summary:after,
 #chapters [open] summary:after {
   transform: rotate(90deg);
 }
@@ -904,7 +932,8 @@ dialog input {
     gap: 6px;
     padding-inline: 10px;
   }
-  .features h2 {
+  .features h2,
+  .questions h2 {
     font-size: 32px;
   }
   .features ul {

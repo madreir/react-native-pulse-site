@@ -1,12 +1,14 @@
 # Pulse RN website & docs
 
-[Pulse RN](https://github.com/madreir/react-native-pulse) is a React Native debugger powered by Rust. Follow one session from startup to a slow screen, inspect network traffic and trace component updates.
+[Pulse RN](https://github.com/madreir/react-native-pulse) is a local React Native debugger and performance profiler powered by Rust. Step through Hermes, inspect network traffic and trace component re-renders.
 
 The [interactive example](https://madreir.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording.
 
 [**Connect your app**](https://madreir.github.io/react-native-pulse-site/docs/) · [Session overview](https://madreir.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest)
 
 The site and guides are available in [English](https://madreir.github.io/react-native-pulse-site/), [Russian](https://madreir.github.io/react-native-pulse-site/ru/), and [German](https://madreir.github.io/react-native-pulse-site/de/).
+
+[Development agent on npm](https://www.npmjs.com/package/@madreir/react-native-pulse) · [Markdown index for AI assistants](https://madreir.github.io/react-native-pulse-site/llms.txt) · [Full guide](https://madreir.github.io/react-native-pulse-site/llms-full.txt) · [Sitemap](https://madreir.github.io/react-native-pulse-site/sitemap.xml)
 
 ## Run the site locally
 

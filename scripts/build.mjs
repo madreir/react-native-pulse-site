@@ -1,14 +1,18 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
+  agent,
   context,
+  docs,
   download,
   localFile,
   prefix,
   platforms,
+  releases,
+  repository,
 } from "../src/config.mjs";
 import { html, escape } from "../src/layout.mjs";
-import { languages, localize, features } from "../src/i18n.mjs";
+import { languages, localize, features, questions } from "../src/i18n.mjs";
 import { guides } from "../src/guides.mjs";
 const ctx = context(process.argv.includes("--docs"));
 const output = ctx.target;
@@ -24,6 +28,12 @@ const sitemap = [];
 for (const lang of Object.keys(languages)) {
   const t = localize(lang);
   const prefixPath = prefix(lang);
+  const resources = [
+    `- [Pulse RN](${new URL(ctx.home(lang), ctx.base).href})`,
+    `- [GitHub](${repository})`,
+    `- [${t.download}](${releases})`,
+    `- [@madreir/react-native-pulse](${agent})`,
+  ];
   const search = [],
     all = [],
     links = [];
@@ -33,20 +43,17 @@ for (const lang of Object.keys(languages)) {
     const url = new URL(g ? ctx.doc(lang, slug) : ctx.home(lang), ctx.base)
       .href;
     const md =
-      path.endsWith("/") && path !== prefixPath
-        ? path.slice(0, -1) + ".md"
-        : path + "index.md";
-    put(path + "index.html", html(ctx, lang, g, ctx.publicPath(md)));
-    const canonicalMD = new URL(
-      g && ctx.standalone && !g.slug
-        ? url + "index.md"
-        : g && ctx.standalone
-          ? url.slice(0, -1) + ".md"
-          : ctx.publicPath(md),
-      ctx.base,
-    ).href;
+      path === prefixPath ? path + "index.md" : path.slice(0, -1) + ".md";
+    // Both builds link to the same Markdown when guides have a separate host.
+    const canonicalMD =
+      g && docs
+        ? docs + prefixPath + (slug ? slug + ".md" : "index.md")
+        : new URL(ctx.publicPath(md), ctx.base).href;
+    put(path + "index.html", html(ctx, lang, g, canonicalMD));
     const title = g ? g.title[lang] : t.top;
-    const lines = ["# " + title, url, g ? g.lead[lang] : t.intro];
+    const lead = g ? g.lead[lang] : t.intro;
+    const lines = ["# Pulse RN — " + title, url, lead];
+    if (!g) lines.push(resources.join("\n"), "## " + t.download);
     if (!g?.slug)
       lines.push(
         ...platforms.map(
@@ -68,6 +75,7 @@ for (const lang of Object.keys(languages)) {
         });
       }
     } else {
+      lines.push("## " + t.features);
       for (const [slug, , name, description] of features)
         lines.push(
           "[" +
@@ -77,16 +85,39 @@ for (const lang of Object.keys(languages)) {
             ") — " +
             description[lang],
         );
+      lines.push("## " + t.questions);
+      for (const { slug, question, answer } of questions) {
+        const href = new URL(ctx.doc(lang, slug), ctx.base).href;
+        lines.push(`### [${question[lang]}](${href})`, answer[lang]);
+      }
     }
-    links.push("- [" + title + "](" + canonicalMD + ")");
+    links.push(`- [${title}](${canonicalMD}): ${lead}`);
     const text = lines.join("\n\n") + "\n";
     put(md, text);
     all.push(text);
-    if (!g || ctx.standalone || !process.env.DOCS_URL) sitemap.push(url);
+    if (!g || ctx.standalone || !docs) sitemap.push(url);
   }
   put(
     prefixPath + "llms.txt",
-    ["# Pulse RN", t.intro, ...links].join("\n") + "\n",
+    [
+      "# Pulse RN",
+      "> " + t.top + " (macOS, Windows, Linux). " + t.note,
+      "## " + t.docs,
+      links.join("\n"),
+      "## " + t.resources,
+      [
+        ...resources,
+        `- [${t.full}](${ctx.base}${ctx.publicPath(prefixPath)}llms-full.txt)`,
+      ].join("\n"),
+      "## " + t.language,
+      Object.entries(languages)
+        .filter(([code]) => code !== lang)
+        .map(
+          ([code, name]) =>
+            `- [${name}](${ctx.base}${ctx.publicPath(prefix(code))}llms.txt)`,
+        )
+        .join("\n"),
+    ].join("\n\n") + "\n",
   );
   put(prefixPath + "llms-full.txt", all.join("\n"));
   put(prefixPath + "search.json", JSON.stringify(search));

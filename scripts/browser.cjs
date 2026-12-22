@@ -45,6 +45,13 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await click("[aria-controls=plot-2]");
     a.match(await p.locator("#plot-2").innerText(), /218/);
     a.equal(await p.locator("#plot-2 .values b").innerText(), "237");
+    const firstQuestion = p.locator(".questions details").first();
+    await firstQuestion.locator("summary").click();
+    a.ok(await firstQuestion.locator("p").isVisible());
+    a.match(
+      await firstQuestion.locator("a").getAttribute("href"),
+      /ru\/docs\/debugger\/$/,
+    );
     await click('a[href="#downloads"]');
     a.equal(await p.locator(".download").count(), 4);
     for (const url of await p

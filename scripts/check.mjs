@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
+  agent,
   asset,
   context,
   docs,
@@ -9,17 +10,22 @@ import {
   prefix,
   releaseURL,
   platforms,
+  repository,
   releases,
 } from "../src/config.mjs";
 import { guides } from "../src/guides.mjs";
-import { features, languages, labels } from "../src/i18n.mjs";
+import { features, languages, labels, questions } from "../src/i18n.mjs";
+import { escape } from "../src/layout.mjs";
 const main = context(false),
   separate = context(true);
 const langs = Object.keys(languages);
 const read = (target, path) => readFileSync(join(target, path), "utf8");
 function check(original, ctx, source) {
   const u = new URL(original, new URL(ctx.publicPath(source), ctx.base));
-  if (original === releases || platforms.some((p) => p.url === original))
+  if (
+    [agent, repository, releases].includes(original) ||
+    platforms.some((p) => p.url === original)
+  )
     return;
   const target =
     u.origin === main.base
@@ -45,6 +51,14 @@ const translated = (obj) =>
     assert.ok(typeof obj[l] === "string" && obj[l].trim(), JSON.stringify(obj)),
   );
 for (const item of Object.values(labels)) translated(item);
+for (const { question, answer, slug } of questions) {
+  translated(question);
+  translated(answer);
+  assert.ok(
+    guides.some((g) => g.slug === slug),
+    slug,
+  );
+}
 for (const [, , name, description] of features) {
   translated(name);
   translated(description);
@@ -82,12 +96,31 @@ for (const platform of platforms)
 let n = 0;
 for (const ctx of [main, separate]) {
   const { standalone, target } = ctx;
+  const sitemap = read(target, "sitemap.xml");
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const count =
+    (standalone ? guides.length : docs ? 1 : guides.length + 1) * langs.length;
+  assert.equal(urls.length, count);
+  assert.equal(new Set(urls).size, count);
+  assert.ok(
+    read(target, "robots.txt").includes(
+      `Sitemap: ${ctx.base}${ctx.mount}/sitemap.xml`,
+    ),
+  );
   for (const lang of langs) {
     const root = prefix(lang);
     const search = JSON.parse(read(target, root + "search.json"));
     assert.ok(search.some((row) => row.text.includes("observeStorage")));
     for (const item of search) check(item.href, ctx, root);
     const llms = read(target, root + "llms.txt");
+    assert.ok(llms.startsWith("# Pulse RN\n\n> "));
+    assert.ok(
+      llms.includes(
+        `[${labels.full[lang]}](${ctx.base}${ctx.publicPath(root)}llms-full.txt)`,
+      ),
+    );
+    for (const link of [agent, repository, releases])
+      assert.ok(llms.includes(`](${link})`));
     for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
     const guide = read(target, root + "llms-full.txt");
     const install = "npm install -D @madreir/react-native-pulse";
@@ -95,7 +128,22 @@ for (const ctx of [main, separate]) {
     assert.ok(guide.includes("Inspector → Settings"));
     assert.ok(guide.includes("No app connected"));
     assert.ok(guide.includes("Follow live"));
-    for (const term of ["dangerAccess", "previewEntries","liveState","inspectState","PulseUIFrames","Settings → Language","Session summary","Connected", "Disconnected", "deviceId", "Hide matching", "Local JS", "pulse.redux", "error?hide=Network,Redux"]) {
+    for (const term of [
+      "dangerAccess",
+      "previewEntries",
+      "liveState",
+      "inspectState",
+      "PulseUIFrames",
+      "Settings → Language",
+      "Session summary",
+      "Connected",
+      "Disconnected",
+      "deviceId",
+      "Hide matching",
+      "Local JS",
+      "pulse.redux",
+      "error?hide=Network,Redux",
+    ]) {
       assert.ok(guide.includes(term), `${lang} missing ${term}`);
     }
     assert.ok(guide.includes("Top endpoints"));
@@ -109,6 +157,8 @@ for (const ctx of [main, separate]) {
     );
     assert.ok(!guide.includes("/summary/demo-"));
     assert.ok(guide.includes("require('@madreir/react-native-pulse')"));
+    const titles = new Set();
+    const descriptions = new Set();
     for (const g of standalone ? guides : [null, ...guides]) {
       const path = ctx.path(lang, g?.slug ?? null);
       const page = read(target, path + "index.html");
@@ -130,10 +180,71 @@ for (const ctx of [main, separate]) {
         ctx.base,
       ).href;
       assert.ok(page.includes('rel="canonical" href="' + canonical + '"'));
-      if (!docs || !g || standalone)
+      assert.equal(urls.includes(canonical), !docs || !g || standalone);
+      const title = page.match(/<title>(.+?)<\/title>/)[1];
+      assert.ok(
+        title.includes("React Native") && title.includes("Pulse RN"),
+        title,
+      );
+      assert.ok(!titles.has(title), title);
+      titles.add(title);
+      const schema = JSON.parse(
+        page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1],
+      );
+      assert.equal(schema["@type"], g ? "TechArticle" : "SoftwareApplication");
+      assert.equal(schema.url, canonical);
+      assert.equal(schema.description, g ? g.lead[lang] : labels.intro[lang]);
+      assert.ok(!descriptions.has(schema.description));
+      descriptions.add(schema.description);
+      assert.ok(
+        page.includes(
+          `name="description" content="${escape(schema.description)}"`,
+        ),
+      );
+      for (const [field, value] of Object.entries({
+        url: canonical,
+        title,
+        description: escape(schema.description),
+        image: schema.image,
+      }))
         assert.ok(
-          read(target, "sitemap.xml").includes("<loc>" + canonical + "</loc>"),
+          page.includes(`property="og:${field}" content="${value}"`),
+          field,
         );
+      check(schema.image, ctx, path);
+      const app = g ? schema.about : schema;
+      assert.equal(app.name, "Pulse RN");
+      assert.equal(app.sameAs, repository);
+      assert.equal(app.url, new URL(ctx.home(lang), ctx.base).href);
+      if (g) {
+        assert.equal(schema.inLanguage, lang);
+        assert.equal(schema.headline, g.title[lang]);
+      } else {
+        assert.deepEqual(
+          app.downloadUrl,
+          platforms.map((p) => p.url),
+        );
+        assert.equal(
+          app.softwareHelp.url,
+          new URL(ctx.doc(lang), ctx.base).href,
+        );
+        for (const link of [agent, repository, ctx.publicPath("/sitemap.xml")])
+          assert.ok(page.includes(`href="${link}"`));
+        for (const { question, answer } of questions) {
+          for (const text of [question[lang], answer[lang]]) {
+            assert.ok(page.includes(escape(text)));
+            assert.ok(guide.includes(text));
+          }
+        }
+      }
+      const markdown = page.match(/type="text\/markdown" href="([^"]+)"/)[1];
+      const expected =
+        !g || ((standalone || docs) && !g.slug)
+          ? canonical + "index.md"
+          : canonical.slice(0, -1) + ".md";
+      assert.equal(markdown, expected);
+      assert.ok(llms.includes(`](${markdown}): ${schema.description}`));
+      assert.ok(guide.includes(`\n\n${canonical}\n\n${schema.description}`));
       for (const l of langs) {
         const alt = new URL(g ? ctx.doc(l, g.slug) : ctx.home(l), ctx.base)
           .href;

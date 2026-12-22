@@ -45,7 +45,9 @@ export const platforms = [
   filename,
   url: releaseURL(repo, filename),
 }));
-export const releases = "https://github.com/" + repo + "/releases/latest";
+export const repository = "https://github.com/" + repo;
+export const releases = repository + "/releases/latest";
+export const agent = "https://www.npmjs.com/package/@madreir/react-native-pulse";
 export const download =
   process.env.LOCAL_ZIP && !process.env.RELEASE_REPO
     ? "/downloads/" + asset

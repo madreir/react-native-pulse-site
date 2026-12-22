@@ -47,6 +47,12 @@ npm run preview
 
 При локальной проверке можно явно подключить дополнительный файл через `LOCAL_ZIP=/absolute/path/to/file.zip`. ZIP не входит в историю Git. В публичной сборке используйте только ссылки на релиз.
 
+## Поиск и предпросмотр ссылок
+
+Сборка берёт заголовки и описания из переводов лендинга и руководств. Для каждого языка генерируются HTML, Open Graph, JSON-LD и Markdown. Для превью используется снимок Timeline из `public/timeline.png`. После обновления интерфейса его можно заменить снимком на тестовых данных из `docs/network.png` репозитория приложения.
+
+На GitHub Pages сайт размещён в подпапке. Поисковые роботы проверяют [robots.txt в корне домена](https://madreir.github.io/robots.txt). Файл внутри подпапки не управляет обходом. Отправьте [sitemap.xml](https://madreir.github.io/react-native-pulse-site/sitemap.xml) через подтверждённый ресурс Google Search Console. В карту входят только канонические HTML-страницы. [Индекс Markdown](https://madreir.github.io/react-native-pulse-site/llms.txt) содержит аннотации, ссылки на другие языки и полный текст.
+
 ## Раздельное размещение
 
 ```sh
