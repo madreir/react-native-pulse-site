@@ -114,9 +114,9 @@ export const features = [
     "M2 12h5l3-9 4 18 3-9h5",
     tr("Timeline and insights", "Шкала событий", "Zeitachse und Hinweise"),
     tr(
-      "Jump from a warning to the event.",
-      "Перейдите от подсказки к событию.",
-      "Vom Hinweis direkt zum Ereignis.",
+      "Filter the live timeline by type or time.",
+      "Выберите тип события и интервал времени.",
+      "Ereignisse nach Typ oder Zeit filtern.",
     ),
   ],
   [
@@ -152,11 +152,11 @@ export const features = [
   [
     "network",
     "M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4",
-    tr("Network", "Сеть", "Netzwerk"),
+    tr("Network and errors", "Сеть и ошибки", "Netzwerk und Fehler"),
     tr(
-      "Search 5,000 requests and export HAR.",
-      "Поиск по 5 000 запросов и экспорт HAR.",
-      "5.000 Anfragen durchsuchen und HAR exportieren.",
+      "Search 5,000 requests and filter errors by source.",
+      "Поиск по 5 000 запросов и фильтр ошибок по источнику.",
+      "5.000 Anfragen durchsuchen und Fehler nach Quelle filtern.",
     ),
   ],
   [

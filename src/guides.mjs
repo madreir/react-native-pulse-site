@@ -36,9 +36,14 @@ export const guides = [
         "Entpacke unter Windows das ZIP und öffne `Pulse RN.exe`. Dafür brauchst du die WebView2 Runtime. Entpacke unter Linux das Archiv und starte `./pulse-rn-desktop`. Installiere bei Bedarf WebKitGTK 4.1 (unter Ubuntu `libwebkit2gtk-4.1-0`).",
       ),
       t(
-        "Pulse RN shows `No app connected` until the first events arrive. Choose Connect app below the message. After 15 seconds without events, the live view returns to this screen. To review a saved recording, select it in Sessions. Choose Follow live to resume automatic selection.",
-        "До первых событий Pulse RN показывает `No app connected`. Нажмите Connect app под сообщением. Если события не приходят 15 секунд, снова появится экран ожидания. Для просмотра сохранённой записи выберите её в Sessions. Кнопка Follow live вернёт автоматический выбор сессии.",
-        "Bis die ersten Ereignisse eintreffen, zeigt Pulse RN `No app connected` an. Klicke darunter auf Connect app. Nach 15 Sekunden ohne Ereignisse erscheint dieser Hinweis erneut. Wähle eine Aufnahme in Sessions, um eine gespeicherte Aufnahme anzusehen. Mit Follow live aktivierst du wieder die automatische Auswahl.",
+        "When you see `No app connected`, choose Connect app. The top menu lists devices that have contacted this inspector. Select a simulator to follow its latest recording, including after an app reload. Connected means the agent is reachable.",
+        "Если видите `No app connected`, нажмите Connect app. Верхнее меню показывает устройства, которые связались с запущенным инспектором. Выберите симулятор, чтобы видеть его текущую запись. При перезапуске приложения запись сменится автоматически. Зелёный Connected означает, что агент на связи.",
+        "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
+      ),
+      t(
+        "Agent 0.5.4 sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
+        "В простое агент 0.5.4 периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
+        "Der Agent 0.5.4 sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
       ),
       t(
         "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
@@ -86,30 +91,29 @@ export const guides = [
       ),
       shell("adb reverse tcp:7391 tcp:7391"),
       t(
-        "To debug both simulators at once, give each a different `device` label. With multiple Android devices, select one with `adb -s emulator-5554 reverse tcp:7391 tcp:7391` using its ID from `adb devices`. Open Developer → Debugger to set Hermes breakpoints in Pulse RN. Choose `mode: 'profile'` in Pulse RN to inspect re-renders after resuming.",
-        "Чтобы отлаживать оба симулятора одновременно, задайте разные имена в `device`. Если Android-устройств несколько, выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` с идентификатором из `adb devices`. Для точек останова Hermes откройте в Pulse RN раздел Developer → Debugger. Для просмотра ререндеров после продолжения работы выберите в Pulse RN `mode: 'profile'`.",
-        "Vergib unterschiedliche Namen für `device`, wenn du beide Simulatoren gleichzeitig verwendest. Nutze bei mehreren Android-Geräten `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit der ID aus `adb devices`. Setze Hermes-Haltepunkte in Pulse RN unter Developer → Debugger. Mit `mode: 'profile'` siehst du nach dem Fortsetzen die erneuten Renderings in Pulse RN.",
+        "If two simulators have the same name, give each a different `device` label or a stable `deviceId` in `start`. Use a random alias saved locally on each device. Avoid hardware identifiers. For multiple Android devices, use `adb devices` and run `adb -s emulator-5554 reverse tcp:7391 tcp:7391` with each ID.",
+        "Если имена симуляторов совпадают, укажите в `start` разные метки `device` или постоянный `deviceId` для каждого. Подойдёт случайная строка, сохранённая локально на устройстве. Не используйте аппаратные идентификаторы. Для нескольких Android-устройств возьмите ID из `adb devices` и выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` для каждого ID.",
+        "Bei gleichnamigen Simulatoren vergib in `start` jeweils einen eigenen Namen mit `device` oder eine stabile `deviceId`. Speichere dafür einen zufälligen Alias lokal auf jedem Gerät. Vermeide Hardware-IDs. Bei mehreren Android-Geräten nutze `adb devices` und führe `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit jeder ID aus.",
       ),
     ),
     section(
       "start",
       t("4. Record a session", "4. Запишите сессию", "4. Sitzung aufzeichnen"),
       t(
-        "Create `inspector.ts` next to the entry file. Use a short build label and the actual device name.",
-        "Создайте `inspector.ts` рядом с точкой входа. Укажите метку сборки и название устройства.",
-        "Lege neben dem Einstiegspunkt `inspector.ts` an. Trage Build und Gerätenamen ein.",
+        "Create `inspector.ts` next to the entry file. The agent tries to detect the device name. You can set `device` yourself.",
+        "Создайте `inspector.ts` рядом с точкой входа. Агент попробует определить имя устройства. При желании задайте его через `device`.",
+        "Lege neben dem Einstiegspunkt `inspector.ts` an. Der Agent versucht, den Gerätenamen zu ermitteln. Du kannst ihn auch über `device` festlegen.",
       ),
       js(`export const pulse: import('@madreir/react-native-pulse').Agent | undefined = __DEV__
   ? require('@madreir/react-native-pulse').start({
       mode: 'light',
       build: 'v1',
-      device: 'Pixel 8',
     })
   : undefined`),
       t(
-        "Place `import './inspector'` first in the entry file. Restart the app completely. Look for v1 in Sessions after the first batch. Use test data only.",
-        "Добавьте `import './inspector'` первым импортом в точку входа. Полностью перезапустите приложение. После первой отправки в Sessions появится v1. Используйте тестовые данные.",
-        "Setze `import './inspector'` an den Anfang der Einstiegsdatei. Starte die App vollständig neu. Nach der ersten Übertragung erscheint v1 in Sessions. Verwende Testdaten.",
+        "Place `import './inspector'` first in the entry file. Restart the app and choose the device at the top. Check for Connected. The first events appear in Overview. Use test data only.",
+        "Добавьте `import './inspector'` первым импортом в точку входа. Перезапустите приложение, выберите устройство сверху и проверьте статус Connected. Первые данные появятся в Overview. Используйте тестовые данные.",
+        "Setze `import './inspector'` an den Anfang der Einstiegsdatei. Starte die App neu, wähle oben das Gerät und prüfe den Status Connected. Die ersten Daten erscheinen in Overview. Verwende Testdaten.",
       ),
     ),
   ),
@@ -209,9 +213,9 @@ export const guides = [
       "export",
       t("Save a report", "Сохранение отчёта", "Bericht speichern"),
       t(
-        "Choose a saved recording in Sessions or the session picker. Export report saves its summary as JSON. Choose Follow live to return to the active recording.",
-        "Выберите сохранённую запись в Sessions или в верхнем меню. Export report сохранит сводку в JSON. Чтобы вернуться к текущей записи, нажмите Follow live.",
-        "Wähle eine Aufzeichnung in Sessions oder im Auswahlmenü. Export report speichert die Zusammenfassung als JSON. Mit Follow live kehrst du zur aktiven Aufzeichnung zurück.",
+        "Select a saved recording in Sessions. Export report saves its summary as JSON. Choose Follow live to return to the selected device.",
+        "Откройте сохранённую запись в Sessions. Export report сохранит сводку в JSON. Нажмите Follow live, чтобы вернуться к выбранному устройству.",
+        "Öffne eine gespeicherte Aufnahme in Sessions. Export report speichert die Zusammenfassung als JSON. Mit Follow live kehrst du zum gewählten Gerät zurück.",
       ),
     ),
   ),
@@ -238,9 +242,9 @@ export const guides = [
       "filter",
       t("Narrow the time range", "Фильтр по времени", "Zeitraum eingrenzen"),
       t(
-        "Click a timestamp. Filter Timeline by event type and milliseconds since the session started. Add a marker before an action to find it again.",
-        "Нажмите на время события. В Timeline задайте тип и интервал в миллисекундах от начала сессии. Поставьте метку перед действием, чтобы быстро найти его.",
-        "Klicke auf eine Zeitmarke. Filtere die Timeline nach Ereignistyp und Millisekunden seit Sitzungsbeginn. Markiere wichtige Aktionen im Code.",
+        "Timeline shows the newest events first. Scroll continuously through the retained history. Below the list, select an event type and a time range in milliseconds since startup, then choose Apply. Use Filter to include text or Hide matching to exclude it. Filters stay with each view in the current recording. Use Latest to return to incoming events.",
+        "В Timeline новые события идут первыми. Прокручивайте всю сохранённую историю без переключения страниц. Под списком выберите тип события и интервал в миллисекундах от начала записи, затем нажмите Apply. Поле Filter оставляет совпадения, Hide matching скрывает их. У каждого экрана свои фильтры на время записи. Кнопка Latest возвращает к новым событиям.",
+        "In der Timeline stehen neue Ereignisse oben. Scrolle ohne Seitenwechsel durch die gespeicherten Einträge. Wähle unter der Liste Ereignistyp und Zeitraum in Millisekunden seit Aufnahmestart und klicke auf Apply. Filter zeigt Treffer an, Hide matching blendet sie aus. Jede Ansicht behält ihre Filter für die aktuelle Aufnahme. Mit Latest gelangst du zu neuen Ereignissen.",
       ),
       js("pulse?.mark('Checkout / tap')"),
     ),
@@ -333,6 +337,11 @@ export const guides = [
         "Откройте Re-renders и выберите компонент. Проверьте монтирования, обновления, среднее, сумму и p95. Нажмите строку для конкретного экземпляра и коммита. Проверьте props, state, хуки, контекст, ref и родителя.",
         "Wähle unter Re-renders eine Komponente. Prüfe Mounts, Updates, Mittelwert, Summe und p95. Eine Zeile zeigt Instanz und Commit. Prüfe Props, Zustand, Hooks, Kontext, Ref und Elternkomponente.",
       ),
+      t(
+        "Scroll through the component’s commits. Use All phases below the list to isolate `mount` or `update` and Hide matching to exclude a recurring trigger. Click a commit to see the preceding 500 ms.",
+        "Прокручивайте историю рендеров компонента. В All phases под списком выберите `mount` или `update`. Чтобы скрыть повторяющуюся причину рендера, введите её в Hide matching. Нажмите на коммит, чтобы увидеть события за предшествующие 500 мс.",
+        "Scrolle durch die Commits der Komponente. Wähle unter All phases die Phase `mount` oder `update`. Blende wiederkehrende Auslöser über Hide matching aus. Ein Klick auf einen Commit zeigt die vorherigen 500 ms.",
+      ),
     ),
     section(
       "detail",
@@ -414,6 +423,11 @@ export const guides = [
         "Durchsuche bis zu 5.000 Anfragen pro Sitzung einschließlich erfasster Inhalte. Rust liefert beim Scrollen kurze Vorschauen. Öffne eine Zeile für Header und Inhalte. Top endpoints gruppiert nach Methode und URL. Der HAR-Export enthält alle gespeicherten Anfragen, auch die ausgefilterten.",
       ),
       t(
+        "Below Network, select an HTTP method or `failed` to see transport failures and HTTP status codes from 400. Type a host in Hide matching to remove its traffic from the view. In WebSocket, filter by direction.",
+        "Под списком Network выберите метод HTTP или `failed`, чтобы оставить сбои соединения и ответы с кодом от 400. Введите домен в Hide matching, чтобы скрыть запросы к нему. В WebSocket можно отобрать сообщения по направлению.",
+        "Wähle unter Network eine HTTP-Methode oder `failed` für Verbindungsfehler und HTTP-Statuscodes ab 400. Gib in Hide matching einen Host ein, um seine Anfragen auszublenden. In WebSocket kannst du nach Richtung filtern.",
+      ),
+      t(
         "In light mode, pass `bodies: true` and repeat the request with test data. Older recordings only contain the fields that reached Pulse RN. A GET request can have no body. A 204 response has no content. Status 0 means no HTTP response was available.",
         "В режиме light включите `bodies: true` и повторите запрос на тестовых данных. В старых записях есть только те поля, которые получил Pulse RN. У GET-запроса может не быть тела, у ответа 204 его нет. Статус 0 означает, что HTTP-ответ не получен.",
         "Aktiviere im Light-Modus `bodies: true` und wiederhole die Anfrage mit Testdaten. Ältere Aufzeichnungen enthalten nur die übermittelten Felder. GET-Anfragen können ohne Inhalt auskommen. Eine 204-Antwort hat keinen Inhalt. Status 0 bedeutet, dass keine HTTP-Antwort vorlag.",
@@ -437,9 +451,9 @@ export const guides = [
       "errors",
       t("Catch exceptions", "Обработка исключений", "Ausnahmen erfassen"),
       t(
-        "Errors groups console.error, available global exceptions, rejected promises and failed requests. Capture handled exceptions from a catch block or an Error Boundary. A process crash can interrupt delivery.",
-        "Errors группирует console.error, доступные глобальные исключения, отклонённые Promise и ошибки запросов. Из catch или Error Boundary передайте перехваченную ошибку вручную. При аварийном выходе отправка может прерваться.",
-        "Errors gruppiert console.error, verfügbare globale Ausnahmen, abgelehnte Promises und fehlgeschlagene Anfragen. Erfasse behandelte Fehler in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
+        "Use the checkboxes under Errors to show or hide Network, Local JS, Redux, Console, Promise and Native. They also filter the groups of repeated messages. Native covers imported crash reports. Use `captureError` in a catch block or Error Boundary for handled failures. A crash can interrupt delivery.",
+        "Под списком Errors отключите ненужные источники — Network, Local JS, Redux, Console, Promise или Native. Выбор действует и на группы повторяющихся сообщений. В Native попадают импортированные отчёты о сбоях. В catch или Error Boundary вызовите `captureError` для обработанной ошибки. При аварийном выходе отправка может прерваться.",
+        "Blende unter Errors die Quellen Network, Local JS, Redux, Console, Promise und Native einzeln ein oder aus. Die Auswahl filtert auch Gruppen wiederholter Meldungen. Native enthält importierte Absturzberichte. Melde behandelte Fehler mit `captureError` in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
       ),
       t(
         "Select a row in Errors to read the message and available stack trace. For a failed HTTP request, Related request shows the recorded response headers and body alongside the request. This requires the matching network event to still be in the session.",
@@ -478,6 +492,11 @@ export const guides = [
         "Add Redux middleware in configureStore. Pick the other subscriptions you need after creating their store, query, actor or form.",
         "Добавьте middleware Redux в configureStore. Из остальных подписок выберите нужные после создания стора, запроса, актора или формы.",
         "Ergänze die Redux-Middleware in configureStore. Wähle die übrigen Abonnements nach dem Erstellen von Store, Abfrage, Actor oder Formular.",
+      ),
+      t(
+        "With `pulse.redux` and errors enabled, the agent reports exceptions thrown by reducers or downstream middleware, rejected Redux Toolkit actions and actions with `error: true` or an Error object. The Redux entry includes the action type and available error message and stack. It omits the action payload.",
+        "При подключённом `pulse.redux` агент фиксирует исключения в редьюсерах и следующих middleware, отклонённые действия Redux Toolkit и действия с `error: true` или объектом Error. В Errors → Redux видны тип действия, а при наличии и сообщение со стеком вызовов. Содержимое payload в запись ошибки не копируется. Отключить сбор ошибок можно через `errors: false`.",
+        "Wenn `pulse.redux` und die Fehlererfassung aktiv sind, meldet der Agent Ausnahmen aus Reducern und nachfolgender Middleware, abgelehnte Redux-Toolkit-Aktionen und Aktionen mit `error: true` oder einem Error-Objekt. Der Redux-Eintrag enthält den Aktionstyp und, falls verfügbar, Meldung und Stacktrace. Die Payload wird nicht in den Fehlereintrag kopiert.",
       ),
       js(`middleware: getDefault => pulse
   ? getDefault().concat(pulse.redux)
@@ -742,6 +761,11 @@ export const settings = pulse?.observeStorage(SecureStore, {
         "Replace SESSION_ID with an id from the first response. Read /analysis/{id}, /timeline/{id} and /events/{id}/{type} under the same prefix. For POST /events send application/json with a unique session ID, 1–512 events and at most 512 KiB. See docs/api.md in the archive for the full contract.",
         "Вместо SESSION_ID укажите id из первого ответа. По тому же префиксу доступны /analysis/{id}, /timeline/{id} и /events/{id}/{type}. Для POST /events передайте application/json с уникальным ID сессии, 1–512 событиями и размером до 512 КиБ. Полная спецификация в docs/api.md внутри архива.",
         "Ersetze SESSION_ID durch eine id aus der ersten Antwort. Unter demselben Präfix liegen /analysis/{id}, /timeline/{id} und /events/{id}/{type}. Sende für POST /events application/json mit eindeutiger Sitzungs-ID, 1–512 Ereignissen und höchstens 512 KiB. Der vollständige Vertrag steht in docs/api.md im Archiv.",
+      ),
+      t(
+        "Use `/devices` to check current connections. Under `/rows/{id}`, use `timeline?kind=render` for renders or `error?hide=Network,Redux` to exclude two sources. Use `q` to find text and `exclude` to hide matches. Reuse the returned `anchor` with `offset` to scroll through up to 96 previews at a time.",
+        "Проверяйте подключения через `/devices`. Запрос `/rows/{id}/timeline?kind=render` выберет рендеры, а `/rows/{id}/error?hide=Network,Redux` скроет два источника ошибок. Поиск задаёт `q`, исключения — `exclude`. Передавайте полученный `anchor` вместе с `offset`, чтобы получать до 96 кратких строк за раз.",
+        "Prüfe Verbindungen mit `/devices`. Unter `/rows/{id}` zeigt `timeline?kind=render` die Renderings. Mit `error?hide=Network,Redux` blendest du zwei Fehlerquellen aus. Nutze `q` für die Suche und `exclude` zum Ausblenden. Übergib den erhaltenen `anchor` mit `offset` für bis zu 96 Kurzansichten pro Abruf.",
       ),
       code(
         "json",
