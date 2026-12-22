@@ -21,7 +21,7 @@ export const guides = [
       "Откройте демо, затем подключите отладочную сборку. У JS-агента нет внешних зависимостей.",
       "Öffne die Demo und verbinde anschließend einen Entwicklungsbuild. Der JavaScript-Agent hat keine Laufzeitabhängigkeiten.",
     ),
-    ["agent", "compare", "storage"],
+    ["agent", "debugger", "compare", "storage"],
     section(
       "launch",
       t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
@@ -81,9 +81,9 @@ export const guides = [
       ),
       shell("adb reverse tcp:7391 tcp:7391"),
       t(
-        "To debug both simulators at once, give each a different `device` label. With multiple Android devices, select one with `adb -s emulator-5554 reverse tcp:7391 tcp:7391` using its ID from `adb devices`. Use React Native DevTools for Hermes breakpoints. Choose `mode: 'profile'` in Pulse RN to inspect re-renders after resuming.",
-        "Чтобы отлаживать оба симулятора одновременно, задайте разные имена в `device`. Если Android-устройств несколько, выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` с идентификатором из `adb devices`. Ставьте точки останова Hermes в React Native DevTools. Для просмотра ререндеров после продолжения работы выберите в Pulse RN `mode: 'profile'`.",
-        "Vergib unterschiedliche Namen für `device`, wenn du beide Simulatoren gleichzeitig verwendest. Nutze bei mehreren Android-Geräten `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit der ID aus `adb devices`. Setze Hermes-Haltepunkte in React Native DevTools. Mit `mode: 'profile'` siehst du nach dem Fortsetzen die erneuten Renderings in Pulse RN.",
+        "To debug both simulators at once, give each a different `device` label. With multiple Android devices, select one with `adb -s emulator-5554 reverse tcp:7391 tcp:7391` using its ID from `adb devices`. Open Developer → Debugger to set Hermes breakpoints in Pulse RN. Choose `mode: 'profile'` in Pulse RN to inspect re-renders after resuming.",
+        "Чтобы отлаживать оба симулятора одновременно, задайте разные имена в `device`. Если Android-устройств несколько, выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` с идентификатором из `adb devices`. Для точек останова Hermes откройте в Pulse RN раздел Developer → Debugger. Для просмотра ререндеров после продолжения работы выберите в Pulse RN `mode: 'profile'`.",
+        "Vergib unterschiedliche Namen für `device`, wenn du beide Simulatoren gleichzeitig verwendest. Nutze bei mehreren Android-Geräten `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit der ID aus `adb devices`. Setze Hermes-Haltepunkte in Pulse RN unter Developer → Debugger. Mit `mode: 'profile'` siehst du nach dem Fortsetzen die erneuten Renderings in Pulse RN.",
       ),
     ),
     section(
@@ -238,6 +238,64 @@ export const guides = [
         "Klicke auf eine Zeitmarke. Filtere die Timeline nach Ereignistyp und Millisekunden seit Sitzungsbeginn. Markiere wichtige Aktionen im Code.",
       ),
       js("pulse?.mark('Checkout / tap')"),
+    ),
+  ),
+  guide(
+    "debugger",
+    1,
+    t("Hermes debugger", "Отладчик Hermes", "Hermes-Debugger"),
+    t(
+      "Set breakpoints, step through your app and inspect variables in the Pulse RN desktop window. Available from 0.5 with a Hermes development build and local Metro. No Pulse agent or native project changes required.",
+      "С версии 0.5 в окне Pulse RN можно ставить точки останова, выполнять код по шагам и смотреть переменные. Нужны отладочная сборка с Hermes и локальный Metro. Устанавливать агент Pulse RN и менять нативный проект не нужно.",
+      "Ab Version 0.5 kannst du im Desktopfenster von Pulse RN Haltepunkte setzen, den Code schrittweise ausführen und Variablen prüfen. Ein Entwicklungsbuild mit Hermes und ein lokaler Metro-Server genügen. Du brauchst weder den Pulse-Agenten noch Änderungen am nativen Projekt.",
+    ),
+    ["renders", "network", "profile"],
+    section(
+      "attach",
+      t("1. Attach to a device", "1. Подключитесь к устройству", "1. Gerät verbinden"),
+      t(
+        "Start Metro and open your app on a simulator, emulator or connected device. Choose Developer → Debugger in Pulse RN. Enter the Metro port (usually 8081) and refresh the list. Select the app on the right device and click Attach.",
+        "Запустите Metro и откройте приложение на симуляторе, эмуляторе или подключённом устройстве. В Pulse RN откройте Developer → Debugger. Укажите порт Metro (обычно 8081) и обновите список. Выберите приложение на нужном устройстве и нажмите Attach.",
+        "Starte Metro und öffne deine App im Simulator, im Emulator oder auf einem verbundenen Gerät. Öffne in Pulse RN Developer → Debugger. Gib den Metro-Port ein (meist 8081) und aktualisiere die Liste. Wähle die App auf dem richtigen Gerät und klicke auf Attach.",
+      ),
+      t(
+        "Choose one target at a time. If the list is empty, confirm that the app is running a development build and Metro is available on this computer. Older targets may require closing another debugger first.",
+        "Отладчик работает с одним приложением за раз. Если список пуст, проверьте, что запущена отладочная сборка и Metro доступен на этом компьютере. Для старых версий React Native может понадобиться закрыть другой отладчик.",
+        "Wähle jeweils ein Ziel. Bleibt die Liste leer, prüfe, ob ein Entwicklungsbuild läuft und Metro auf diesem Rechner erreichbar ist. Bei älteren Versionen musst du eventuell zuerst einen anderen Debugger schließen.",
+      ),
+    ),
+    section(
+      "breakpoints",
+      t("2. Pause on a line", "2. Остановитесь на строке", "2. An einer Zeile anhalten"),
+      t(
+        "Find a file with `Ctrl/⌘ P`. Use `Ctrl/⌘ G` to jump to a line. Click its number or press `F9` on the selected line, then trigger the action in your app. Click the number again to remove the breakpoint. Use Clear to remove them all.",
+        "Найдите файл через `Ctrl/⌘ P`. Для перехода к строке нажмите `Ctrl/⌘ G`. Нажмите номер строки или `F9` на выбранной строке и повторите действие в приложении. Ещё одно нажатие убирает точку. Кнопка Clear удаляет все точки.",
+        "Suche mit `Ctrl/⌘ P` nach einer Datei und springe mit `Ctrl/⌘ G` zur Zeile. Klicke auf die Zeilennummer oder drücke `F9` in der ausgewählten Zeile. Löse die Aktion in der App aus. Ein weiterer Klick entfernt den Haltepunkt. Clear entfernt alle Haltepunkte.",
+      ),
+      t(
+        "Pulse RN uses Metro source maps for original JS, TS and TSX files. Pick an executable line. Hermes can move a breakpoint to the next statement. If the map or source text is missing, choose a file marked Generated.",
+        "Pulse RN использует карты исходников Metro, чтобы показывать JS, TS и TSX. Выбирайте строку с исполняемым кодом. Hermes может перенести остановку к следующей инструкции. Если карта или исходный текст недоступны, откройте файл с пометкой Generated.",
+        "Pulse RN nutzt die Source Maps von Metro für JS-, TS- und TSX-Dateien. Wähle eine ausführbare Zeile. Hermes kann den Haltepunkt zur nächsten Anweisung verschieben. Fehlen die Source Map oder der Quelltext, öffne eine Datei mit der Markierung Generated.",
+      ),
+    ),
+    section(
+      "steps",
+      t("3. Step and inspect", "3. Выполняйте код по шагам", "3. Code schrittweise prüfen"),
+      t(
+        "`F8` pauses or resumes. `F10` steps over a call. `F11` enters it. `Shift F11` returns to the caller. On Mac you may need Fn. The toolbar also offers these controls and a pause-on-exception setting.",
+        "`F8` ставит на паузу и продолжает. `F10` выполняет шаг без входа в функцию. `F11` входит в функцию. `Shift F11` возвращает в вызывающую функцию. На Mac может понадобиться Fn. На панели есть те же кнопки и настройка остановки на исключениях.",
+        "`F8` pausiert oder setzt fort. `F10` führt einen Aufruf aus, `F11` springt hinein und `Shift F11` kehrt zum Aufrufer zurück. Auf dem Mac brauchst du eventuell Fn. In der Werkzeugleiste findest du dieselben Aktionen und die Option, bei Ausnahmen anzuhalten.",
+      ),
+      t(
+        "Select a frame in Call stack. Expand an object in Variables or type an expression like `cart.count` into Evaluate in frame and press Enter. Expressions run in your app and can change its state. Source code and variable values are not stored in the session database.",
+        "Выберите кадр в Call stack. Раскройте объект в Variables или введите выражение вроде `cart.count` в Evaluate in frame и нажмите Enter. Выражение выполняется в приложении и может изменить его состояние. Отладчик не записывает исходники и значения переменных в базу сессий.",
+        "Wähle einen Eintrag in Call stack. Klappe ein Objekt in Variables auf oder gib in Evaluate in frame einen Ausdruck wie `cart.count` ein und drücke Enter. Ausdrücke laufen in deiner App und können deren Zustand ändern. Quellcode und Variablenwerte werden nicht in der Sitzungsdatenbank gespeichert.",
+      ),
+      t(
+        "Click Detach or leave Debugger to disconnect and resume execution. Breakpoints belong to this connection. Detach before measuring performance so pauses do not skew results.",
+        "Чтобы продолжить работу приложения и отключиться, нажмите Detach или перейдите в другой раздел. Точки останова действуют в рамках текущего подключения. Перед замерами производительности отключите отладчик, чтобы паузы не влияли на результаты.",
+        "Klicke auf Detach oder verlasse den Debugger, um die Ausführung fortzusetzen und die Verbindung zu trennen. Haltepunkte gelten für die aktuelle Verbindung. Trenne sie vor Leistungsmessungen, damit Pausen die Ergebnisse nicht verfälschen.",
+      ),
     ),
   ),
   guide(

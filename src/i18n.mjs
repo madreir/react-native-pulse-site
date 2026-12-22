@@ -124,6 +124,16 @@ export const features = [
     ),
   ],
   [
+    "debugger",
+    "M8 7h8a2 2 0 0 1 2 2v6a6 6 0 0 1-12 0V9a2 2 0 0 1 2-2M9 7V5a3 3 0 0 1 6 0v2M3 6l3 3m15-3-3 3M2 13h4m12 0h4M3 20l4-3m14 3-4-3m-5-5v9",
+    tr("Hermes debugger", "Отладчик Hermes", "Hermes-Debugger"),
+    tr(
+      "Set breakpoints, step and inspect variables.",
+      "Остановите код и проверьте переменные.",
+      "Haltepunkte setzen und Variablen prüfen.",
+    ),
+  ],
+  [
     "renders",
     "M21 11a9 9 0 0 0-16-5l-2 2m0-5v5h5m-5 5a9 9 0 0 0 16 5l2-2m0 5v-5h-5",
     tr("React renders", "Рендеры React", "React-Renderings"),
