@@ -17,14 +17,14 @@ export const labels = {
     "Desktop-Inspektor für React Native",
   ),
   headline: tr(
-    "Compare two builds",
-    "Сравните две сборки",
-    "Zwei Builds vergleichen",
+    "Debug React Native in one place",
+    "Отладка React Native в одном окне",
+    "React Native in einem Fenster debuggen",
   ),
   intro: tr(
-    "See how startup, memory, FPS and screen times changed. Trace a slowdown to a component, a request or a store update.",
-    "Сравните время запуска, память, FPS и скорость открытия экранов. Проверьте, какой компонент, запрос или действие в сторе связаны с задержкой.",
-    "Vergleiche Startzeit, Speicher, FPS und Ladezeiten. Verfolge Verzögerungen bis zur Komponente, zur Anfrage oder zur Änderung im Store.",
+    "Pause Hermes, inspect requests and see why components re-render. Rust processes traces locally so you can follow what happens as you use your app.",
+    "Ставьте точки останова в Hermes, изучайте запросы и находите причины ререндеров. Rust обрабатывает события локально, пока вы работаете с приложением.",
+    "Setze Haltepunkte in Hermes, prüfe Anfragen und finde die Ursachen für neue Renderings. Rust verarbeitet die Ereignisse lokal, während du die App nutzt.",
   ),
   cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
@@ -34,12 +34,9 @@ export const labels = {
     "Своё окно и отдельный CLI. Данные остаются на компьютере.",
     "Eigenes Fenster und separate CLI. Die Daten bleiben auf deinem Rechner.",
   ),
-  demo: tr("Demo data", "Демоданные", "Demodaten"),
-  result: tr(
-    "How to compare builds",
-    "Как сравнить сборки",
-    "So vergleichst du Builds",
-  ),
+  demo: tr("Example session", "Пример сессии", "Beispielsitzung"),
+  average: tr("Average", "Среднее", "Mittelwert"),
+  result: tr("Read a session", "Обзор сессии", "Sitzung auswerten"),
   memory: tr("Memory", "Память", "Speicher"),
   screens: tr("Screens", "Экраны", "Ansichten"),
   start: tr("Startup", "Запуск", "Startzeit"),
@@ -92,7 +89,6 @@ export const labels = {
     "Приложение на Tauri 2 и CLI. Нужны macOS 12+, WebView2 на Windows или WebKitGTK 4.1 на Linux. Сборки для Mac без нотариализации. Контрольные суммы на GitHub.",
     "Desktop-App mit Tauri 2 und CLI. Benötigt macOS 12+, WebView2 unter Windows oder WebKitGTK 4.1 unter Linux. Mac-Builds sind nicht notarisiert. Prüfsummen auf GitHub.",
   ),
-  contrast: tr("Change", "Изменение", "Änderung"),
   noPage: tr("Page not found", "Страница не найдена", "Seite nicht gefunden"),
   groups: tr("Chapters", "Разделы", "Kapitel"),
   all: tr("All topics", "Все разделы", "Alle Themen"),
@@ -104,13 +100,13 @@ export function localize(lang) {
 }
 export const features = [
   [
-    "compare",
+    "overview",
     "M3 19V5m0 14h18M7 15l4-4 3 2 6-7m-4 0h4v4",
-    tr("Build comparison", "Сравнение сборок", "Build-Vergleich"),
+    tr("Session overview", "Обзор сессии", "Sitzungsübersicht"),
     tr(
-      "Compare two runs or whole series.",
-      "Сравните два запуска или две серии.",
-      "Einzelne Läufe oder ganze Messreihen.",
+      "Track startup, memory, FPS and screen timings.",
+      "Следите за запуском, памятью, FPS и временем открытия экранов.",
+      "Startzeit, Speicher, FPS und Ladezeiten prüfen.",
     ),
   ],
   [
@@ -158,9 +154,9 @@ export const features = [
     "M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4",
     tr("Network", "Сеть", "Netzwerk"),
     tr(
-      "Compare responses and export HAR.",
-      "Сравните ответы и выгрузите HAR.",
-      "Antworten vergleichen und HAR exportieren.",
+      "Search 5,000 requests and export HAR.",
+      "Поиск по 5 000 запросов и экспорт HAR.",
+      "5.000 Anfragen durchsuchen und HAR exportieren.",
     ),
   ],
   [
@@ -208,8 +204,8 @@ export const features = [
     "M3 4h18v16H3zM7 9l3 3-3 3m6 0h4",
     tr("Scenarios and CI", "Сценарии и CI", "Szenarien und CI"),
     tr(
-      "Test regressions against budgets.",
-      "Проверьте регрессии по порогам.",
+      "Check performance limits in CI.",
+      "Проверьте пороги производительности в CI.",
       "Grenzwerte in der CI prüfen.",
     ),
   ],

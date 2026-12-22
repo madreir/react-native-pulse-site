@@ -317,13 +317,10 @@ footer a:not(.brand) {
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #bcbcbc;
+  background: #ff721f;
   content: "";
   margin-right: 8px;
   border-radius: 50%;
-}
-.values > div:last-child .version:before {
-  background: #ff721f;
 }
 .graph {
   display: block;
@@ -374,9 +371,7 @@ footer a:not(.brand) {
   display: block;
   height: 4px;
   margin-block: 3px;
-  background: #bbb;
-}
-.rows i + i {
+
   background: var(--accent);
 }
 .features h2,

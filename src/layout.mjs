@@ -34,16 +34,17 @@ function chart(lang, t) {
   const names = [t.memory, "FPS", t.screens];
   const num = (v) => v.toLocaleString(lang, { maximumFractionDigits: 1 });
   const series = ["memory", "fps", "screens"];
+  const mean = (samples) =>
+    samples.reduce((sum, v) => sum + v, 0) / samples.length;
   function lineChart(key) {
     const [min, max] = key === "memory" ? [60, 280] : [30, 65];
     const y = (v) => Math.round(115 - (105 * (v - min)) / (max - min));
-    const points = (i) =>
-      demo[i][key].map((v, x) => x * 4 + "," + y(v)).join(" ");
+    const points = demo[key].map((v, x) => x * 4 + "," + y(v)).join(" ");
     return `<svg class="graph" viewBox="0 0 480 125" preserveAspectRatio="none" aria-hidden="true">
    <defs><linearGradient id="wash-${key}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff6a19" stop-opacity=".26"/><stop offset="1" stop-color="#ff6a19" stop-opacity="0"/></linearGradient></defs>
    <path d="M0 10h480M0 45h480M0 80h480M0 115h480" stroke="#333" stroke-dasharray="3 4"/>
-   <polygon points="0,125 ${points(1)} 480,125" fill="url(#wash-${key})"/>
-   ${["#bcbcbc", "#ff721f"].map((c, i) => `<polyline points="${points(i)}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
+   <polygon points="0,125 ${points} 480,125" fill="url(#wash-${key})"/>
+   <polyline points="${points}" fill="none" stroke="#ff721f" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
    <div class="scale"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>`;
   }
   return `<div class="demo"><div class="panel"><div class="switch" aria-label="${t.demo}">${names.map((n, i) => `<button aria-controls="plot-${i}" aria-pressed="${!i}">${n}</button>`).join("")}<small>${t.demo}</small></div>
@@ -52,11 +53,11 @@ function chart(lang, t) {
      (
        key,
        i,
-     ) => `<section class="plot" id="plot-${i}" ${i ? "hidden" : ""}><div class="values">${demo.map(({ build, mean }) => `<div><div class="version">${build}</div><b>${num(mean[i])}</b> ${units[i]}</div>`).join("")}</div>
- ${i === 2 ? '<div class="rows">' + ["Home", "Search", "Cart", "Checkout"].map((name, k) => `<div><span>${name}</span><div>${demo.map((o) => `<i style="width:${o.screens[k] / 4}%"></i>`).join("")}</div><span>${demo[0].screens[k]} → ${demo[1].screens[k]}</span></div>`).join("") + "</div>" : lineChart(key)}</section>`,
+     ) => `<section class="plot" id="plot-${i}" ${i ? "hidden" : ""}><div class="values"><div><div class="version">${demo.build} · ${t.average}</div><b>${num(mean(demo[key]))}</b> ${units[i]}</div></div>
+ ${i === 2 ? '<div class="rows">' + ["Home", "Search", "Cart", "Checkout"].map((name, k) => `<div><span>${name}</span><div><i style="width:${demo.screens[k] / 3}%"></i></div><span>${demo.screens[k]} ${t.ms}</span></div>`).join("") + "</div>" : lineChart(key)}</section>`,
    )
    .join("")}</div>
- <div class="under"><span>Pixel 8 Pro · ${t.start}</span><span>${num(demo[0].startup)} → <b>${num(demo[1].startup)} ${t.ms}</b></span></div></div>`;
+ <div class="under"><span>Pixel 8 Pro · ${t.start}</span><span><b>${num(demo.startup)} ${t.ms}</b></span></div></div>`;
 }
 function downloads(t, publicPath) {
   return `<section class="downloads" id="downloads"><div class="download-heading"><h2>${t.download}</h2><a href="${releases}">GitHub Releases ↗</a></div>
@@ -80,7 +81,7 @@ function landing({ t, lang, home, doc, selector, publicPath }) {
        `<a href="${publicPath(prefix(l))}" lang="${l}" data-locale="${l}">${name}</a>`,
    )
    .join("")}</div></div>
- <div><b>${t.g0}</b><a href="${doc()}">${t.docs}</a><a href="${doc("compare")}">${t.result}</a><a href="${doc("privacy")}">${t.privacy}</a></div>
+ <div><b>${t.g0}</b><a href="${doc()}">${t.docs}</a><a href="${doc("overview")}">${t.result}</a><a href="${doc("privacy")}">${t.privacy}</a></div>
  <div><b>${t.g2}</b>${["plugins", "automation", "storage"].map((slug) => `<a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]}</a>`).join("")}</div>
  <div><b>${t.ai}</b><a href="${publicPath(prefix(lang))}llms.txt">llms.txt</a><a href="${publicPath(prefix(lang))}llms-full.txt">${t.full}</a><a href="${doc("mcp")}">MCP</a></div></footer>`;
 }

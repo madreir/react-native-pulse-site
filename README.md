@@ -1,10 +1,10 @@
 # Pulse RN website & docs
 
-[Pulse RN](https://github.com/denbka/react-native-pulse) is a desktop performance inspector for React Native.
+[Pulse RN](https://github.com/denbka/react-native-pulse) is a React Native debugger powered by Rust. Follow one session from startup to a slow screen, inspect network traffic and trace component updates.
 
-In the [interactive demo](https://denbka.github.io/react-native-pulse-site/), the new build starts **340 ms faster**, but the cart takes **24 ms longer** to open. Switch to **Screens** to see how each screen changed.
+The [interactive example](https://denbka.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording.
 
-[**Connect your app**](https://denbka.github.io/react-native-pulse-site/docs/) · [Compare builds](https://denbka.github.io/react-native-pulse-site/docs/compare/) · [Download Pulse RN](https://github.com/denbka/react-native-pulse/releases/latest)
+[**Connect your app**](https://denbka.github.io/react-native-pulse-site/docs/) · [Session overview](https://denbka.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/denbka/react-native-pulse/releases/latest)
 
 The site and guides are available in [English](https://denbka.github.io/react-native-pulse-site/), [Russian](https://denbka.github.io/react-native-pulse-site/ru/), and [German](https://denbka.github.io/react-native-pulse-site/de/).
 

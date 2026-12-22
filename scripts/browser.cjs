@@ -39,10 +39,12 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
   try {
     await go(base + "/ru/");
     await shot("home", true);
+    a.equal(await p.locator("#plot-0 polyline").count(), 1);
     await click("[aria-controls=plot-1]");
     a.ok(await p.locator("#plot-1").isVisible());
     await click("[aria-controls=plot-2]");
     a.match(await p.locator("#plot-2").innerText(), /218/);
+    a.equal(await p.locator("#plot-2 .values b").innerText(), "237");
     await click('a[href="#downloads"]');
     a.equal(await p.locator(".download").count(), 4);
     for (const url of await p
@@ -97,7 +99,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
         "docs/",
         "docs/storage/",
         "docs/automation/",
-        "docs/compare/",
+        "docs/overview/",
         "docs/memory/",
         "docs/secure/",
         "docs/mcp/",

@@ -92,6 +92,18 @@ for (const ctx of [main, separate]) {
     const guide = read(target, root + "llms-full.txt");
     const install = "npm install -D @madreir/react-native-pulse";
     assert.ok(guide.includes(install));
+    assert.ok(guide.includes("Inspector → Settings"));
+    assert.ok(guide.includes("No app connected"));
+    assert.ok(guide.includes("Follow live"));
+    assert.ok(guide.includes("Top endpoints"));
+    assert.ok(guide.includes("pulse-rn check runs.json ci/budgets.json"));
+    assert.ok(guides.some((guide) => guide.slug === "overview"));
+    assert.ok(
+      !/baseline\.json|candidate\.json|pulse_compare|docs\/compare\//i.test(
+        guide,
+      ),
+    );
+    assert.ok(!guide.includes("/summary/demo-"));
     assert.ok(guide.includes("require('@madreir/react-native-pulse')"));
     for (const g of standalone ? guides : [null, ...guides]) {
       const path = ctx.path(lang, g?.slug ?? null);

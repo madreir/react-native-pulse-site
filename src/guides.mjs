@@ -17,11 +17,11 @@ export const guides = [
     0,
     t("Quick start", "Быстрый старт", "Schnellstart"),
     t(
-      "Open the built-in demo, then connect a development build. The JavaScript agent has no runtime dependencies.",
-      "Откройте демо, затем подключите отладочную сборку. У JS-агента нет внешних зависимостей.",
-      "Öffne die Demo und verbinde anschließend einen Entwicklungsbuild. Der JavaScript-Agent hat keine Laufzeitabhängigkeiten.",
+      "Connect a development build to start a local recording. The JavaScript agent has no runtime dependencies.",
+      "Подключите отладочную сборку, чтобы начать локальную запись. У JS-агента нет внешних зависимостей.",
+      "Verbinde einen Entwicklungsbuild für die lokale Aufzeichnung. Der JavaScript-Agent hat keine Laufzeitabhängigkeiten.",
     ),
-    ["agent", "debugger", "compare", "storage"],
+    ["agent", "debugger", "overview", "storage"],
     section(
       "launch",
       t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
@@ -36,9 +36,14 @@ export const guides = [
         "Entpacke unter Windows das ZIP und öffne `Pulse RN.exe`. Dafür brauchst du die WebView2 Runtime. Entpacke unter Linux das Archiv und starte `./pulse-rn-desktop`. Installiere bei Bedarf WebKitGTK 4.1 (unter Ubuntu `libwebkit2gtk-4.1-0`).",
       ),
       t(
-        "Pulse RN opens in its own window and starts recording locally. In Compare, look for Cart. In the demo, build B starts faster, but Cart takes 24 ms longer to open. Keep the window open while recording.",
-        "Pulse RN откроет своё окно и запустит локальный сбор данных. В Compare найдите Cart. В демо сборка B запускается быстрее, но корзина открывается на 24 мс дольше. Во время записи оставьте окно открытым.",
-        "Pulse RN öffnet ein eigenes Fenster und startet die lokale Erfassung. Suche in Compare nach Cart. Build B startet in der Demo schneller, doch der Warenkorb braucht 24 ms länger. Lass das Fenster während der Aufnahme geöffnet.",
+        "Pulse RN shows `No app connected` until the first events arrive. Choose Connect app below the message. After 15 seconds without events, the live view returns to this screen. To review a saved recording, select it in Sessions. Choose Follow live to resume automatic selection.",
+        "До первых событий Pulse RN показывает `No app connected`. Нажмите Connect app под сообщением. Если события не приходят 15 секунд, снова появится экран ожидания. Для просмотра сохранённой записи выберите её в Sessions. Кнопка Follow live вернёт автоматический выбор сессии.",
+        "Bis die ersten Ereignisse eintreffen, zeigt Pulse RN `No app connected` an. Klicke darunter auf Connect app. Nach 15 Sekunden ohne Ereignisse erscheint dieser Hinweis erneut. Wähle eine Aufnahme in Sessions, um eine gespeicherte Aufnahme anzusehen. Mit Follow live aktivierst du wieder die automatische Auswahl.",
+      ),
+      t(
+        "Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
+        "В Inspector → Settings или по кнопке с ползунками рядом с логотипом можно скрыть экраны и отдельно вкладки Keychain и Keystore. Оставьте видимым хотя бы один экран. Настройки сохраняются локально, запись продолжается. Show all возвращает все экраны.",
+        "Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
       ),
       t(
         "Upgrading from 0.3 or earlier? Install the new version once. From 0.4, Pulse RN checks GitHub Releases at startup and once a day while open. It verifies the Sigstore signature on the release manifest and the downloaded archive’s checksum. Choose `Install and restart` between recordings or `Later` to keep working.",
@@ -163,22 +168,22 @@ export const guides = [
     ),
   ),
   guide(
-    "compare",
+    "overview",
     0,
-    t("Compare builds", "Сравнение сборок", "Builds vergleichen"),
+    t("Session overview", "Обзор сессии", "Sitzungsübersicht"),
     t(
-      "Use the same device, scenario, data and recording options. Change only the build label and the code under test.",
-      "Сохраните устройство, сценарий, данные и настройки записи. Меняйте только проверяемый код и метку сборки.",
-      "Halte Gerät, Ablauf, Daten und Einstellungen konstant. Ändere nur den getesteten Code und die Build-Kennung.",
+      "Overview shows the active session. Use it to find a slow screen or a component that updates frequently.",
+      "В Overview видна текущая сессия. Здесь можно найти медленный экран или компонент, который часто обновляется.",
+      "Overview zeigt die aktive Sitzung. Hier findest du langsame Ansichten und Komponenten, die häufig neu gerendert werden.",
     ),
-    ["memory", "automation", "timeline"],
+    ["memory", "renders", "timeline"],
     section(
-      "pair",
-      t("Choose A and B", "Выбор A и B", "A und B auswählen"),
+      "recording",
+      t("Inspect a recording", "Просмотр записи", "Aufzeichnung ansehen"),
       t(
-        "Restart each build fully. Choose A as the baseline and B as the candidate in Sessions. Compare shows the change from A to B. Lower time and memory are better. Higher FPS is better. A dash means no sample.",
-        "Полностью перезапустите каждую сборку. В Sessions выберите исходную A и проверяемую B. В Compare показано изменение B относительно A. Меньше времени и памяти лучше, для FPS лучше больше. Прочерк означает отсутствие замера.",
-        "Starte jeden Build neu. Wähle in Sessions A als Basis und B als Kandidaten. Compare zeigt die Änderung von A zu B. Weniger Zeit und Speicher sowie höhere FPS sind besser. Ein Strich steht für fehlende Werte.",
+        "Start your app and reproduce the issue. Check startup, memory and FPS in Overview. A dash means there are no samples for that metric. Open Screens for individual timings or Re-renders for component updates and likely triggers.",
+        "Запустите приложение и воспроизведите проблему. Проверьте запуск, память и FPS в Overview. Прочерк означает, что замеров пока нет. В Screens видны времена открытия экранов, а в Re-renders — обновления компонентов и их вероятные причины.",
+        "Starte die App und stelle das Problem nach. Prüfe Startzeit, Speicher und FPS in Overview. Ein Strich steht für fehlende Messwerte. Screens zeigt Ladezeiten, Re-renders die Aktualisierungen und ihre wahrscheinlichen Auslöser.",
       ),
     ),
     section(
@@ -201,12 +206,12 @@ export const guides = [
       js("const ready = pulse?.startScreen('Cart / data')\n// …\nready?.()"),
     ),
     section(
-      "series",
-      t("Repeat the test", "Повторные прогоны", "Test wiederholen"),
+      "export",
+      t("Save a report", "Сохранение отчёта", "Bericht speichern"),
       t(
-        "Sessions → Compare all runs groups up to 100 sessions per build, device and source. Inspect median and p95. Export report saves the comparison. Use the separate series files for CI.",
-        "Sessions → Compare all runs собирает до 100 сессий на сочетание сборки, устройства и источника. Проверьте медиану и p95. Export report сохраняет сравнение. Для CI выгрузите отдельные файлы серий.",
-        "Sessions → Compare all runs gruppiert bis zu 100 Sitzungen je Build, Gerät und Quelle. Prüfe Median und p95. Export report speichert den Vergleich. Für CI brauchst du die getrennten Messreihen.",
+        "Choose a saved recording in Sessions or the session picker. Export report saves its summary as JSON. Choose Follow live to return to the active recording.",
+        "Выберите сохранённую запись в Sessions или в верхнем меню. Export report сохранит сводку в JSON. Чтобы вернуться к текущей записи, нажмите Follow live.",
+        "Wähle eine Aufzeichnung in Sessions oder im Auswahlmenü. Export report speichert die Zusammenfassung als JSON. Mit Follow live kehrst du zur aktiven Aufzeichnung zurück.",
       ),
     ),
   ),
@@ -252,7 +257,11 @@ export const guides = [
     ["renders", "network", "profile"],
     section(
       "attach",
-      t("1. Attach to a device", "1. Подключитесь к устройству", "1. Gerät verbinden"),
+      t(
+        "1. Attach to a device",
+        "1. Подключитесь к устройству",
+        "1. Gerät verbinden",
+      ),
       t(
         "Start Metro and open your app on a simulator, emulator or connected device. Choose Developer → Debugger in Pulse RN. Enter the Metro port (usually 8081) and refresh the list. Select the app on the right device and click Attach.",
         "Запустите Metro и откройте приложение на симуляторе, эмуляторе или подключённом устройстве. В Pulse RN откройте Developer → Debugger. Укажите порт Metro (обычно 8081) и обновите список. Выберите приложение на нужном устройстве и нажмите Attach.",
@@ -266,7 +275,11 @@ export const guides = [
     ),
     section(
       "breakpoints",
-      t("2. Pause on a line", "2. Остановитесь на строке", "2. An einer Zeile anhalten"),
+      t(
+        "2. Pause on a line",
+        "2. Остановитесь на строке",
+        "2. An einer Zeile anhalten",
+      ),
       t(
         "Find a file with `Ctrl/⌘ P`. Use `Ctrl/⌘ G` to jump to a line. Click its number or press `F9` on the selected line, then trigger the action in your app. Click the number again to remove the breakpoint. Use Clear to remove them all.",
         "Найдите файл через `Ctrl/⌘ P`. Для перехода к строке нажмите `Ctrl/⌘ G`. Нажмите номер строки или `F9` на выбранной строке и повторите действие в приложении. Ещё одно нажатие убирает точку. Кнопка Clear удаляет все точки.",
@@ -280,7 +293,11 @@ export const guides = [
     ),
     section(
       "steps",
-      t("3. Step and inspect", "3. Выполняйте код по шагам", "3. Code schrittweise prüfen"),
+      t(
+        "3. Step and inspect",
+        "3. Выполняйте код по шагам",
+        "3. Code schrittweise prüfen",
+      ),
       t(
         "`F8` pauses or resumes. `F10` steps over a call. `F11` enters it. `Shift F11` returns to the caller. On Mac you may need Fn. The toolbar also offers these controls and a pause-on-exception setting.",
         "`F8` ставит на паузу и продолжает. `F10` выполняет шаг без входа в функцию. `F11` входит в функцию. `Shift F11` возвращает в вызывающую функцию. На Mac может понадобиться Fn. На панели есть те же кнопки и настройка остановки на исключениях.",
@@ -336,11 +353,11 @@ export const guides = [
     1,
     t("Memory and FPS", "Память и FPS", "Speicher und FPS"),
     t(
-      "JS and Android measure different things. Compare runs from the same source.",
-      "JS и Android измеряют разные показатели. Сравнивайте прогоны из одного источника.",
-      "JS und Android messen unterschiedliche Größen. Vergleiche Läufe aus derselben Quelle.",
+      "Check which source provided memory and frame samples.",
+      "Проверьте источник замеров памяти и частоты кадров.",
+      "Prüfe die Quelle der Speicher- und Bildratenmessungen.",
     ),
-    ["compare", "profile", "timeline"],
+    ["overview", "profile", "timeline"],
     section(
       "js",
       t("JavaScript thread", "Поток JavaScript", "JavaScript-Thread"),
@@ -387,9 +404,14 @@ export const guides = [
       "request",
       t("Inspect a response", "Анализ ответа", "Antwort untersuchen"),
       t(
-        "Fetch and XHR expose method, URL, status, duration and available headers. `bodies: true` adds supported request and response bodies. GraphQL operation names help sort calls. Compare JSON across builds or export the loaded rows as HAR. Review copied cURL before running it.",
-        "Для fetch и XHR видны метод, URL, статус, время и доступные заголовки. `bodies: true` добавит поддерживаемые тела запросов и ответов. Для GraphQL доступны имена операций. Сравните JSON двух сборок или выгрузите загруженные строки в HAR. Проверяйте cURL перед исполнением.",
-        "Fetch und XHR liefern Methode, URL, Status, Dauer und verfügbare Header. `bodies: true` ergänzt unterstützte Anfrage- und Antwortinhalte. GraphQL-Operationsnamen helfen beim Zuordnen. Vergleiche JSON beider Builds oder exportiere geladene Zeilen als HAR. Prüfe cURL vor der Ausführung.",
+        "Fetch and XHR expose method, URL, status, duration and available headers. `bodies: true` adds supported request and response bodies. GraphQL operation names help sort calls. Review copied cURL before running it.",
+        "Для fetch и XHR видны метод, URL, статус, время и доступные заголовки. `bodies: true` добавит поддерживаемые тела запросов и ответов. Для GraphQL доступны имена операций. Проверяйте cURL перед исполнением.",
+        "Fetch und XHR liefern Methode, URL, Status, Dauer und verfügbare Header. `bodies: true` ergänzt unterstützte Anfrage- und Antwortinhalte. GraphQL-Operationsnamen helfen beim Zuordnen. Prüfe cURL vor der Ausführung.",
+      ),
+      t(
+        "Search up to 5,000 requests per session, including captured bodies. Rust returns short previews as you scroll. Open a row for headers and bodies. Top endpoints groups calls by method and URL. HAR exports all retained requests, including those hidden by filters.",
+        "Поиск работает по последним 5 000 запросов сессии, включая записанные тела. При прокрутке Rust отдаёт краткие строки. Откройте строку для просмотра заголовков и тел. Top endpoints группирует вызовы по методу и URL. В HAR попадут все сохранённые запросы, включая скрытые фильтрами.",
+        "Durchsuche bis zu 5.000 Anfragen pro Sitzung einschließlich erfasster Inhalte. Rust liefert beim Scrollen kurze Vorschauen. Öffne eine Zeile für Header und Inhalte. Top endpoints gruppiert nach Methode und URL. Der HAR-Export enthält alle gespeicherten Anfragen, auch die ausgefilterten.",
       ),
       t(
         "Native-only traffic, binary and large payloads may be missing. Enable `sockets: true` before opening a WebSocket to see sent and received messages.",
@@ -619,11 +641,11 @@ export const settings = pulse?.observeStorage(SecureStore, {
     2,
     t("Scenarios and CI", "Сценарии и CI", "Szenarien und CI"),
     t(
-      "Use the standalone CLI to repeat flows, compare runs and check budgets in CI.",
-      "Отдельный CLI повторяет сценарии, сравнивает прогоны и проверяет пороги в CI.",
-      "Mit der separaten CLI wiederholst du Abläufe, vergleichst Messungen und prüfst Grenzwerte in der CI.",
+      "Use the standalone CLI to repeat flows and check performance budgets in CI.",
+      "Отдельный CLI повторяет сценарии и проверяет пороги в CI.",
+      "Mit der separaten CLI wiederholst du Abläufe und prüfst Grenzwerte in der CI.",
     ),
-    ["compare", "mcp", "plugins"],
+    ["overview", "mcp", "plugins"],
     section(
       "cli",
       t("Choose a database", "Выберите базу", "Datenbank auswählen"),
@@ -654,18 +676,18 @@ export const settings = pulse?.observeStorage(SecureStore, {
   "repeat": 5, "timeout_s": 120
 }`,
       ),
-      shell("./pulse-rn run examples/scenario.json > baseline.json"),
+      shell("./pulse-rn run examples/scenario.json > runs.json"),
     ),
     section(
       "ci",
       t("Enforce performance budgets", "Проверка порогов", "Grenzwerte prüfen"),
       t(
-        "Repeat with the other build and write candidate.json. Alternatively, supply existing session IDs. Select metrics and thresholds in ci/budgets.json. The sample requires three runs per build.",
-        "Повторите для новой сборки и сохраните candidate.json. Можно указать ID уже записанных сессий. Выберите метрики и пороги в ci/budgets.json. Пример требует три прогона каждой сборки.",
-        "Wiederhole den Ablauf mit dem neuen Build für candidate.json. Alternativ nutze vorhandene Sitzungs-IDs. Setze Metriken und Grenzen in ci/budgets.json. Das Beispiel verlangt drei Läufe je Build.",
+        "Use runs.json from the scenario or export existing sessions as shown below. The example in ci/budgets.json requires three runs and checks absolute limits such as a minimum median of 55 FPS.",
+        "Используйте runs.json из сценария или выгрузите имеющиеся сессии по примеру ниже. Для примера в ci/budgets.json нужны три прогона. Пороги абсолютные, например медиана FPS должна быть не ниже 55.",
+        "Nutze runs.json aus dem Szenario oder exportiere vorhandene Sitzungen wie unten gezeigt. Das Beispiel in ci/budgets.json verlangt drei Läufe und prüft feste Grenzwerte wie einen Median von mindestens 55 FPS.",
       ),
       shell(
-        "./pulse-rn runs A1,A2,A3 > baseline.json\n./pulse-rn runs B1,B2,B3 > candidate.json\n./pulse-rn check baseline.json candidate.json ci/budgets.json",
+        "./pulse-rn runs run1,run2,run3 > runs.json\n./pulse-rn check runs.json ci/budgets.json",
       ),
       t(
         "Exit codes are 0 for pass, 2 for budget failure and 1 for invalid input or execution errors. Source templates are in .github/workflows/performance.yml and ci/gitlab.yml.",
@@ -704,12 +726,12 @@ export const settings = pulse?.observeStorage(SecureStore, {
       "api",
       t("Local HTTP v1", "Локальный HTTP v1", "Lokales HTTP v1"),
       shell(
-        "curl -fsS http://127.0.0.1:7391/api/v1/sessions\ncurl -fsS http://127.0.0.1:7391/api/v1/summary/demo-b",
+        "curl -fsS http://127.0.0.1:7391/api/v1/sessions\ncurl -fsS http://127.0.0.1:7391/api/v1/summary/SESSION_ID",
       ),
       t(
-        "Read /analysis/{id}, /timeline/{id} and /events/{id}/{type} under the same prefix. For POST /events send application/json with a unique session ID, 1–512 events and at most 512 KiB. See docs/api.md in the archive for the full contract.",
-        "По тому же префиксу доступны /analysis/{id}, /timeline/{id} и /events/{id}/{type}. Для POST /events передайте application/json с уникальным ID сессии, 1–512 событиями и размером до 512 КиБ. Полная спецификация в docs/api.md внутри архива.",
-        "Unter demselben Präfix liegen /analysis/{id}, /timeline/{id} und /events/{id}/{type}. Sende für POST /events application/json mit eindeutiger Sitzungs-ID, 1–512 Ereignissen und höchstens 512 KiB. Der vollständige Vertrag steht in docs/api.md im Archiv.",
+        "Replace SESSION_ID with an id from the first response. Read /analysis/{id}, /timeline/{id} and /events/{id}/{type} under the same prefix. For POST /events send application/json with a unique session ID, 1–512 events and at most 512 KiB. See docs/api.md in the archive for the full contract.",
+        "Вместо SESSION_ID укажите id из первого ответа. По тому же префиксу доступны /analysis/{id}, /timeline/{id} и /events/{id}/{type}. Для POST /events передайте application/json с уникальным ID сессии, 1–512 событиями и размером до 512 КиБ. Полная спецификация в docs/api.md внутри архива.",
+        "Ersetze SESSION_ID durch eine id aus der ersten Antwort. Unter demselben Präfix liegen /analysis/{id}, /timeline/{id} und /events/{id}/{type}. Sende für POST /events application/json mit eindeutiger Sitzungs-ID, 1–512 Ereignissen und höchstens 512 KiB. Der vollständige Vertrag steht in docs/api.md im Archiv.",
       ),
       code(
         "json",
@@ -756,9 +778,9 @@ export const settings = pulse?.observeStorage(SecureStore, {
       "tools",
       t("First query", "Первый запрос", "Erste Abfrage"),
       t(
-        "Ask the client to list sessions with pulse_list_sessions and summarize one with pulse_get_insights. The tools also cover renders, requests, errors, memory, timeline and build comparisons. Recording tools mark a range in the MCP process. Only pass a trusted scenario path after mcp to enable scenario execution.",
-        "Попросите вызвать pulse_list_sessions и разобрать одну сессию через pulse_get_insights. Также доступны рендеры, запросы, ошибки, память, события и сравнение сборок. Команды записи ставят границы внутри процесса MCP. Для разрешения запуска сценария передайте путь к доверенному файлу после mcp.",
-        "Lasse mit pulse_list_sessions die Sitzungen auflisten und mit pulse_get_insights eine auswerten. Weitere Werkzeuge liefern Renderings, Anfragen, Fehler, Speicher, Zeitachse und Vergleiche. Aufnahmen markieren einen Bereich im MCP-Prozess. Übergib nur für gewünschte Ausführung einen vertrauenswürdigen Szenariopfad nach mcp.",
+        "Ask the client to list sessions with pulse_list_sessions and summarize one with pulse_get_insights. The tools also cover renders, requests, errors, memory and timeline. Recording tools mark a range in the MCP process. Only pass a trusted scenario path after mcp to enable scenario execution.",
+        "Попросите вызвать pulse_list_sessions и разобрать одну сессию через pulse_get_insights. Также доступны рендеры, запросы, ошибки, память и события. Команды записи ставят границы внутри процесса MCP. Для разрешения запуска сценария передайте путь к доверенному файлу после mcp.",
+        "Lasse mit pulse_list_sessions die Sitzungen auflisten und mit pulse_get_insights eine auswerten. Weitere Werkzeuge liefern Renderings, Anfragen, Fehler, Speicher und Zeitachse. Aufnahmen markieren einen Bereich im MCP-Prozess. Übergib nur für gewünschte Ausführung einen vertrauenswürdigen Szenariopfad nach mcp.",
       ),
     ),
   ),
