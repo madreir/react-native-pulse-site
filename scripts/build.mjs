@@ -23,6 +23,9 @@ const put = (path, text) => {
 };
 rmSync(output, { recursive: true, force: true });
 cpSync("public", output, { recursive: true });
+// Keep Search Console ownership verification off other domains and standalone docs.
+if (ctx.base + ctx.mount === "https://madreir.github.io/react-native-pulse-site")
+  cpSync("github-pages", output, { recursive: true });
 if (download.startsWith("/")) cpSync(localFile, join(output, download));
 const sitemap = [];
 for (const lang of Object.keys(languages)) {

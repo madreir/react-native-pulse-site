@@ -53,6 +53,8 @@ npm run preview
 
 На GitHub Pages сайт размещён в подпапке. Поисковые роботы проверяют [robots.txt в корне домена](https://madreir.github.io/robots.txt). Файл внутри подпапки не управляет обходом. Отправьте [sitemap.xml](https://madreir.github.io/react-native-pulse-site/sitemap.xml) через подтверждённый ресурс Google Search Console. В карту входят только канонические HTML-страницы. [Индекс Markdown](https://madreir.github.io/react-native-pulse-site/llms.txt) содержит аннотации, ссылки на другие языки и полный текст.
 
+Файл подтверждения Google Search Console хранится в `github-pages/`. Сборка копирует его в корень сайта только для `https://madreir.github.io/react-native-pulse-site/`. Сохраните файл после подтверждения прав, поскольку Google периодически проверяет его доступность.
+
 ## Раздельное размещение
 
 ```sh
