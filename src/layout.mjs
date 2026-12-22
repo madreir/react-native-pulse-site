@@ -90,12 +90,12 @@ function recordingDemo(t, lang, doc) {
   );
   return `<section class="callout recording" id="recording">
     <div><small>${t.preview}</small><h2>${t.recordingTitle}</h2><p>${t.recordingIntro}</p>
-      <div class="cta"><a class="btn" href="${doc("recording")}">${t.recordingLink}${arrow}</a></div>
+      <div class="cta"><a class="btn" href="${doc("")}#project">${t.projectLink}${arrow}</a><a href="${doc("recording")}">${t.recordingLink}</a></div>
     </div>
     <div class="panel">
       <div class="switch" role="group" aria-label="${t.recordingTitle}">${tabs.join("")}</div>
       <div aria-live="polite">${panels.join("")}</div>
-      ${codeBlock(t, "index.js", previewStart)}
+      ${codeBlock(t, t.manualCode + " · index.js", previewStart)}
     </div>
   </section>`;
 }

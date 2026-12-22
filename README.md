@@ -6,7 +6,7 @@ The [interactive example](https://madreir.github.io/react-native-pulse-site/) sh
 
 [**Connect your app**](https://madreir.github.io/react-native-pulse-site/docs/) · [Session overview](https://madreir.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest)
 
-The local site also previews the recording controls from the source build. Compare Light, Inspect and Profile on the landing page and open the recording guide to set filters, save a profile or reset it. Use the desktop app and agent from the same checkout for this preview.
+The local site also previews the recording controls from the source build. Compare Light, Inspect and Profile on the landing page and open the recording guide to set filters, save a profile or reset it. Open Connect app → Project in the source build to preview, install or remove the matching agent. The manual snippet is an alternative. The download links continue to target published builds.
 
 The site and guides are available in [English](https://madreir.github.io/react-native-pulse-site/), [Russian](https://madreir.github.io/react-native-pulse-site/ru/), and [German](https://madreir.github.io/react-native-pulse-site/de/).
 

@@ -43,8 +43,40 @@ export const guides = [
       shell("cargo run --release --locked --manifest-path desktop/Cargo.toml"),
     ),
     section(
+      "project",
+      t(
+        "2A. Install from Pulse (source build)",
+        "2А. Установите из Pulse (сборка из исходников)",
+        "2A. Über Pulse installieren (Quellstand)",
+      ),
+      t(
+        "Use test data. In the desktop app built from source, choose Connect app → Project → Choose entry file. Select the JS or TS file loaded by Metro, usually `index.js` or `index.ts`. Keep any existing Pulse integration. Use the manual path for custom startup order, access restrictions or an entry inside `node_modules`.",
+        "Используйте тестовые данные. В десктопной сборке из исходников откройте «Подключить → Проект → Выбрать точку входа». Укажите файл JS или TS, который загружает Metro, обычно `index.js` или `index.ts`. Сохраните имеющуюся интеграцию Pulse. Для собственного порядка запуска, ограничений доступа или точки входа внутри `node_modules` выберите ручную установку.",
+        "Nutze Testdaten. Wähle in der selbst gebauten Desktop-App „App verbinden → Projekt → Einstiegsdatei wählen“. Wähle die von Metro geladene JS- oder TS-Datei, meist `index.js` oder `index.ts`. Behalte eine bestehende Pulse-Integration bei. Bei eigener Startreihenfolge, Zugriffsregeln oder einer Einstiegsdatei in `node_modules` nutze die manuelle Einrichtung.",
+      ),
+      t(
+        "Review the file and port. Install agent appends one line guarded by `__DEV__` and creates a `pulse-rn/` folder next to the file. The folder contains `index.js`, `agent.js` and their types. The package name and version label the build. Pulse generates a separate project ID. It leaves `package.json` and the lockfile unchanged.",
+        "Сверьте файл и порт. Кнопка «Установить агент» добавит в конец файла одну строку с проверкой `__DEV__`, а рядом создаст папку `pulse-rn/` с `index.js`, `agent.js` и типами. Имя пакета и версия станут меткой сборки. Pulse создаст отдельный идентификатор проекта. Содержимое `package.json` и файла фиксации версий сохранится.",
+        "Prüfe Datei und Port. „Agent installieren“ hängt eine durch `__DEV__` geschützte Zeile an und erstellt daneben den Ordner `pulse-rn/` mit `index.js`, `agent.js` und ihren Typen. Paketname und Version kennzeichnen den Build. Pulse erzeugt eine eigene Projekt-ID. `package.json` und die Sperrdatei bleiben unverändert.",
+      ),
+      t(
+        "Connect the device in step 3 and reload once. The project panel shows your device when the app connects. Skip step 2B and the manual startup code in step 4. To add integrations, import the existing instance with `import { pulse } from './pulse-rn/index'` next to the entry file.",
+        "Подключите устройство по шагу 3 и перезагрузите приложение один раз. Устройство появится на вкладке «Проект». Пропустите шаг 2Б и ручную инициализацию на шаге 4. Для интеграций импортируйте готовый экземпляр из файла рядом с точкой входа через `import { pulse } from './pulse-rn/index'`.",
+        "Verbinde das Gerät in Schritt 3 und lade einmal neu. Das Gerät erscheint unter „Projekt“. Überspringe Schritt 2B und den manuellen Startcode in Schritt 4. Für Integrationen importiere die vorhandene Instanz neben der Einstiegsdatei mit `import { pulse } from './pulse-rn/index'`.",
+      ),
+      t(
+        "Choose the same entry again to update the SDK or port, or select Remove agent and confirm. Check other imports first. Pulse refuses to replace modified generated files. To disconnect manually, remove the marked line and check `pulse-rn/` for your own changes before deleting it. Reload the development build.",
+        "Снова выберите тот же файл, чтобы обновить SDK или порт. Для отключения проверьте остальные импорты, нажмите «Удалить агент» и подтвердите действие. Pulse не заменяет изменённые файлы агента. Для ручного отключения уберите отмеченную строку и перед удалением `pulse-rn/` проверьте свои правки. Перезагрузите отладочную сборку.",
+        "Wähle dieselbe Einstiegsdatei erneut, um SDK oder Port zu aktualisieren. Prüfe vor dem Entfernen andere Importe, wähle „Agent entfernen“ und bestätige. Pulse überschreibt keine geänderten Agentendateien. Entferne bei Bedarf die markierte Zeile manuell und prüfe `pulse-rn/` vor dem Löschen auf eigene Änderungen. Lade den Entwicklungsbuild neu.",
+      ),
+    ),
+    section(
       "install",
-      t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
+      t(
+        "2B. Install manually",
+        "2Б. Установите вручную",
+        "2B. Manuell installieren",
+      ),
       t(
         "For the published version shown on this site, run the command below in your React Native project. The JS agent needs no runtime dependencies or changes to Gradle or CocoaPods.",
         "Для опубликованной версии, указанной на сайте, выполните эту команду в проекте React Native. JS-агенту не нужны дополнительные библиотеки или изменения в Gradle и CocoaPods.",
@@ -52,8 +84,8 @@ export const guides = [
       ),
       shell(installAgent),
       t(
-        "For a source build, install the matching local agent instead. Substitute your checkout path. To skip npm, save both `pulse-rn.js` and `pulse-rn.d.ts` from Connect app → Standalone and use `./pulse-rn` in both `import type` and `require` below.",
-        "Для сборки из исходников установите локальный агент следующей командой. Подставьте путь к проекту Pulse. Чтобы обойтись без npm, сохраните оба файла из Connect app → Standalone, `pulse-rn.js` и `pulse-rn.d.ts`, и укажите `./pulse-rn` в `import type` и `require` ниже.",
+        "For a manual setup with a source build, install the matching local agent instead. Substitute your checkout path. To skip npm, save both `pulse-rn.js` and `pulse-rn.d.ts` from Connect app → Standalone and use `./pulse-rn` in both `import type` and `require` below.",
+        "Для ручного подключения к сборке из исходников установите локальный агент следующей командой. Подставьте путь к проекту Pulse. Чтобы обойтись без npm, сохраните оба файла из Connect app → Standalone, `pulse-rn.js` и `pulse-rn.d.ts`, и укажите `./pulse-rn` в `import type` и `require` ниже.",
         "Für die selbst gebaute App installiere stattdessen den lokalen Agenten mit deinem Projektpfad. Ohne npm speicherst du `pulse-rn.js` und `pulse-rn.d.ts` aus Connect app → Standalone und verwendest unten `./pulse-rn` in `import type` und `require`.",
       ),
       shell(
@@ -159,9 +191,9 @@ export const pulse: Agent | undefined = __DEV__
         "Eine langsame Ansicht untersuchen",
       ),
       t(
-        "Use the source setup in Quick start and call `start()` once in `__DEV__`. Select a connected device, then click Recording · Light. In Sessions, use Follow live to leave a saved recording.",
-        "Подключите сборку из исходников по инструкции в «Быстром старте». Вызовите `start()` один раз в `__DEV__`. Выберите активное устройство и откройте «Запись · Light». Если открыта сохранённая сессия, вернитесь к текущей через Sessions → Follow live.",
-        "Richte den Quellstand wie im Schnellstart ein und rufe `start()` einmal in `__DEV__` auf. Wähle ein verbundenes Gerät und öffne „Aufnahme · Light“. Verlasse gespeicherte Aufnahmen mit Sessions → Follow live.",
+        "Use the source setup in Quick start. Project starts the agent for you. For a manual integration, call `start()` once in `__DEV__`. Select a connected device, then click Recording · Light. In Sessions, use Follow live to leave a saved recording.",
+        "Подключите сборку из исходников по инструкции в «Быстром старте». На вкладке «Проект» запуск уже настроен. При ручном подключении вызовите `start()` один раз в `__DEV__`. Выберите активное устройство и откройте «Запись · Light». Если открыта сохранённая сессия, вернитесь к текущей через Sessions → Follow live.",
+        "Richte den Quellstand wie im Schnellstart ein. „Projekt“ richtet den Start automatisch ein. Rufe bei manueller Einrichtung `start()` einmal in `__DEV__` auf. Wähle ein verbundenes Gerät und öffne „Aufnahme · Light“. Verlasse gespeicherte Aufnahmen mit Sessions → Follow live.",
       ),
       ...recordingModes.map(({ name, text }) =>
         t(...["en", "ru", "de"].map((lang) => name + " · " + text[lang])),

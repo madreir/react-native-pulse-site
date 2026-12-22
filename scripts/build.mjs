@@ -91,6 +91,12 @@ for (const lang of Object.keys(languages)) {
       lines.push(
         "## " + t.recordingTitle,
         t.preview + " · " + t.recordingIntro,
+        "[" +
+          t.projectLink +
+          "](" +
+          new URL(ctx.doc(lang, "") + "#project", ctx.base).href +
+          ")",
+        t.manualCode + " · index.js",
         "```js\n" + previewStart + "\n```",
         ...recordingModes.map(
           ({ name, text }) => "**" + name + "** · " + text[lang],

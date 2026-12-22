@@ -160,6 +160,25 @@ for (const ctx of [main, separate]) {
     for (const [slug, section, terms] of [
       [
         "",
+        "project",
+        [
+          "index.js",
+          "pulse-rn/",
+          "import { pulse }",
+          "package.json",
+          "__DEV__",
+          {
+            en: "Choose entry file",
+            ru: "Выбрать точку входа",
+            de: "Einstiegsdatei wählen",
+          }[lang],
+          { en: "Remove agent", ru: "Удалить агент", de: "Agent entfernen" }[
+            lang
+          ],
+        ],
+      ],
+      [
+        "",
         "install",
         [install, "npm install -D --install-links", "Standalone"],
       ],
@@ -360,6 +379,10 @@ for (const ctx of [main, separate]) {
         assert.ok(page.includes(`Pulse RN ${version}</a>`));
         assert.ok(page.includes(`href="${ctx.doc(lang, "recording")}"`));
         assert.ok(page.includes(labels.preview[lang]));
+        assert.ok(page.includes(`href="${ctx.doc(lang, "")}#project"`));
+        assert.ok(page.includes(labels.projectLink[lang]));
+        assert.ok(guide.includes(labels.projectLink[lang]));
+        assert.ok(page.includes(labels.manualCode[lang] + " · index.js"));
         assert.equal(page.split(escape(previewStart)).length, 2);
         assert.ok(
           guide.includes(previewStart) && guide.includes(labels.preview[lang]),

@@ -99,10 +99,16 @@ export const labels = {
     "Aufnahme ohne Neuladen anpassen",
   ),
   recordingIntro: tr(
-    "Use the desktop app and agent from the same checkout. Start once in a development build. Try the three modes here, then apply one to a live device in Pulse.",
-    "Возьмите Pulse и агент из одной копии исходников. Запустите агент один раз в отладочной сборке. Сравните три режима здесь, затем примените нужный к устройству в Pulse.",
-    "Nutze Desktop-App und Agent aus demselben Quellstand. Starte den Agenten einmal im Entwicklungsbuild. Vergleiche hier die drei Modi und wende einen in Pulse auf ein verbundenes Gerät an.",
+    "Choose your entry file in Pulse to install a matching agent, or use the manual snippet. Reload once, then switch modes while the app runs.",
+    "Выберите точку входа в Pulse для установки совместимого агента или подключите его вручную по примеру. Перезагрузите приложение один раз и меняйте режимы на ходу.",
+    "Wähle die Einstiegsdatei in Pulse, um den passenden Agenten zu installieren, oder nutze das Codebeispiel. Lade einmal neu und wechsle dann im laufenden Betrieb den Modus.",
   ),
+  projectLink: tr(
+    "Install from Pulse",
+    "Установить из Pulse",
+    "Über Pulse installieren",
+  ),
+  manualCode: tr("Manual", "Вручную", "Manuell"),
   recordingLink: tr(
     "Set up recording",
     "Настроить запись",
