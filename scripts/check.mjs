@@ -220,6 +220,14 @@ for (const ctx of [main, separate]) {
             ru: "События получены",
             de: "Ereignisse empfangen",
           }[lang],
+          {
+            en: "Only skipped events reported",
+            ru: "Только отчёт о пропусках",
+            de: "Nur ausgelassene Ereignisse gemeldet",
+          }[lang],
+          { en: "Open State", ru: "Открыть состояние", de: "Zustand öffnen" }[
+            lang
+          ],
           { en: "Open session", ru: "Открыть сессию", de: "Sitzung öffnen" }[
             lang
           ],

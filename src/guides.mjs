@@ -159,6 +159,11 @@ export const pulse: Agent | undefined = __DEV__
         "Im Quellstand zeigt „App verbinden“ aktive Apps mit Gerät und Build. Nach der Installation erscheinen unter „Projekt“ nur die Geräte dieses Projekts. Bei „Warten auf das erste Ereignis“ hat sich der Agent bereits gemeldet. Führe eine Aktion in der App aus oder aktiviere unter „Aufnahme“ neben dem Gerät eine Quelle. Sobald „Ereignisse empfangen“ erscheint, wähle „Sitzung öffnen“. Einzelne Anfragen findest du in der Zeitleiste.",
       ),
       t(
+        "Only skipped events reported means Pulse received a count of delivery gaps. Repeat the action to capture a measurement. You can already use Open State in the desktop app if live state is enabled and State is visible. Viewing the tree alone does not create a recording.",
+        "При статусе «Только отчёт о пропусках» Pulse получил лишь число пропущенных событий. Чтобы записать событие, повторите действие в приложении. Ещё до первого события можно нажать «Открыть состояние», если в десктопном приложении виден этот раздел и включён просмотр состояния. Просмотр дерева сам по себе не создаёт запись.",
+        "„Nur ausgelassene Ereignisse gemeldet“ bedeutet, dass Pulse bisher nur einen Zähler erhalten hat. Wiederhole die Aktion für die Aufnahme. Mit „Zustand öffnen“ kannst du den Baum schon vorher ansehen, wenn die Live-Ansicht aktiviert und der Bereich sichtbar ist. Die Ansicht allein erzeugt keine Aufnahme.",
+      ),
+      t(
         "If the device is missing, expand Still waiting? Check the entry file loaded by Metro, `__DEV__` and the port. If you already have an agent, keep it. Recording controls require a compatible agent on localhost with desktop changes allowed.",
         "Если устройства нет в списке, откройте «Приложение не появилось?». Проверьте точку входа Metro, `__DEV__` и порт. Сохраните имеющийся агент. Для настройки записи нужен совместимый агент с локальным подключением и разрешением на управление с компьютера.",
         "Fehlt das Gerät, öffne „Die App fehlt noch?“. Prüfe die von Metro geladene Einstiegsdatei, `__DEV__` und den Port. Behalte einen vorhandenen Agenten bei. Für die Aufnahmesteuerung ist ein kompatibler lokaler Agent mit erlaubten Desktop-Änderungen erforderlich.",
