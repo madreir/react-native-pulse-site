@@ -12,7 +12,14 @@ import {
   repository,
 } from "../src/config.mjs";
 import { html, escape } from "../src/layout.mjs";
-import { languages, localize, features, questions } from "../src/i18n.mjs";
+import {
+  languages,
+  localize,
+  features,
+  questions,
+  previewStart,
+  recordingModes,
+} from "../src/i18n.mjs";
 import { guides } from "../src/guides.mjs";
 const ctx = context(process.argv.includes("--docs"));
 const output = ctx.target;
@@ -24,7 +31,10 @@ const put = (path, text) => {
 rmSync(output, { recursive: true, force: true });
 cpSync("public", output, { recursive: true });
 // Keep Search Console ownership verification off other domains and standalone docs.
-if (ctx.base + ctx.mount === "https://madreir.github.io/react-native-pulse-site")
+if (
+  ctx.base + ctx.mount ===
+  "https://madreir.github.io/react-native-pulse-site"
+)
   cpSync("github-pages", output, { recursive: true });
 if (download.startsWith("/")) cpSync(localFile, join(output, download));
 const sitemap = [];
@@ -78,6 +88,19 @@ for (const lang of Object.keys(languages)) {
         });
       }
     } else {
+      lines.push(
+        "## " + t.recordingTitle,
+        t.preview + " · " + t.recordingIntro,
+        "```js\n" + previewStart + "\n```",
+        ...recordingModes.map(
+          ({ name, text }) => "**" + name + "** · " + text[lang],
+        ),
+        "[" +
+          t.recordingLink +
+          "](" +
+          new URL(ctx.doc(lang, "recording"), ctx.base).href +
+          ")",
+      );
       lines.push("## " + t.features);
       for (const [slug, , name, description] of features)
         lines.push(

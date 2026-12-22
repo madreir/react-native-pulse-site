@@ -28,9 +28,9 @@ export const labels = {
     "React Native in einem Fenster debuggen",
   ),
   intro: tr(
-    "Step through Hermes, trace re-renders and inspect live State and Storage trees. Follow HTTP requests, memory and FPS in the same React Native session.",
-    "Отлаживайте код в Hermes, находите причины ререндеров и смотрите деревья State и Storage. В той же сессии видны HTTP-запросы, расход памяти и FPS.",
-    "Debugge mit Hermes, finde die Ursachen für Re-Renderings und prüfe State und Storage live. Verfolge HTTP-Anfragen, Speicherverbrauch und FPS in derselben Sitzung.",
+    "Connect a React Native development build with one call. Trace a slow screen from the first request to the next render, inspect state and step through Hermes on your computer.",
+    "Подключите отладочную сборку React Native одним вызовом. Проследите путь от первого запроса до рендера медленного экрана, проверьте состояние и отладьте код в Hermes на компьютере.",
+    "Verbinde deinen React-Native-Entwicklungsbuild mit einem Aufruf. Verfolge eine langsame Ansicht von der ersten Anfrage bis zum Rendern, prüfe den Zustand und debugge Hermes am Rechner.",
   ),
   cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
@@ -88,11 +88,31 @@ export const labels = {
     "Все статьи одним файлом",
     "Alle Anleitungen in einer Datei",
   ),
+  preview: tr(
+    "Source preview",
+    "Сборка из исходников",
+    "Vorschau aus dem Quellcode",
+  ),
+  recordingTitle: tr(
+    "Change what you record without reloading",
+    "Меняйте запись без перезагрузки",
+    "Aufnahme ohne Neuladen anpassen",
+  ),
+  recordingIntro: tr(
+    "Use the desktop app and agent from the same checkout. Start once in a development build. Try the three modes here, then apply one to a live device in Pulse.",
+    "Возьмите Pulse и агент из одной копии исходников. Запустите агент один раз в отладочной сборке. Сравните три режима здесь, затем примените нужный к устройству в Pulse.",
+    "Nutze Desktop-App und Agent aus demselben Quellstand. Starte den Agenten einmal im Entwicklungsbuild. Vergleiche hier die drei Modi und wende einen in Pulse auf ein verbundenes Gerät an.",
+  ),
+  recordingLink: tr(
+    "Set up recording",
+    "Настроить запись",
+    "Aufnahme einrichten",
+  ),
   treeTitle: tr("State and Storage", "State и Storage", "State und Storage"),
   treeIntro: tr(
-    "State shows every field as soon as you open the tree. Storage expands JSON objects and arrays and hides the values behind stars.",
-    "В State все поля видны сразу. В Storage JSON-объекты и массивы раскрываются в дерево, а значения скрыты за звёздочками.",
-    "In State siehst du alle Felder sofort. Storage klappt JSON-Objekte und Arrays auf und verbirgt die Werte hinter Sternchen.",
+    "State shows the shared fields as soon as you open the tree. Storage expands JSON objects and arrays and hides the values behind stars.",
+    "В State доступные поля видны сразу. В Storage JSON-объекты и массивы раскрываются в дерево, а значения скрыты за звёздочками.",
+    "In State siehst du die freigegebenen Felder sofort. Storage klappt JSON-Objekte und Arrays auf und verbirgt die Werte hinter Sternchen.",
   ),
   treeHint: tr(
     "In Storage, click the stars next to `name`. Click the value to hide it again.",
@@ -117,6 +137,35 @@ export function localize(lang) {
   );
 }
 export const installAgent = `npm install -D @madreir/react-native-pulse@${version}`;
+export const previewStart = `if (__DEV__) {
+  require('@madreir/react-native-pulse').start()
+}`;
+export const recordingModes = [
+  {
+    name: "Light",
+    text: tr(
+      "Start here. Check startup time, JS FPS, heap samples, HTTP requests and errors. Connected stores report actions without state values.",
+      "Начните с запуска, FPS и памяти JS, HTTP-запросов и ошибок. Для подключённых сторов видны действия без значений состояния.",
+      "Prüfe Startzeit, JS-FPS, Heap, HTTP-Anfragen und Fehler. Verbundene Stores melden Aktionen ohne Zustandswerte.",
+    ),
+  },
+  {
+    name: "Inspect",
+    text: tr(
+      "Reproduce a problem. Add component renders, JS delays, request and response bodies and state change values.",
+      "Повторите проблему. Добавьте рендеры компонентов, задержки JS, тела запросов и ответов и значения изменений состояния.",
+      "Stelle den Fehler nach. Erfasse zusätzlich Renderings, JS-Verzögerungen, Anfrage- und Antwortinhalte sowie geänderte Zustandswerte.",
+    ),
+  },
+  {
+    name: "Profile",
+    text: tr(
+      "Find costly updates. Add render details and check which props change reference between commits.",
+      "Найдите дорогие обновления. Изучите детали рендера и проверьте, у каких props меняются ссылки между коммитами React.",
+      "Finde aufwendige Aktualisierungen. Prüfe Renderdetails und welche Props zwischen React-Commits die Referenz wechseln.",
+    ),
+  },
+];
 export const questions = [
   {
     slug: "debugger",
@@ -139,9 +188,9 @@ export const questions = [
       "Welches npm-Paket verbindet meine App mit Pulse RN?",
     ),
     answer: tr(
-      `Run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For setup without npm, choose Connect app → Standalone in Pulse RN.`,
-      `В корне проекта React Native выполните \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для подключения без npm выберите Connect app → Standalone в Pulse RN.`,
-      `Führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Ohne npm wählst du in Pulse RN Connect app → Standalone.`,
+      `For the published version shown here, run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For setup without npm, choose Connect app → Standalone in Pulse RN.`,
+      `Для опубликованной версии с сайта выполните в проекте React Native \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для подключения без npm выберите Connect app → Standalone в Pulse RN.`,
+      `Für die hier angegebene Version führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Ohne npm wählst du in Pulse RN Connect app → Standalone.`,
     ),
   },
   {
@@ -178,9 +227,9 @@ export const questions = [
       "Warum wurde meine React-Native-Komponente erneut gerendert?",
     ),
     answer: tr(
-      "Run the agent in inspect mode and repeat the interaction. In Re-renders, select the component and a commit to see which props, state or hooks changed and what happened in the previous 500 ms.",
-      "Запустите агент в режиме inspect и повторите действие. В Re-renders выберите компонент и коммит. Проверьте, какие props, состояние или хуки изменились и что происходило за 500 мс до рендера.",
-      "Starte den Agenten im Modus inspect und wiederhole die Aktion. Wähle unter Re-renders die Komponente und einen Commit. Prüfe, welche Props, Zustände oder Hooks sich geändert haben und was in den 500 ms davor passiert ist.",
+      "In a source build, choose Inspect in Recording and apply. With older agents, start in `inspect`. Repeat the action and select a component and commit in Re-renders to see changed props, state or hooks and the previous 500 ms.",
+      "В сборке из исходников выберите Inspect в «Записи» и примените настройки. Старый агент запустите в `inspect`. Повторите действие, выберите компонент и commit в Re-renders. Проверьте изменения props, состояния или хуков и события за предыдущие 500 мс.",
+      "Wähle im Quellstand unter Aufnahme den Modus Inspect und klicke auf Anwenden. Starte ältere Agenten mit `inspect`. Wiederhole die Aktion und wähle unter Re-renders Komponente und Commit, um geänderte Props, Zustände oder Hooks und die letzten 500 ms zu sehen.",
     ),
   },
   {
@@ -191,9 +240,9 @@ export const questions = [
       "Wie untersuche ich eine fehlgeschlagene API-Anfrage?",
     ),
     answer: tr(
-      "In Timeline, enable Network and Errors and filter by failed. Open the request to check its HTTP status and timing. To inspect supported response bodies, enable bodies in the agent and repeat the request with test data.",
-      "В Timeline включите Network и Errors, затем выберите фильтр failed. Откройте запрос и проверьте HTTP-статус и время ответа. Чтобы увидеть тело ответа поддерживаемого типа, включите bodies в агенте и повторите запрос на тестовых данных.",
-      "Aktiviere in der Timeline Network und Errors und wähle den Filter failed. Öffne die Anfrage und prüfe HTTP-Status und Dauer. Aktiviere bodies im Agenten und wiederhole die Anfrage mit Testdaten, um unterstützte Antwortinhalte zu sehen.",
+      "In Timeline, select Network and Errors and filter by failed. Open a request for status and timing. For body content, turn on bodies in Recording or set `bodies: true` on older agents, then repeat with test data.",
+      "В Timeline выберите Network и Errors, затем фильтр failed. Откройте запрос и проверьте статус и длительность. Чтобы увидеть содержимое, включите тела сообщений в «Записи» или задайте `bodies: true` в старом агенте. Повторите запрос с тестовыми данными.",
+      "Wähle in Timeline Network und Errors und filtere nach failed. Öffne eine Anfrage für Status und Dauer. Aktiviere Inhalte unter Aufnahme oder verwende bei älteren Agenten `bodies: true` und wiederhole die Anfrage mit Testdaten.",
     ),
   },
 ];
@@ -263,9 +312,9 @@ export const features = [
     "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
     tr("State", "State", "State"),
     tr(
-      "Inspect the full Redux or Zustand tree and trace actions in Timeline.",
-      "Посмотрите всё дерево Redux или Zustand и найдите действия в Timeline.",
-      "Den gesamten Redux- oder Zustand-Baum prüfen und Aktionen in der Timeline verfolgen.",
+      "Follow a Redux or Zustand action and inspect the fields your app exposes.",
+      "Проследите за действием Redux или Zustand и проверьте доступные поля.",
+      "Verfolge eine Redux- oder Zustand-Aktion und prüfe freigegebene Felder.",
     ),
   ],
   [
@@ -311,11 +360,11 @@ export const features = [
   [
     "plugins",
     "M8 3v6m8-6v6M5 9h14v3a7 7 0 1 1-14 0zM12 19v3",
-    tr("Plugins and API", "Плагины и API", "Plugins und API"),
+    tr("Integrations and API", "Интеграции и API", "Integrationen und API"),
     tr(
-      "Add metrics with JS, HTTP or WASM.",
-      "Добавьте метрики через JS, HTTP и WASM.",
-      "Mit JS, HTTP oder WASM erweitern.",
+      "Connect a library or send your own metrics via JavaScript and HTTP.",
+      "Подключите библиотеку или передайте свои метрики через JavaScript и HTTP.",
+      "Binde Bibliotheken ein oder übermittle eigene Messwerte per JavaScript und HTTP.",
     ),
   ],
   [

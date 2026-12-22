@@ -9,7 +9,14 @@ import {
   version,
 } from "./config.mjs";
 import { guides } from "./guides.mjs";
-import { languages, features, localize, questions } from "./i18n.mjs";
+import {
+  languages,
+  features,
+  localize,
+  questions,
+  previewStart,
+  recordingModes,
+} from "./i18n.mjs";
 const demo = JSON.parse(readFileSync(new URL("./demo.json", import.meta.url)));
 export const escape = (x) =>
   String(x)
@@ -72,6 +79,29 @@ function downloads(t, publicPath) {
     <div class="platforms">${platforms.map(({ os, chip, format, url }) => `<a class="download" href="${url}"><span><strong>${os}</strong><small>${chip} · ${format}</small></span>${iconDownload}</a>`).join("")}</div>
     <small>${t.bundled}</small>${download ? `<a download href="${publicPath(download)}" class="local-zip">Local ZIP · macOS arm64</a>` : ""}</section>`;
 }
+function recordingDemo(t, lang, doc) {
+  const tabs = recordingModes.map(
+    ({ name }, i) =>
+      `<button aria-controls="mode-${name}" aria-pressed="${!i}">${name}</button>`,
+  );
+  const panels = recordingModes.map(
+    ({ name, text }, i) =>
+      `<p id="mode-${name}"${i ? " hidden" : ""}>${escape(text[lang])}</p>`,
+  );
+  return `<section class="callout recording" id="recording">
+    <div><small>${t.preview}</small><h2>${t.recordingTitle}</h2><p>${t.recordingIntro}</p>
+      <div class="cta"><a class="btn" href="${doc("recording")}">${t.recordingLink}${arrow}</a></div>
+    </div>
+    <div class="panel">
+      <div class="switch" role="group" aria-label="${t.recordingTitle}">${tabs.join("")}</div>
+      <div aria-live="polite">${panels.join("")}</div>
+      ${codeBlock(t, "index.js", previewStart)}
+    </div>
+  </section>`;
+}
+function codeBlock(t, syntax, source) {
+  return `<div class="code"><div><span>${syntax}</span><button data-copy>${t.copy}</button></div><pre tabindex="0"><code>${escape(source)}</code></pre></div>`;
+}
 function treeDemo(t, doc) {
   const values = { name: "dark", contrast: 2 };
   function tree(storage) {
@@ -107,6 +137,7 @@ function landing({ t, lang, home, doc, selector, publicPath }) {
  <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a><a class="btn" href="#downloads">${iconDownload}${t.download}</a></div>
  <small>${t.note}</small></div>${chart(lang, t)}</section>
  ${downloads(t, publicPath)}
+ ${recordingDemo(t, lang, doc)}
  ${treeDemo(t, doc)}
  <section class="features" id="features"><h2>${t.features}</h2><ul>${features.map(([slug, icon, name, description]) => `<li><a href="${doc(slug)}">${svg(icon, 22)}<span><b>${name[lang]}</b>${description[lang]}</span></a></li>`).join("")}</ul></section>
  <section class="questions"><h2>${t.questions}</h2>${questions
@@ -146,9 +177,7 @@ function article({ t, lang, home, doc, selector, g, md, publicPath }) {
     .map((x) => `<a href="#${x.id}">${x.title[lang]}</a>`)
     .join("");
   const block = (x) =>
-    x.syntax
-      ? `<div class="code"><div><span>${x.syntax}</span><button data-copy>${t.copy}</button></div><pre tabindex="0"><code>${escape(x.source)}</code></pre></div>`
-      : `<p>${inline(x[lang])}</p>`;
+    x.syntax ? codeBlock(t, x.syntax, x.source) : `<p>${inline(x[lang])}</p>`;
   return `<header class="bar">${brand(home)}
  <button class="search" aria-label="${t.search}">${svg("M2 10a8 8 0 1 0 16 0 8 8 0 0 0-16 0m14 6 6 6", 17)}<span>${t.search}</span><kbd>⌘ K</kbd></button>
  <select id="theme" aria-label="${t.theme}">${["auto", "light", "dark"].map((x) => `<option value="${x}">${t[x]}</option>`).join("")}</select>${selector}

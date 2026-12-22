@@ -15,7 +15,14 @@ import {
   version,
 } from "../src/config.mjs";
 import { guides } from "../src/guides.mjs";
-import { features, languages, labels, questions } from "../src/i18n.mjs";
+import {
+  features,
+  languages,
+  labels,
+  questions,
+  previewStart,
+  recordingModes,
+} from "../src/i18n.mjs";
 import { escape } from "../src/layout.mjs";
 const main = context(false),
   separate = context(true);
@@ -51,6 +58,21 @@ const translated = (obj) =>
   langs.forEach((l) =>
     assert.ok(typeof obj[l] === "string" && obj[l].trim(), JSON.stringify(obj)),
   );
+assert.deepEqual(
+  recordingModes.map(({ name }) => name),
+  ["Light", "Inspect", "Profile"],
+);
+const runPreview = new Function("__DEV__", "require", previewStart);
+for (const dev of [true, false]) {
+  const calls = [];
+  runPreview(dev, (name) => {
+    assert.ok(dev, "The agent must not load in production");
+    assert.equal(name, "@madreir/react-native-pulse");
+    return { start: (...args) => calls.push(args) };
+  });
+  assert.deepEqual(calls, dev ? [[]] : []);
+}
+for (const { text } of recordingModes) translated(text);
 for (const item of Object.values(labels)) translated(item);
 for (const { question, answer, slug } of questions) {
   translated(question);
@@ -91,7 +113,12 @@ for (const bad of [
   "https://github.com/user/repo",
 ])
   assert.throws(() => releaseURL(bad));
-assert.equal(new Set(platforms.map((p) => p.url)).size, 4);
+assert.deepEqual(platforms.map((p) => p.filename).sort(), [
+  "Pulse-RN-Linux-x64.tar.gz",
+  "Pulse-RN-Windows-x64.zip",
+  "Pulse-RN-macOS-arm64.dmg",
+  "Pulse-RN-macOS-x64.dmg",
+]);
 for (const platform of platforms)
   assert.equal(platform.url, releases + "/download/" + platform.filename);
 let n = 0;
@@ -125,23 +152,75 @@ for (const ctx of [main, separate]) {
     for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
     const guide = read(target, root + "llms-full.txt");
     const install = `npm install -D @madreir/react-native-pulse@${version}`;
-    for (const option of [
-      "dangerAccess",
-      "previewEntries",
-      "liveState",
-      "allowStatePath",
-    ]) {
-      const mentions = search.filter((row) => row.text.includes(option));
-      assert.deepEqual(
-        mentions.map((row) => row.href),
-        [ctx.doc(lang) + "#install"],
-      );
-      assert.ok(
-        !guide.includes(option + ":"),
-        `${lang} uses retired option ${option}`,
-      );
-    }
+    assert.doesNotMatch(guide, /frame-ms\.wat|WebAssembly|\bWASM\b/i);
+    assert.doesNotMatch(
+      guide,
+      /masked by default|after masking|после маскирования|nach der Maskierung/i,
+    );
     for (const [slug, section, terms] of [
+      [
+        "",
+        "install",
+        [install, "npm install -D --install-links", "Standalone"],
+      ],
+      [
+        "",
+        "start",
+        [
+          "__DEV__",
+          "require('@madreir/react-native-pulse').start()",
+          "mode: 'light'",
+        ],
+      ],
+      [
+        "recording",
+        "apply",
+        [
+          "start()",
+          "Follow live",
+          "Cart*",
+          "WebSocket",
+          ...recordingModes.map(({ text }) => text[lang]),
+        ],
+      ],
+      ["recording", "filters", ["*Screen", "/health", "Cart.items.#.name"]],
+      [
+        "recording",
+        "remember",
+        [
+          "appId",
+          "deviceId",
+          "pulse-recording/v1",
+          {
+            en: "Saved recording profiles",
+            ru: "Сохранённые профили записи",
+            de: "Gespeicherte Aufnahmeprofile",
+          }[lang],
+        ],
+      ],
+      [
+        "recording",
+        "permissions",
+        [
+          "desktop: false",
+          "allowStatePath",
+          "liveState: false",
+          "dangerAccess: false",
+          "allowMocks: true",
+        ],
+      ],
+      ["agent", "modes", ["statePaths:", "dangerAccess: false"]],
+      [
+        "storage",
+        "projection",
+        ["inspectStorage", "previewEntries", "area: 'secure'"],
+      ],
+      ["privacy", "data", ["cURL", "HAR", "SQLite"]],
+      [
+        "plugins",
+        "api",
+        ["/api/v1/capture/{id}", "/api/v1/capture-profiles", "revision"],
+      ],
       [
         "state",
         "tree",
@@ -279,6 +358,24 @@ for (const ctx of [main, separate]) {
           assert.ok(page.includes(`href="${link}"`));
         assert.ok(page.includes(`<code>${install}</code>`));
         assert.ok(page.includes(`Pulse RN ${version}</a>`));
+        assert.ok(page.includes(`href="${ctx.doc(lang, "recording")}"`));
+        assert.ok(page.includes(labels.preview[lang]));
+        assert.equal(page.split(escape(previewStart)).length, 2);
+        assert.ok(
+          guide.includes(previewStart) && guide.includes(labels.preview[lang]),
+        );
+        for (const [i, { name, text }] of recordingModes.entries()) {
+          assert.ok(
+            page.includes(
+              `aria-controls="mode-${name}" aria-pressed="${i === 0}"`,
+            ),
+          );
+          assert.ok(
+            page.includes(
+              `id="mode-${name}"${i ? " hidden" : ""}>${escape(text[lang])}</p>`,
+            ),
+          );
+        }
         for (const id of ["tree-state", "tree-storage"]) {
           assert.ok(page.includes(`aria-controls="${id}"`));
           assert.ok(page.includes(`id="${id}"`));

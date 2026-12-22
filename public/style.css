@@ -461,6 +461,38 @@ footer a:not(.brand) {
 .callout .cta {
   margin-top: 20px;
 }
+.recording > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recording .panel {
+  width: 100%;
+  max-width: 510px;
+  flex-shrink: 0.6;
+}
+.recording .panel p {
+  color: #eee;
+  font-size: 15px;
+}
+.recording .code {
+  margin-bottom: 0;
+  background: #1d1d1d;
+  border-color: #3a3a3a;
+}
+.recording .code > div,
+.recording .code button {
+  color: #d7d7d7;
+}
+.recording .code button:hover {
+  color: white;
+}
+.recording pre {
+  padding: 10px 14px 14px;
+  white-space: pre-wrap;
+}
+.recording code {
+  font-size: 13px;
+}
 .trees {
   width: 100%;
   max-width: 470px;
@@ -891,7 +923,8 @@ dialog input {
     padding: 34px;
     gap: 24px;
   }
-  .trees {
+  .trees,
+  .recording .panel {
     max-width: none;
   }
   .top nav a:not(:first-child) {

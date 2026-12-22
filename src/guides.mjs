@@ -1,5 +1,4 @@
-import { version } from "./config.mjs";
-import { installAgent, tr as t } from "./i18n.mjs";
+import { installAgent, recordingModes, tr as t } from "./i18n.mjs";
 const guide = (slug, group, title, lead, related, ...sections) => ({
   slug,
   group,
@@ -18,11 +17,11 @@ export const guides = [
     0,
     t("Quick start", "Быстрый старт", "Schnellstart"),
     t(
-      "Install Pulse RN and connect an iOS or Android development build to record your first React Native session. The JavaScript agent has no runtime dependencies.",
-      "Установите Pulse RN и подключите отладочную сборку React Native для iOS или Android. Запишите первую сессию с JS-агентом без внешних зависимостей.",
-      "Installiere Pulse RN und verbinde einen React-Native-Entwicklungsbuild für iOS oder Android. Der JavaScript-Agent benötigt keine Laufzeitabhängigkeiten.",
+      "Connect a React Native development build with one call, then follow a test action on iOS or Android. Choose a published build or try desktop recording controls from source.",
+      "Подключите отладочную сборку React Native одним вызовом и проследите за действием на iOS или Android. Можно взять опубликованную версию или собрать Pulse с управлением записью из исходников.",
+      "Verbinde einen React-Native-Entwicklungsbuild mit einem Aufruf und verfolge eine Aktion auf iOS oder Android. Nutze eine veröffentlichte Version oder teste die Aufnahmesteuerung aus dem Quellcode.",
     ),
-    ["agent", "debugger", "overview", "state", "storage"],
+    ["recording", "agent", "debugger", "overview", "state", "storage"],
     section(
       "launch",
       t("1. Start Pulse RN", "1. Запустите Pulse RN", "1. Pulse RN starten"),
@@ -37,34 +36,9 @@ export const guides = [
         "Entpacke unter Windows das ZIP und öffne `Pulse RN.exe`. Dafür brauchst du die WebView2 Runtime. Entpacke unter Linux das Archiv und starte `./pulse-rn-desktop`. Installiere bei Bedarf WebKitGTK 4.1 (unter Ubuntu `libwebkit2gtk-4.1-0`).",
       ),
       t(
-        "When you see `No app connected`, choose Connect app. The top menu lists devices that have contacted this inspector. Select a simulator to follow its latest recording, including after an app reload. Connected means the agent is reachable.",
-        "Если видите `No app connected`, нажмите Connect app. Верхнее меню показывает устройства, которые связались с запущенным инспектором. Выберите симулятор, чтобы видеть его текущую запись. При перезапуске приложения запись сменится автоматически. Зелёный Connected означает, что агент на связи.",
-        "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
-      ),
-      t(
-        "The agent sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
-        "В простое агент периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
-        "Der Agent sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
-      ),
-      t(
-        "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
-        "Версия запущенного приложения указана под логотипом Pulse RN. В Inspector → Settings или по кнопке с ползунками рядом с логотипом можно скрыть экраны и отдельно вкладки Keychain и Keystore. Оставьте видимым хотя бы один экран. Настройки сохраняются локально, запись продолжается. Show all возвращает все экраны.",
-        "Unter dem Pulse RN-Logo steht die Version der laufenden App. Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
-      ),
-      t(
-        "Upgrading from a build released before the GitHub account rename? Install the current desktop release manually once. Earlier builds trust a different workflow identity. Pulse RN verifies the Sigstore signature and archive checksum. It checks GitHub Releases on startup and daily. Choose `Install and restart` between recordings.",
-        "Если вы установили Pulse RN до переименования аккаунта GitHub, один раз установите актуальную версию вручную. Прежняя версия ожидает подпись со старым именем. Pulse RN проверяет подпись Sigstore и контрольную сумму архива. Проверка обновлений идёт при запуске и раз в сутки. Между записями выберите `Install and restart`.",
-        "Wenn dein Build aus der Zeit vor der Umbenennung des GitHub-Kontos stammt, installiere die aktuelle Version einmal manuell. Ältere Builds erwarten die alte Workflow-Identität. Pulse RN prüft die Sigstore-Signatur und die Prüfsumme des Archivs. Die Suche läuft beim Start und täglich. Wähle zwischen Aufnahmen `Install and restart`.",
-      ),
-      t(
-        "Use Inspector → Check for updates to resume or check manually. Turn off Inspector → Automatic updates to stop background checks. The app needs a writable folder. Saved sessions and the agent in your project stay in place. On Windows and Linux, update the separate CLI and SDK manually.",
-        "Вернуться к установке или проверить обновления можно в Inspector → Check for updates. Чтобы отключить фоновые проверки, снимите флажок Inspector → Automatic updates. Для установки нужна папка с правом записи. Сессии и агент в проекте сохраняются. На Windows и Linux отдельные CLI и SDK обновляйте вручную.",
-        "Über Inspector → Check for updates kannst du die Installation fortsetzen oder manuell suchen. Deaktiviere Inspector → Automatic updates, um die Suche im Hintergrund abzuschalten. Der Installationsordner muss beschreibbar sein. Sitzungen und der Agent im Projekt bleiben erhalten. Unter Windows und Linux aktualisierst du die separate CLI und das SDK von Hand.",
-      ),
-      t(
-        "Only for a source build, install stable Rust and the Tauri 2 prerequisites for your platform, then run this command from the repository root.",
-        "Для запуска из исходников установите стабильный Rust и системные зависимости Tauri 2. Выполните команду в корне репозитория. Для готовой сборки этот шаг можно пропустить.",
-        "Nur für den Start aus dem Quellcode brauchst du stabiles Rust und die Systemvoraussetzungen für Tauri 2. Führe diesen Befehl im Projektstamm aus.",
+        "To try the new Recording panel, use the desktop and agent from the same checkout. Install stable Rust and the Tauri 2 prerequisites, then run this in the repository root. Download buttons still point to published builds.",
+        "Для новой панели «Запись» возьмите приложение и агент из одной копии исходников. Установите стабильный Rust и зависимости Tauri 2, затем выполните команду в корне проекта. Кнопки загрузки ведут к опубликованным сборкам.",
+        "Für die neue Aufnahmesteuerung brauchst du Desktop-App und Agent aus demselben Quellstand. Installiere stabiles Rust und die Tauri-2-Voraussetzungen und starte im Projektverzeichnis. Die Downloadlinks führen zu veröffentlichten Versionen.",
       ),
       shell("cargo run --release --locked --manifest-path desktop/Cargo.toml"),
     ),
@@ -72,20 +46,23 @@ export const guides = [
       "install",
       t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
       t(
-        `For the live State and Storage trees, update both the desktop app and the agent to ${version}. Choose Inspector → Check for updates, then run this command in your React Native project. No Podfile or Gradle changes are needed.`,
-        `Для просмотра деревьев State и Storage обновите десктопное приложение и агент до ${version}. Выберите Inspector → Check for updates, затем выполните команду в проекте React Native. Podfile и Gradle менять не нужно.`,
-        `Aktualisiere die Desktop-App und den Agenten auf ${version}, um die Live-Bäume in State und Storage zu sehen. Wähle Inspector → Check for updates und führe diesen Befehl im React-Native-Projekt aus. Podfile und Gradle bleiben unverändert.`,
+        "For the published version shown on this site, run the command below in your React Native project. The JS agent needs no runtime dependencies or changes to Gradle or CocoaPods.",
+        "Для опубликованной версии, указанной на сайте, выполните эту команду в проекте React Native. JS-агенту не нужны дополнительные библиотеки или изменения в Gradle и CocoaPods.",
+        "Für die auf dieser Website angegebene veröffentlichte Version führe diesen Befehl im React-Native-Projekt aus. Der JS-Agent benötigt keine Laufzeitabhängigkeiten und keine Änderungen an Gradle oder CocoaPods.",
       ),
       shell(installAgent),
       t(
-        "Without npm, replace both `pulse-rn.js` and `pulse-rn.d.ts` from Connect app → Standalone. The desktop updater leaves your project files untouched.",
-        "Если вы работаете без npm, замените файлы `pulse-rn.js` и `pulse-rn.d.ts` из Connect app → Standalone. При обновлении десктопного приложения файлы проекта остаются прежними.",
-        "Ohne npm ersetze `pulse-rn.js` und `pulse-rn.d.ts` über Connect app → Standalone. Das Desktop-Update lässt deine Projektdateien unverändert.",
+        "For a source build, install the matching local agent instead. Substitute your checkout path. To skip npm, save both `pulse-rn.js` and `pulse-rn.d.ts` from Connect app → Standalone and use `./pulse-rn` in both `import type` and `require` below.",
+        "Для сборки из исходников установите локальный агент следующей командой. Подставьте путь к проекту Pulse. Чтобы обойтись без npm, сохраните оба файла из Connect app → Standalone, `pulse-rn.js` и `pulse-rn.d.ts`, и укажите `./pulse-rn` в `import type` и `require` ниже.",
+        "Für die selbst gebaute App installiere stattdessen den lokalen Agenten mit deinem Projektpfad. Ohne npm speicherst du `pulse-rn.js` und `pulse-rn.d.ts` aus Connect app → Standalone und verwendest unten `./pulse-rn` in `import type` und `require`.",
+      ),
+      shell(
+        'npm install -D --install-links "/path/to/ReactNativePerformanceInspector/agent"',
       ),
       t(
-        "Upgrading an existing project? Remove `liveState`, `allowStatePath` and `dangerAccess` from `start` and `previewEntries` from your storage options. Reload the development build with test data. Both trees now work in every recording mode.",
-        "При обновлении проекта удалите `liveState`, `allowStatePath` и `dangerAccess` из `start`, а `previewEntries` из настроек хранилищ. Перезапустите отладочную сборку с тестовыми данными. Оба дерева теперь доступны во всех режимах записи.",
-        "Entferne beim Umstieg `liveState`, `allowStatePath` und `dangerAccess` aus `start` sowie `previewEntries` aus den Speicheroptionen. Lade den Entwicklungsbuild mit Testdaten neu. Beide Bäume sind in allen Aufnahmemodi verfügbar.",
+        "When upgrading, keep your data access rules. Check the installed agent before using real stores. Updating the desktop app leaves your project files unchanged. Use test data throughout.",
+        "При обновлении сохраните правила доступа к данным. Проверьте установленный агент до подключения хранилищ. Обновление Pulse не меняет файлы проекта. Работайте с тестовыми данными.",
+        "Behalte beim Upgrade deine Zugriffsregeln bei. Prüfe den installierten Agenten, bevor du Speicher einbindest. Desktop-Updates lassen die Projektdateien unverändert. Verwende Testdaten.",
       ),
     ),
     section(
@@ -111,20 +88,162 @@ export const guides = [
       "start",
       t("4. Record a session", "4. Запишите сессию", "4. Sitzung aufzeichnen"),
       t(
-        "Create `inspector.ts` next to the entry file. The agent tries to detect the device name. You can set `device` yourself.",
-        "Создайте `inspector.ts` рядом с точкой входа. Агент попробует определить имя устройства. При желании задайте его через `device`.",
-        "Lege neben dem Einstiegspunkt `inspector.ts` an. Der Agent versucht, den Gerätenamen zu ermitteln. Du kannst ihn auch über `device` festlegen.",
+        "Create `inspector.ts` next to the entry file. The source build starts in Light. With an older agent, use `start({ mode: 'light' })` explicitly since the default can differ.",
+        "Создайте `inspector.ts` рядом с точкой входа. В сборке из исходников запись начинается в Light. Со старым агентом укажите `start({ mode: 'light' })` явно, поскольку режим по умолчанию может отличаться.",
+        "Erstelle `inspector.ts` neben dem Einstiegspunkt. Der Quellstand startet mit Light. Verwende bei einem älteren Agenten ausdrücklich `start({ mode: 'light' })`, da die Voreinstellung abweichen kann.",
       ),
-      js(`export const pulse: import('@madreir/react-native-pulse').Agent | undefined = __DEV__
-  ? require('@madreir/react-native-pulse').start({
-      mode: 'light',
-      build: 'v1',
-    })
+      js(`import type { Agent } from '@madreir/react-native-pulse'
+
+export const pulse: Agent | undefined = __DEV__
+  ? require('@madreir/react-native-pulse').start()
   : undefined`),
       t(
-        "Place `import './inspector'` first in the entry file. Restart the app and choose the device at the top. Check for Connected. The first events appear in Overview. Use test data only.",
-        "Добавьте `import './inspector'` первым импортом в точку входа. Перезапустите приложение, выберите устройство сверху и проверьте статус Connected. Первые данные появятся в Overview. Используйте тестовые данные.",
-        "Setze `import './inspector'` an den Anfang der Einstiegsdatei. Starte die App neu, wähle oben das Gerät und prüfe den Status Connected. Die ersten Daten erscheinen in Overview. Verwende Testdaten.",
+        "Place `import './inspector'` first in the entry file. Reload once, select the device and check for Connected. Make a test request and open Network. In the source build, click Light to change recording for the same session.",
+        "Поставьте `import './inspector'` первым в точке входа. Перезагрузите приложение один раз, выберите устройство и проверьте статус Connected. Выполните тестовый запрос и откройте Network. В сборке из исходников нажмите Light, чтобы изменить запись в этой же сессии.",
+        "Setze `import './inspector'` an den Anfang der Einstiegsdatei. Lade die App einmal neu, wähle das Gerät und prüfe den Status Connected. Sende eine Testanfrage und öffne Network. Im Quellstand kannst du über Light die laufende Aufnahme ändern.",
+      ),
+    ),
+    section(
+      "connection",
+      t("Device status", "Статус устройства", "Gerätestatus"),
+      t(
+        "When you see `No app connected`, choose Connect app. The top menu lists devices that have contacted this inspector. Select a simulator to follow its latest recording, including after an app reload. Connected means the agent is reachable.",
+        "Если видите `No app connected`, нажмите Connect app. Верхнее меню показывает устройства, которые связались с запущенным инспектором. Выберите симулятор, чтобы видеть его текущую запись. При перезапуске приложения запись сменится автоматически. Зелёный Connected означает, что агент на связи.",
+        "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
+      ),
+      t(
+        "The agent sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
+        "В простое агент периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
+        "Der Agent sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",
+      ),
+    ),
+    section(
+      "updates",
+      t(
+        "Settings and updates",
+        "Настройки и обновления",
+        "Einstellungen und Updates",
+      ),
+      t(
+        "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
+        "Версия запущенного приложения указана под логотипом Pulse RN. В Inspector → Settings или по кнопке с ползунками рядом с логотипом можно скрыть экраны и отдельно вкладки Keychain и Keystore. Оставьте видимым хотя бы один экран. Настройки сохраняются локально, запись продолжается. Show all возвращает все экраны.",
+        "Unter dem Pulse RN-Logo steht die Version der laufenden App. Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
+      ),
+      t(
+        "Upgrading from a build released before the GitHub account rename? Install the current desktop release manually once. Earlier builds trust a different workflow identity. Pulse RN verifies the Sigstore signature and archive checksum. It checks GitHub Releases on startup and daily. Choose `Install and restart` between recordings.",
+        "Если вы установили Pulse RN до переименования аккаунта GitHub, один раз установите актуальную версию вручную. Прежняя версия ожидает подпись со старым именем. Pulse RN проверяет подпись Sigstore и контрольную сумму архива. Проверка обновлений идёт при запуске и раз в сутки. Между записями выберите `Install and restart`.",
+        "Wenn dein Build aus der Zeit vor der Umbenennung des GitHub-Kontos stammt, installiere die aktuelle Version einmal manuell. Ältere Builds erwarten die alte Workflow-Identität. Pulse RN prüft die Sigstore-Signatur und die Prüfsumme des Archivs. Die Suche läuft beim Start und täglich. Wähle zwischen Aufnahmen `Install and restart`.",
+      ),
+      t(
+        "Use Inspector → Check for updates to resume or check manually. Turn off Inspector → Automatic updates to stop background checks. The app needs a writable folder. Saved sessions and the agent in your project stay in place. On Windows and Linux, update the separate CLI and SDK manually.",
+        "Вернуться к установке или проверить обновления можно в Inspector → Check for updates. Чтобы отключить фоновые проверки, снимите флажок Inspector → Automatic updates. Для установки нужна папка с правом записи. Сессии и агент в проекте сохраняются. На Windows и Linux отдельные CLI и SDK обновляйте вручную.",
+        "Über Inspector → Check for updates kannst du die Installation fortsetzen oder manuell suchen. Deaktiviere Inspector → Automatic updates, um die Suche im Hintergrund abzuschalten. Der Installationsordner muss beschreibbar sein. Sitzungen und der Agent im Projekt bleiben erhalten. Unter Windows und Linux aktualisierst du die separate CLI und das SDK von Hand.",
+      ),
+    ),
+  ),
+  guide(
+    "recording",
+    0,
+    t("Recording controls", "Управление записью", "Aufnahme steuern"),
+    t(
+      "Try the source build with its matching agent. Start in Light and collect more detail on a single device without editing the app or reloading it.",
+      "Попробуйте сборку из исходников с агентом из той же версии кода. Начните с Light и добавляйте детали для одного устройства без правки кода и перезагрузки приложения.",
+      "Teste den Quellstand mit dem zugehörigen Agenten. Starte mit Light und erfasse auf einem Gerät mehr Details, ohne die App zu ändern oder neu zu laden.",
+    ),
+    ["", "agent", "renders", "network", "privacy"],
+    section(
+      "apply",
+      t(
+        "Trace one slow screen",
+        "Проверьте медленный экран",
+        "Eine langsame Ansicht untersuchen",
+      ),
+      t(
+        "Use the source setup in Quick start and call `start()` once in `__DEV__`. Select a connected device, then click Recording · Light. In Sessions, use Follow live to leave a saved recording.",
+        "Подключите сборку из исходников по инструкции в «Быстром старте». Вызовите `start()` один раз в `__DEV__`. Выберите активное устройство и откройте «Запись · Light». Если открыта сохранённая сессия, вернитесь к текущей через Sessions → Follow live.",
+        "Richte den Quellstand wie im Schnellstart ein und rufe `start()` einmal in `__DEV__` auf. Wähle ein verbundenes Gerät und öffne „Aufnahme · Light“. Verlasse gespeicherte Aufnahmen mit Sessions → Follow live.",
+      ),
+      ...recordingModes.map(({ name, text }) =>
+        t(...["en", "ru", "de"].map((lang) => name + " · " + text[lang])),
+      ),
+      t(
+        "Choose Inspect, enter `Cart*` under Component names and click Apply. Wait for Active · Inspect. Open Cart again, then inspect Re-renders. Only new events reflect the settings. Hiding a screen or filtering Timeline changes what you see, while Recording changes what the agent sends.",
+        "Выберите Inspect, введите `Cart*` в поле имён компонентов и нажмите «Применить». Дождитесь «Действует · Inspect». Снова откройте корзину и посмотрите рендеры. Параметры действуют на новые события. Видимость экранов и фильтры ленты меняют отображение, а «Запись» управляет сбором.",
+        "Wähle Inspect, gib `Cart*` bei den Komponentennamen ein und klicke auf Anwenden. Warte auf „Aktiv · Inspect“. Öffne den Warenkorb erneut und prüfe Re-renders. Die Auswahl gilt für neue Ereignisse. Ansichtsfilter ändern die Anzeige, die Aufnahme steuert die Erfassung.",
+      ),
+      t(
+        "Enable only what you need. WebSocket is off in all presets. Turn it on before opening a new connection. Use test data, since headers, bodies and state values can be stored in plain text.",
+        "Включайте только нужные источники. WebSocket выключен во всех режимах. Включите его до открытия нового соединения. Используйте тестовые данные, поскольку заголовки, тела и значения состояния могут сохраняться открытым текстом.",
+        "Aktiviere nur benötigte Quellen. WebSocket ist in allen Vorgaben aus. Schalte es vor dem Aufbau einer neuen Verbindung ein. Nutze Testdaten, da Header, Inhalte und Zustandswerte im Klartext gespeichert werden können.",
+      ),
+    ),
+    section(
+      "filters",
+      t(
+        "Narrow the recording",
+        "Ограничьте сбор данных",
+        "Aufnahme eingrenzen",
+      ),
+      t(
+        "In Recording filters, separate entries with commas. `App, *Screen, Cart*` selects components by name, suffix or prefix. `*List*` matches part of a name. To skip health checks, enter `/health, /ping` under Skip URLs containing. URL fragments ignore case.",
+        "В фильтрах записи разделяйте элементы запятыми. `App, *Screen, Cart*` выберет компоненты по имени, концу или началу строки. `*List*` ищет часть имени. Чтобы пропустить проверки доступности, добавьте `/health, /ping` в исключения URL. Регистр в URL не важен.",
+        "Trenne die Einträge im Aufnahmefilter mit Kommas. `App, *Screen, Cart*` wählt Komponenten nach Name, Endung oder Anfang aus. `*List*` sucht einen Namensteil. Gib `/health, /ping` als ausgeschlossene URL-Teile ein. Groß- und Kleinschreibung spielen bei URLs keine Rolle.",
+      ),
+      t(
+        "Live state paths select leaves, for example `Redux.ui.theme, Cart.items.#.name`. Use `*` for one segment and `#` for a numeric index. A path filter also turns off state values in Timeline. Empty desktop fields keep the app’s limits.",
+        "Пути состояния указывают на конечные значения, например `Redux.ui.theme, Cart.items.#.name`. `*` совпадает с одним сегментом, `#` с числовым индексом. Фильтр путей отключает запись значений состояния в Timeline. Пустые поля сохраняют ограничения приложения.",
+        "Pfade zu Live-Werten wählen Blätter aus, etwa `Redux.ui.theme, Cart.items.#.name`. `*` steht für ein Segment und `#` für einen numerischen Index. Ein Pfadfilter deaktiviert auch Zustandswerte in der Timeline. Leere Felder behalten die Grenzen der App bei.",
+      ),
+    ),
+    section(
+      "remember",
+      t(
+        "Remember or reset",
+        "Сохраните или сбросьте выбор",
+        "Merken oder zurücksetzen",
+      ),
+      t(
+        "Remember stores the profile on this computer for the app and device when you click Apply. The agent can read an existing RNDeviceInfo bundle ID. Otherwise set a non-secret `appId` or keep the settings for this session. Use a distinct local `deviceId` for each simulator that shares a name.",
+        "Включите «Запомнить» и нажмите «Применить». Pulse сохранит профиль на компьютере для этого приложения и устройства. Агент берёт идентификатор приложения из подключённого RNDeviceInfo. Иначе укажите несекретный `appId` или ограничьтесь одной сессией. Для одноимённых симуляторов используйте разные локальные `deviceId`.",
+        "Aktiviere Speichern und klicke auf Anwenden. Pulse merkt sich das Profil auf dem Rechner für App und Gerät. Der Agent liest die Bundle-ID aus einem vorhandenen RNDeviceInfo-Modul. Gib andernfalls eine nicht vertrauliche `appId` an oder behalte die Auswahl für diese Sitzung. Verwende bei gleichnamigen Simulatoren eigene lokale `deviceId`-Werte.",
+      ),
+      t(
+        "Apps with different bundle IDs or `appId` values appear separately on the same device. Reloading one app keeps the other connected. If Pulse cannot identify an app, choose a unique `deviceId` or device name for each project.",
+        "Приложения с разными идентификаторами пакета или `appId` видны на одном устройстве отдельно. Перезагрузка одного сохраняет подключение второго. Если Pulse не распознаёт приложение, задайте каждому проекту свой `deviceId` или имя устройства.",
+        "Apps mit verschiedenen Bundle-IDs oder `appId`-Werten erscheinen auf demselben Gerät getrennt. Beim Neuladen einer App bleibt die andere verbunden. Erkennt Pulse eine App nicht, verwende für jedes Projekt eine eigene `deviceId` oder einen eigenen Gerätenamen.",
+      ),
+      t(
+        "Even when the app is offline, open Settings → Saved recording profiles. Check the app, device and mode. Choose Reset and confirm to remove that profile and restore app defaults. Recorded sessions stay in place.",
+        "Даже если приложение закрыто, откройте «Настройки → Сохранённые профили записи». Проверьте приложение, устройство и режим. Нажмите «Сбросить» и подтвердите удаление профиля. Pulse вернёт настройки приложения и сохранит записанные сессии.",
+        "Öffne auch bei geschlossener App „Einstellungen → Gespeicherte Aufnahmeprofile“. Prüfe App, Gerät und Modus. Wähle Zurücksetzen und bestätige, um dieses Profil zu löschen und die App-Vorgaben wiederherzustellen. Aufgezeichnete Sitzungen bleiben erhalten.",
+      ),
+      t(
+        "In a live session, choose Use app defaults to remove the saved choice. After a reload, app defaults apply until the first contact with Pulse. After seven seconds without a response, the next heartbeat check restores those defaults until Pulse reconnects.",
+        "«Сбросить до настроек приложения» удаляет сохранённый выбор. После перезагрузки до первой связи с Pulse действуют настройки приложения. Через семь секунд без ответа следующая проверка связи вернёт их до восстановления подключения.",
+        "„App-Vorgaben wiederherstellen“ löscht die gespeicherte Auswahl. Nach einem Neustart gelten bis zum ersten Kontakt die App-Vorgaben. Bleibt die Antwort sieben Sekunden aus, stellt die nächste Verbindungsprüfung diese Vorgaben bis zur Wiederverbindung wieder her.",
+      ),
+      t(
+        "Export JSON saves the draft as `pulse-recording/v1`. Import JSON lets you review it on another device before applying. It contains switches and filter text, which may include private URLs. Event data, identifiers, permissions and the Remember choice stay local.",
+        "«Экспорт JSON» сохраняет черновик в формате `pulse-recording/v1`. На другом устройстве выберите «Импорт JSON», проверьте параметры и примените их. В файл попадают переключатели и текст фильтров, который может содержать частные URL. Данные событий, идентификаторы, права и выбор «Запомнить» остаются на месте.",
+        "„JSON exportieren“ speichert den Entwurf als `pulse-recording/v1`. Mit „JSON importieren“ kannst du ihn auf einem anderen Gerät vor dem Anwenden prüfen. Die Datei enthält Schalter und Filtertexte, darunter eventuell interne URLs. Ereignisse, Kennungen, Berechtigungen und die Speicherwahl bleiben lokal.",
+      ),
+    ),
+    section(
+      "permissions",
+      t(
+        "Missing or locked controls",
+        "Если настройка недоступна",
+        "Fehlende oder gesperrte Optionen",
+      ),
+      t(
+        "If the mode button is missing, check the selected live device, matching source versions, `__DEV__` and HTTP on `127.0.0.1` or `localhost`. With an older agent, pass `mode: 'light'` to `start` and reload after changes.",
+        "Если кнопки режима нет, проверьте активное устройство, совпадение версий исходников, `__DEV__` и HTTP на `127.0.0.1` или `localhost`. Для старого агента передайте `mode: 'light'` в `start` и перезагрузите приложение после изменений.",
+        "Fehlt die Modusauswahl, prüfe das aktive Gerät, übereinstimmende Quellstände, `__DEV__` und HTTP über `127.0.0.1` oder `localhost`. Übergib bei älteren Agenten `mode: 'light'` an `start` und lade nach Änderungen neu.",
+      ),
+      t(
+        "The app can set `desktop: false` to disable control. Keep hard limits in the app, such as `bodies: false`, `liveState: false`, `httpOnly: true` or `dangerAccess: false` for secure previews. App filters such as `allowStatePath` still apply. Only the app can allow fetch mocks with `allowMocks: true`.",
+        "Приложение может запретить управление через `desktop: false`. Оставьте в коде обязательные ограничения, например `bodies: false`, `liveState: false`, `httpOnly: true` или `dangerAccess: false` для запрета просмотра защищённых значений. Фильтры приложения, включая `allowStatePath`, продолжают действовать. Только приложение может разрешить подмену fetch через `allowMocks: true`.",
+        "Mit `desktop: false` sperrt die App die Steuerung. Lege feste Grenzen in der App fest, etwa `bodies: false`, `liveState: false`, `httpOnly: true` oder `dangerAccess: false` für geschützte Vorschauen. App-Filter wie `allowStatePath` gelten weiter. Nur die App kann Fetch-Mocks über `allowMocks: true` erlauben.",
       ),
     ),
   ),
@@ -133,11 +252,11 @@ export const guides = [
     0,
     t("Agent settings", "Настройки агента", "Agent einrichten"),
     t(
-      "Choose light, inspect or profile mode. Start the agent once before registering the root component and share the same pulse instance across modules.",
-      "Выберите режим light, inspect или profile. Запустите агент один раз до регистрации корневого компонента и используйте один экземпляр pulse во всех модулях.",
-      "Wähle light, inspect oder profile. Starte den Agenten einmal vor der Registrierung der Stammkomponente und nutze überall dieselbe pulse-Instanz.",
+      "Start the agent once and share the instance across modules. Leave recording choices to Pulse where supported. Keep app-specific access rules in the development build.",
+      "Запустите агент один раз и используйте один экземпляр во всех модулях. Выбирайте параметры записи в Pulse, если версия это поддерживает. Правила доступа задайте в отладочной сборке.",
+      "Starte den Agenten einmal und nutze dieselbe Instanz in allen Modulen. Steuere die Aufnahme in Pulse, sofern unterstützt. Die App legt die Zugriffsregeln fest.",
     ),
-    ["", "renders", "privacy"],
+    ["", "recording", "renders", "privacy"],
     section(
       "modes",
       t("Recording modes", "Режимы записи", "Aufnahmemodi"),
@@ -147,21 +266,18 @@ export const guides = [
         "`light` zeichnet Start, verfügbare JS-Messwerte, Anfragemetadaten und Fehler auf. Renderings, Inhalte, Zustandswerte und der JS-Verzögerungstimer sind deaktiviert.",
       ),
       t(
-        "`inspect` is the default when mode is omitted. It also collects renders and payloads. `profile` adds prop reference analysis and checkpoints when screens close.",
-        "`inspect` используется при пропуске mode и включает рендеры и содержимое сообщений. `profile` дополнительно анализирует ссылки props и ставит контрольные точки при закрытии экранов.",
-        "Ohne mode gilt `inspect` mit Renderings und Inhalten. `profile` ergänzt die Prüfung von Prop-Referenzen und Messpunkte beim Schließen von Ansichten.",
+        "`inspect` also collects renders, bodies, JS delays and state changes with values. `profile` adds reference analysis and screen checkpoints. The source build starts in `light` when the mode is omitted. Enable WebSocket separately before opening a connection.",
+        "`inspect` добавляет рендеры, тела запросов и ответов, задержки JS и значения изменений состояния. В `profile` появляются анализ ссылок и контрольные точки экранов. В сборке из исходников режим по умолчанию — `light`. Включайте WebSocket отдельно до открытия соединения.",
+        "`inspect` erfasst zusätzlich Renderings, Nachrichteninhalte, JS-Verzögerungen und Zustandsänderungen mit Werten. `profile` bietet Referenzanalyse und Prüfpunkte für Screens. Der Quellstand startet standardmäßig in `light`. Aktiviere WebSocket vor dem Verbindungsaufbau separat.",
       ),
       t(
-        "These modes affect recordings. State and Storage always open with every branch expanded. Neither `stateValues: false` nor `filter(event)` hides data in the live trees.",
-        "Режим определяет, что попадёт в запись. В State и Storage все ветви сразу раскрыты. Настройки `stateValues: false` и `filter(event)` не скрывают данные в этих деревьях.",
-        "Die Modi steuern die Aufzeichnung. In State und Storage sind alle Zweige beim Öffnen ausgeklappt. Weder `stateValues: false` noch `filter(event)` blenden Daten in den Live-Bäumen aus.",
+        "`stateValues: false` and `filter(event)` affect recorded events. Live trees use separate permissions. In the source build, add only the limits you need to the existing `start` call. This example blocks secure previews and exposes one state field.",
+        "`stateValues: false` и `filter(event)` относятся к истории. У деревьев свои права доступа. В сборке из исходников добавьте нужные ограничения в существующий вызов `start`. Пример запрещает просмотр защищённых значений и открывает одно поле состояния.",
+        "`stateValues: false` und `filter(event)` wirken auf Ereignisse. Live-Ansichten haben eigene Zugriffsrechte. Ergänze im Quellstand die nötigen Grenzen beim vorhandenen Aufruf von `start`. Dieses Beispiel sperrt geschützte Werte und gibt ein Zustandsfeld frei.",
       ),
       js(`const options = {
-  mode: 'light' as const,
-  renders: true,
-  include: (name: string) => name.startsWith('Cart'),
-  ignoreURL: (url: string) => url.includes('/login'),
-  interval: 1500,
+  dangerAccess: false,
+  statePaths: { 'Preferences.theme': ['name'] },
 }`),
     ),
     section(
@@ -190,9 +306,9 @@ export const guides = [
         "Anhalten und ändern",
       ),
       t(
-        "`await pulse?.flush()` sends pending events. `await pulse?.stop()` also removes listeners. A second start reuses the active agent. Restart the app to change build labels or modes. Connect app in the inspector also offers a standalone JS file and types.",
-        "`await pulse?.flush()` отправляет очередь. `await pulse?.stop()` также снимает подписки. Повторный start возвращает работающий агент. Для смены режима или сборки перезапустите приложение. В Connect app можно скачать отдельный JS-файл и типы.",
-        "`await pulse?.flush()` sendet wartende Ereignisse. `await pulse?.stop()` entfernt auch Listener. Ein erneuter Start verwendet den aktiven Agent. Starte die App für andere Modi oder Builds neu. Connect app bietet auch eine einzelne JS-Datei mit Typen.",
+        "`await pulse?.flush()` sends pending events. `await pulse?.stop()` also removes listeners. A second start reuses the active agent. Reload after editing app code. If your device shows Recording, change the mode there without reloading.",
+        "`await pulse?.flush()` отправляет очередь. `await pulse?.stop()` также снимает подписки. Повторный запуск вернёт действующий агент. Перезагружайте приложение после правки кода. Если на панели устройства есть «Запись», режим можно сменить там без перезагрузки.",
+        "`await pulse?.flush()` sendet ausstehende Ereignisse. `await pulse?.stop()` entfernt auch Listener. Ein erneuter Start verwendet den aktiven Agenten. Lade nach Codeänderungen neu. Über Aufnahme am Gerät kannst du den Modus direkt wechseln.",
       ),
     ),
   ),
@@ -349,11 +465,11 @@ export const guides = [
     1,
     t("Component renders", "Рендеры компонентов", "Komponenten-Renderings"),
     t(
-      "Find out why a React component re-rendered. Use inspect or enable renders in light mode to read React commits through the DevTools hook.",
-      "Узнайте, почему компонент React отрисовался повторно. Выберите inspect или включите renders в light для анализа коммитов React через DevTools hook.",
-      "Finde die Ursache für erneute Renderings. Nutze inspect oder aktiviere renders im Modus light, um React-Commits über den DevTools-Hook zu lesen.",
+      "Trace a React commit to a change in props, state or hooks. In the source build, choose Recording → Re-renders → Apply and repeat the action. With older agents, start in `inspect`.",
+      "Найдите изменение props, состояния или хуков, вызвавшее обновление компонента. В сборке из исходников откройте «Запись», включите рендеры, нажмите «Применить» и повторите действие. Для старого агента используйте `inspect`.",
+      "Ordne einen React-Commit geänderten Props, Zuständen oder Hooks zu. Aktiviere im Quellstand Re-renders unter Aufnahme, klicke auf Anwenden und wiederhole die Aktion. Starte ältere Agenten mit `inspect`.",
     ),
-    ["agent", "state", "profile"],
+    ["recording", "agent", "state", "profile"],
     section(
       "commit",
       t("Find an update", "Поиск обновления", "Update finden"),
@@ -371,13 +487,15 @@ export const guides = [
     section(
       "detail",
       t("Check references", "Проверка ссылок", "Referenzen prüfen"),
-      js(
-        "const options = {\n  mode: 'profile' as const,\n  profileComponent: (name: string) => name === 'CartItem',\n}",
+      t(
+        "In Recording, choose Profile and enter `CartItem` under Component names. Click Apply. On older versions set `mode: 'profile'` and `profileComponent` in the app.",
+        "В панели «Запись» выберите Profile, укажите `CartItem` в фильтре компонентов и нажмите «Применить». Для старой версии задайте `mode: 'profile'` и `profileComponent` в приложении.",
+        "Wähle unter Aufnahme das Profil Profile und gib `CartItem` als Komponentennamen ein. Klicke auf Anwenden. Bei älteren Versionen konfigurierst du `mode: 'profile'` und `profileComponent` in der App.",
       ),
       t(
-        "Pass these options to start. A new reference with similar values can point to avoidable work. Duration includes children. Self time is estimated. Missing profiling fields or an unavailable hook limit the details. Nearby events suggest where to investigate.",
-        "Передайте настройки в start. Новая ссылка с похожими значениями может объяснить лишнюю работу. Длительность включает дочерние элементы, собственное время оценочное. Детали зависят от хука и полей профилирования. Соседние события подсказывают, что проверить.",
-        "Übergib diese Optionen an start. Neue Referenzen mit ähnlichen Werten können unnötige Arbeit auslösen. Die Dauer enthält Kindkomponenten. Die Eigenzeit ist geschätzt. Details hängen vom Hook und den Profildaten ab. Zeitlich nahe Ereignisse liefern Hinweise.",
+        "A new reference with similar values can point to avoidable work. Duration includes children. Self time is estimated. Missing profiling fields or an unavailable hook limit the details. Use nearby events as clues.",
+        "Новая ссылка при схожих значениях может указывать на лишнюю работу. Длительность включает дочерние элементы, собственное время приблизительно. Набор деталей зависит от хука и полей профилирования. Проверьте соседние события.",
+        "Eine neue Referenz mit ähnlichen Werten kann auf vermeidbare Arbeit hindeuten. Die Dauer enthält Kindkomponenten. Die Eigenzeit ist geschätzt. Die Details hängen von Hook und Profildaten ab. Zeitlich nahe Ereignisse liefern Hinweise.",
       ),
     ),
   ),
@@ -396,20 +514,26 @@ export const guides = [
       "js",
       t("JavaScript thread", "Поток JavaScript", "JavaScript-Thread"),
       t(
-        "The agent samples requestAnimationFrame and JS heap when available. Startup uses rnStartupTiming or the time from agent start to the first JS frame. `thread: true` reports timer delays from 50 ms to under 5 s.",
-        "Агент замеряет requestAnimationFrame и доступный JS heap. Для старта берёт rnStartupTiming или время от включения агента до первого JS-кадра. `thread: true` отмечает задержки таймера от 50 мс до 5 с.",
-        "Der Agent misst requestAnimationFrame und, wenn verfügbar, den JS-Heap. Die Startzeit stammt aus rnStartupTiming oder reicht vom Agent-Start bis zum ersten JS-Frame. `thread: true` erfasst Timer-Verzögerungen ab 50 ms und unter 5 s.",
+        "The agent samples requestAnimationFrame and JS heap when available. Startup uses rnStartupTiming or the time to the first JS frame. Enable JS delays under Recording in the source build (`thread: true` in older agents) to see timer delays from 50 ms to under 5 s. The estimated frame interval is `1000 / mean FPS` in ms. A dash means no positive rate is available.",
+        "Агент учитывает requestAnimationFrame и доступные замеры кучи JS. Время запуска берётся из rnStartupTiming или до первого кадра JS. В сборке из исходников включите задержки JS в «Записи» (в старом агенте `thread: true`), чтобы увидеть задержки таймера от 50 мс до 5 с, не включая 5 с. Оценка интервала между кадрами в мс равна `1000 / средний FPS`. При отсутствии положительного FPS вы увидите прочерк.",
+        "Der Agent misst requestAnimationFrame und, wenn verfügbar, den JS-Heap. Die Startzeit stammt aus rnStartupTiming oder reicht bis zum ersten JS-Frame. Aktiviere im Quellstand JS-Verzögerungen unter Aufnahme (ältere Agenten verwenden `thread: true`), um Timerverzögerungen ab 50 ms und unter 5 s zu sehen. Der geschätzte Bildabstand in ms ist `1000 / mittlere FPS`. Ein Strich steht für einen fehlenden positiven FPS-Wert.",
       ),
     ),
     section(
       "frames",
-      t("JS and UI frame rates", "Частота кадров JS и UI", "JS- und UI-Bildrate"),
+      t(
+        "JS and UI frame rates",
+        "Частота кадров JS и UI",
+        "JS- und UI-Bildrate",
+      ),
       t(
         "Memory & FPS shows the latest JS callback rate, the session mean and minimum, and the last 60 seconds. With Reanimated 3 and its Babel plugin, render PulseUIFrames once near the root for separate UI samples. Both measure callbacks over about a second. DevTools can use a different time window. Memory is shown only when the runtime reports it.",
         "В Memory & FPS видны последний замер JS FPS, среднее, минимум и график за 60 секунд. Если установлен Reanimated 3 с Babel-плагином, добавьте PulseUIFrames один раз в корень для отдельного UI FPS. Считаются вызовы за интервал около секунды. Окно замера в DevTools может отличаться. Память видна, если движок передаёт её размер.",
         "Memory & FPS zeigt die letzte JS-Bildrate, Mittelwert, Minimum und den Verlauf der letzten 60 Sekunden. Mit Reanimated 3 und dem Babel-Plugin genügt einmal PulseUIFrames an der Wurzel für UI-Werte. Beide zählen Aufrufe über etwa eine Sekunde. DevTools kann ein anderes Zeitfenster nutzen. Speicherwerte hängen von der Laufzeit ab.",
       ),
-      js("const Frames = __DEV__ ? require('@madreir/react-native-pulse/reanimated').PulseUIFrames : null\n\n{Frames && pulse ? <Frames pulse={pulse} /> : null}"),
+      js(
+        "const Frames = __DEV__ ? require('@madreir/react-native-pulse/reanimated').PulseUIFrames : null\n\n{Frames && pulse ? <Frames pulse={pulse} /> : null}",
+      ),
     ),
     section(
       "checkpoints",
@@ -443,14 +567,14 @@ export const guides = [
       "Проверьте запросы fetch и XHR, сообщения WebSocket и ошибки. В Timeline включите Network и Errors, а в Top endpoints найдите медленные запросы API.",
       "Prüfe fetch- und XHR-Anfragen, WebSocket-Nachrichten und Fehler. Wähle Network und Errors in der Timeline oder suche in Top endpoints nach langsamen API-Aufrufen.",
     ),
-    ["privacy", "profile", "timeline"],
+    ["recording", "privacy", "profile", "timeline"],
     section(
       "request",
       t("Inspect a response", "Анализ ответа", "Antwort untersuchen"),
       t(
-        "Fetch and XHR expose method, URL, status, duration and available headers. `bodies: true` adds supported request and response bodies. GraphQL operation names help sort calls. Review copied cURL before running it.",
-        "Для fetch и XHR видны метод, URL, статус, время и доступные заголовки. `bodies: true` добавит поддерживаемые тела запросов и ответов. Для GraphQL доступны имена операций. Проверяйте cURL перед исполнением.",
-        "Fetch und XHR liefern Methode, URL, Status, Dauer und verfügbare Header. `bodies: true` ergänzt unterstützte Anfrage- und Antwortinhalte. GraphQL-Operationsnamen helfen beim Zuordnen. Prüfe cURL vor der Ausführung.",
+        "Fetch and XHR expose method, URL, status, duration and available headers. GraphQL operation names help sort calls. Headers and copied cURL commands can include credentials even in Light. Inspect them before sharing or running them.",
+        "Для fetch и XHR видны метод, URL, статус, длительность и доступные заголовки. Имена операций GraphQL помогают различать запросы. Даже в Light заголовки и скопированные команды cURL могут содержать данные авторизации. Проверяйте их перед отправкой или запуском.",
+        "Bei Fetch und XHR siehst du Methode, URL, Status, Dauer und verfügbare Header. GraphQL-Operationsnamen helfen bei der Zuordnung. Selbst in Light können Header und kopierte cURL-Befehle Zugangsdaten enthalten. Prüfe sie vor dem Teilen oder Ausführen.",
       ),
       t(
         "Search up to 5,000 requests per session, including captured bodies. Rust returns short previews as you scroll. Open a row for headers and bodies. Top endpoints groups calls by method and URL. HAR exports all retained requests, including those hidden by filters.",
@@ -463,14 +587,14 @@ export const guides = [
         "Wähle unter der Timeline eine HTTP-Methode oder `failed` für Verbindungsfehler und HTTP-Statuscodes ab 400. Gib in Hide matching einen Host ein, um seine Anfragen auszublenden. In WebSocket kannst du nach Richtung filtern.",
       ),
       t(
-        "In light mode, pass `bodies: true` and repeat the request with test data. Older recordings only contain the fields that reached Pulse RN. A GET request can have no body. A 204 response has no content. Status 0 means no HTTP response was available.",
-        "В режиме light включите `bodies: true` и повторите запрос на тестовых данных. В старых записях есть только те поля, которые получил Pulse RN. У GET-запроса может не быть тела, у ответа 204 его нет. Статус 0 означает, что HTTP-ответ не получен.",
-        "Aktiviere im Light-Modus `bodies: true` und wiederhole die Anfrage mit Testdaten. Ältere Aufzeichnungen enthalten nur die übermittelten Felder. GET-Anfragen können ohne Inhalt auskommen. Eine 204-Antwort hat keinen Inhalt. Status 0 bedeutet, dass keine HTTP-Antwort vorlag.",
+        "In the source build, open Recording and enable bodies. Apply and repeat the request with test data. Older agents accept `bodies: true`. Past requests stay unchanged. GET can have no body, 204 has no content and status 0 means no HTTP response was available.",
+        "В сборке из исходников откройте «Запись» и включите тела сообщений. Примените изменения и повторите запрос с тестовыми данными. Для старого агента укажите `bodies: true`. Прошлые запросы сохраняются без изменений. У GET может не быть тела, у 204 нет содержимого, а статус 0 означает отсутствие HTTP-ответа.",
+        "Aktiviere im Quellstand unter Aufnahme die Nachrichteninhalte. Klicke auf Anwenden und wiederhole die Anfrage mit Testdaten. Ältere Agenten akzeptieren `bodies: true`. Bisherige Anfragen bleiben unverändert. GET kann ohne Inhalt auskommen, 204 hat keinen Inhalt und Status 0 bedeutet, dass keine HTTP-Antwort vorlag.",
       ),
       t(
-        "Native-only traffic, binary and large payloads may be missing. Enable `sockets: true` before opening a WebSocket to see sent and received messages.",
-        "Трафик из нативного кода, бинарные и большие тела могут отсутствовать. Для отправленных и полученных сообщений включите `sockets: true` до открытия WebSocket.",
-        "Rein nativer Verkehr, Binärdaten und große Inhalte können fehlen. Aktiviere `sockets: true` vor dem Öffnen eines WebSockets, um gesendete und empfangene Nachrichten zu sehen.",
+        "Native-only traffic, binary and large payloads may be missing. Enable WebSocket in Recording (`sockets: true` in older agents), then open a new socket. To see the message text, also enable bodies.",
+        "Запросы из нативного кода, бинарные и большие тела могут отсутствовать. Включите WebSocket в «Записи» (`sockets: true` для старого агента), затем откройте новое соединение. Для текста сообщений включите также сбор тел.",
+        "Rein nativer Datenverkehr, Binärdaten und große Inhalte können fehlen. Aktiviere WebSocket unter Aufnahme (`sockets: true` bei älteren Agenten) und öffne eine neue Verbindung. Aktiviere für den Nachrichtentext auch die Inhalte.",
       ),
     ),
     section(
@@ -503,9 +627,9 @@ export const guides = [
     1,
     t("State", "State", "State"),
     t(
-      "Open State to see the full tree of a connected Redux, Zustand or custom store. Use Timeline → State to find the action that changed a field.",
-      "В State видно всё дерево подключённого стора Redux, Zustand или собственного хранилища состояния. В Timeline → State найдите действие, которое изменило поле.",
-      "Unter State siehst du den ganzen Baum eines verbundenen Redux-, Zustand- oder eigenen Stores. Suche unter Timeline → State nach der Aktion, die ein Feld geändert hat.",
+      "Open State to see the fields shared by a connected Redux, Zustand or custom store. Use Timeline → State to find the action that changed a field.",
+      "В State видны доступные поля Redux, Zustand или собственного стора. В Timeline → State найдите действие, которое изменило поле.",
+      "Unter State siehst du die freigegebenen Felder eines verbundenen Redux-, Zustand- oder eigenen Stores. Suche unter Timeline → State nach der Aktion, die ein Feld geändert hat.",
     ),
     ["storage", "agent", "renders", "privacy"],
     section(
@@ -543,9 +667,9 @@ const unsubscribe = pulse?.inspectState('Preferences', () => preferences)`),
         "Änderungen in der Timeline",
       ),
       t(
-        "`inspectState` supplies the current tree. Call `unsubscribe?.()` to remove it. To record actions, use an adapter below. In `light`, Timeline records the names of changed fields. In `inspect` and `profile` it also records changes with sensitive fields masked by default. Set `stateValues: false` in `start` to keep only field names in any mode.",
-        "`inspectState` даёт текущее дерево. Вызовите `unsubscribe?.()`, чтобы убрать его. Для записи действий подключите один из адаптеров ниже. В режиме `light` Timeline сохраняет имена изменённых полей. В `inspect` и `profile` по умолчанию записываются и сами изменения. Агент маскирует чувствительные поля. Чтобы оставлять только имена в любом режиме, укажите `stateValues: false` в `start`.",
-        "`inspectState` liefert den aktuellen Baum. Mit `unsubscribe?.()` entfernst du ihn. Nutze einen der folgenden Adapter, um Aktionen aufzuzeichnen. In `light` erfasst die Timeline die Namen geänderter Felder. In `inspect` und `profile` speichert sie standardmäßig auch die Änderungen und maskiert sensible Felder. Mit `stateValues: false` in `start` bleiben in jedem Modus nur die Feldnamen im Verlauf.",
+        "`inspectState` provides a live view. Call `unsubscribe?.()` to remove it. Use an adapter below for actions. In `light`, Timeline records changed field names. In `inspect` and `profile`, values may be stored in full. Set `stateValues: false` to exclude them from Timeline. In the source build, `statePaths` limits the live tree and also disables history values.",
+        "`inspectState` показывает текущее состояние. `unsubscribe?.()` отключает просмотр. Для записи действий используйте адаптер ниже. В `light` Timeline показывает имена изменённых полей. В `inspect` и `profile` значения могут сохраняться открытым текстом. Задайте `stateValues: false`, чтобы исключить их из Timeline. В сборке из исходников `statePaths` ограничивает дерево и отключает значения в истории.",
+        "`inspectState` liefert die Live-Ansicht. `unsubscribe?.()` entfernt sie. Nutze für Aktionen einen der folgenden Adapter. In `light` erfasst die Timeline geänderte Feldnamen. In `inspect` und `profile` können Werte im Klartext gespeichert werden. Mit `stateValues: false` schließt du sie aus der Timeline aus. Im Quellstand begrenzt `statePaths` den Baum und deaktiviert Werte im Verlauf.",
       ),
     ),
     section(
@@ -645,6 +769,27 @@ export const cache = pulse?.observeStorage(AsyncStorage, {
       ),
     ),
     section(
+      "projection",
+      t(
+        "Read selected fields",
+        "Читайте выбранные поля",
+        "Ausgewählte Felder lesen",
+      ),
+      t(
+        "In the source build, use `inspectStorage` for a read-only view. Return only test fields you want Pulse to see. This reader skips enumeration and leaves the store methods untouched. Call `remove?.()` to unregister it.",
+        "В сборке из исходников используйте `inspectStorage` для чтения выбранных полей. Возвращайте только тестовые поля, которые хотите показать в Pulse. Пример обходится без перебора ключей и замены методов. Для отключения вызовите `remove?.()`.",
+        "Nutze im Quellstand `inspectStorage` für eine schreibgeschützte Ansicht. Gib nur die vorgesehenen Testfelder zurück. Der Leser kommt ohne Auflisten der Schlüssel und ohne Änderung der Methoden aus. Mit `remove?.()` meldest du ihn ab.",
+      ),
+      js(`const remove = pulse?.inspectStorage('Preferences', () => ({
+  theme: mmkv.getString('theme'),
+}))`),
+      t(
+        "For operation history plus a custom live reader, pass `previewEntries` to `observeStorage`. For secure wrappers in the source build, `area: 'secure'` picks Keychain on iOS and Keystore on Android. Use explicit platform names on older versions.",
+        "Чтобы совместить историю операций со своим способом чтения, передайте `previewEntries` в `observeStorage`. В сборке из исходников для защищённых хранилищ достаточно `area: 'secure'`. Агент выберет Keychain на iOS и Keystore на Android. В старых версиях задайте вкладку явно.",
+        "Für Verlauf und eigenen Leser übergib `previewEntries` an `observeStorage`. Bei geschützten Speichern wählt `area: 'secure'` im Quellstand Keychain auf iOS und Keystore auf Android. Gib bei älteren Versionen den Bereich explizit an.",
+      ),
+    ),
+    section(
       "two",
       t(
         "Two secure stores",
@@ -698,9 +843,9 @@ async function testStorage() {
         "Aktiviere Storage in der Timeline und suche nach der Bibliothek. Jede Zeile zeigt Zeitpunkt, Methode, Ergebnis und Dauer. OK umfasst reguläre Rückgaben von false oder null. Alle Bibliotheken teilen sich die letzten 500 Vorgänge.",
       ),
       t(
-        "For ordinary storage, `values: true` adds eligible values to recorded operations after masking. For secure storage, history omits values and sizes. `showNames: true` can include key or service names in history. Neither setting changes the live tree.",
-        "Для обычных хранилищ `values: true` добавляет в историю доступные значения после маскирования. У защищённых хранилищ значения и их размер в историю не попадают. С `showNames: true` в ней могут появиться имена ключей или сервисов. При этом текущее дерево останется прежним.",
-        "Bei regulären Speichern nimmt `values: true` geeignete Werte nach der Maskierung in den Verlauf auf. Bei geschützten Speichern fehlen dort Werte und Größen. Mit `showNames: true` können Schlüssel- oder Dienstnamen im Verlauf erscheinen. Beide Optionen lassen den Live-Baum unverändert.",
+        "For ordinary storage, `values: true` can record values in plain text. Secure storage history omits values and sizes. `showNames: true` can include key or service names in history. Live previews have separate permissions.",
+        "Для обычного хранилища `values: true` может записать значения открытым текстом. История защищённого хранилища пропускает значения и размеры. `showNames: true` добавляет доступные имена ключей или сервисов в историю. У просмотра текущих данных отдельные настройки доступа.",
+        "Bei regulärem Speicher kann `values: true` Werte im Klartext aufzeichnen. Bei geschütztem Speicher fehlen Werte und Größen im Verlauf. `showNames: true` kann Schlüssel- oder Dienstnamen im Verlauf anzeigen. Live-Ansichten haben eigene Zugriffsrechte.",
       ),
     ),
   ),
@@ -897,11 +1042,15 @@ export async function testSecureStore() {
   guide(
     "plugins",
     2,
-    t("Plugins and HTTP API", "Плагины и HTTP API", "Plugins und HTTP-API"),
     t(
-      "Open Plugins for built-in adapters. Use the SDK to report a custom metric.",
-      "Откройте Plugins для просмотра готовых адаптеров. Для собственной метрики используйте SDK.",
-      "Öffne Plugins für vorhandene Adapter. Melde eigene Messwerte mit dem SDK.",
+      "Integrations and HTTP API",
+      "Интеграции и HTTP API",
+      "Integrationen und HTTP-API",
+    ),
+    t(
+      "Browse integration examples before connecting a device. Report a custom metric from JavaScript or read a recording over HTTP.",
+      "Найдите пример интеграции ещё до подключения устройства. Отправьте свою метрику из JavaScript или прочитайте запись по HTTP.",
+      "Sieh dir Integrationsbeispiele schon vor der Geräteverbindung an. Melde eine eigene Metrik aus JavaScript oder lies Aufnahmen über HTTP.",
     ),
     ["state", "mcp", "privacy"],
     section(
@@ -915,9 +1064,9 @@ export async function testSecureStore() {
   },
 })`),
       t(
-        "Use a unique ID. setup can return a cleanup function. Plugins execute inside the application. In the inspector, Plugins also runs a local WASM analyzer up to 64 KiB with no imports. See plugins/frame-ms.wat.",
-        "Укажите уникальный ID. Из setup можно вернуть функцию очистки. Код плагина работает внутри приложения. В инспекторе Plugins также запускает локальный WASM-анализатор до 64 КиБ без импортов. Пример в plugins/frame-ms.wat.",
-        "Vergib eine eindeutige ID. setup kann eine Aufräumfunktion zurückgeben. Plugins laufen in der App. Plugins führt im Inspektor auch lokale WASM-Analysen bis 64 KiB ohne Importe aus. Siehe plugins/frame-ms.wat.",
+        "Use a unique ID. `setup` runs in the app and can return a cleanup function. In the source build, open Integrations, search for your library and copy the matching example. The estimated frame interval is now in Memory & FPS.",
+        "Используйте уникальный ID. `setup` выполняется внутри приложения и может вернуть функцию очистки. В сборке из исходников откройте «Интеграции», найдите библиотеку и скопируйте подходящий пример. Оценка интервала между кадрами теперь в Memory & FPS.",
+        "Vergib eine eindeutige ID. `setup` läuft in der App und kann eine Aufräumfunktion zurückgeben. Öffne im Quellstand Integrationen, suche deine Bibliothek und kopiere das passende Beispiel. Den geschätzten Bildabstand findest du jetzt unter Memory & FPS.",
       ),
     ),
     section(
@@ -935,6 +1084,11 @@ export async function testSecureStore() {
         "Use `/devices` to check current connections. Under `/rows/{id}`, use `timeline?kind=network,state,error` to combine types or `error?hide=Network,Redux` to exclude two sources. Use `q` to find text and `exclude` to hide matches. Reuse the returned `anchor` with `offset` to scroll through up to 96 previews at a time.",
         "Проверяйте подключения через `/devices`. Запрос `/rows/{id}/timeline?kind=network,state,error` объединит три типа, а `/rows/{id}/error?hide=Network,Redux` скроет два источника ошибок. Поиск задаёт `q`, исключения — `exclude`. Передавайте полученный `anchor` вместе с `offset`, чтобы получать до 96 кратких строк за раз.",
         "Prüfe Verbindungen mit `/devices`. Unter `/rows/{id}` zeigt `timeline?kind=network,state,error` drei Ereignistypen. Mit `error?hide=Network,Redux` blendest du zwei Fehlerquellen aus. Nutze `q` für die Suche und `exclude` zum Ausblenden. Übergib den erhaltenen `anchor` mit `offset` für bis zu 96 Kurzansichten pro Abruf.",
+      ),
+      t(
+        "In the source build, GET `/api/v1/capture/{id}` returns settings for a connected agent. GET `/api/v1/capture-profiles` lists saved profiles without filter text. Use the current `revision` with POST to apply changes or DELETE to reset. If Pulse returns 409, read the current settings again.",
+        "В сборке из исходников GET `/api/v1/capture/{id}` возвращает настройки подключённого агента. GET `/api/v1/capture-profiles` показывает сохранённые профили без текста фильтров. Передайте текущую `revision` в POST для применения или в DELETE для сброса. При ответе 409 заново прочитайте настройки.",
+        "Im Quellstand liefert GET `/api/v1/capture/{id}` die Einstellungen eines verbundenen Agenten. GET `/api/v1/capture-profiles` listet gespeicherte Profile ohne Filtertexte auf. Verwende die aktuelle `revision` mit POST zum Anwenden oder mit DELETE zum Zurücksetzen. Lies bei 409 die aktuellen Einstellungen erneut.",
       ),
       code(
         "json",
@@ -1000,7 +1154,7 @@ export async function testSecureStore() {
       "Работайте на тестовых данных в отладочной сборке. Оставляйте инспектор на локальном адресе.",
       "Nutze Testdaten in Entwicklungsbuilds. Belasse den Inspektor auf der Loopback-Adresse.",
     ),
-    ["agent", "secure", "network"],
+    ["agent", "recording", "secure", "network"],
     section(
       "data",
       t("What gets stored", "Что сохраняется", "Gespeicherte Daten"),
@@ -1010,9 +1164,9 @@ export async function testSecureStore() {
         "Der Agent überträgt Live-Daten aus State und Storage einschließlich sensibler Felder ungeschwärzt an die Desktop-App. Die Sternchen in Storage verbergen Werte nur auf dem Bildschirm. Die Daten bleiben im Arbeitsspeicher und gelangen weder in SQLite noch in Exporte. Die Timeline zeichnet Ereignisse separat auf und kann Zustandsänderungen und Werte aus regulären Speichern enthalten.",
       ),
       t(
-        "Local processes can access the API without a password. SQLite is unencrypted. Headers, URLs, errors, payloads and store values can contain personal data even after masking. Review files before sharing. Enable only the collectors you need.",
-        "API доступен локальным процессам без пароля. SQLite хранит данные без шифрования. Даже после маскирования в заголовках, URL, ошибках, телах и состоянии могут остаться личные данные. Проверяйте файлы перед отправкой. Включайте только нужные сборщики.",
-        "Lokale Prozesse erreichen die API ohne Passwort. SQLite ist unverschlüsselt. Header, URLs, Fehler, Inhalte und Zustandswerte können trotz Maskierung persönliche Daten enthalten. Prüfe Exporte vor der Weitergabe. Aktiviere nur benötigte Funktionen.",
+        "Local processes can access the API without a password. SQLite is unencrypted. The current source records URLs, headers, errors and enabled payloads without automatic masking. The same applies to cURL copies, HAR and stored values. Inspect every export before sharing. Enable only the collectors you need.",
+        "Локальные процессы могут обращаться к API без пароля. База SQLite не зашифрована. Текущая сборка из исходников записывает URL, заголовки, ошибки и включённые тела без автоматического маскирования. Это относится также к копиям cURL, HAR и сохранённым значениям. Проверяйте экспорт перед отправкой. Включайте только нужные источники.",
+        "Lokale Prozesse erreichen die API ohne Passwort. SQLite ist unverschlüsselt. Der aktuelle Quellstand zeichnet URLs, Header, Fehler und aktivierte Inhalte ohne automatische Maskierung auf. Das gilt auch für cURL-Kopien, HAR und gespeicherte Werte. Prüfe Exporte vor der Weitergabe. Aktiviere nur benötigte Quellen.",
       ),
     ),
     section(

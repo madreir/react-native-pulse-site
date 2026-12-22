@@ -6,6 +6,8 @@ The [interactive example](https://madreir.github.io/react-native-pulse-site/) sh
 
 [**Connect your app**](https://madreir.github.io/react-native-pulse-site/docs/) · [Session overview](https://madreir.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest)
 
+The local site also previews the recording controls from the source build. Compare Light, Inspect and Profile on the landing page and open the recording guide to set filters, save a profile or reset it. Use the desktop app and agent from the same checkout for this preview.
+
 The site and guides are available in [English](https://madreir.github.io/react-native-pulse-site/), [Russian](https://madreir.github.io/react-native-pulse-site/ru/), and [German](https://madreir.github.io/react-native-pulse-site/de/).
 
 [Development agent on npm](https://www.npmjs.com/package/@madreir/react-native-pulse) · [Markdown index for AI assistants](https://madreir.github.io/react-native-pulse-site/llms.txt) · [Full guide](https://madreir.github.io/react-native-pulse-site/llms-full.txt) · [Sitemap](https://madreir.github.io/react-native-pulse-site/sitemap.xml)
