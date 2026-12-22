@@ -229,6 +229,12 @@ for (const ctx of [main, separate]) {
             de: "Die App fehlt noch?",
           }[lang],
           "__DEV__",
+          "dropped",
+          {
+            en: "reconnects automatically",
+            ru: "подключится сам",
+            de: "verbindet sich automatisch",
+          }[lang],
         ],
       ],
       [
@@ -447,6 +453,15 @@ for (const ctx of [main, separate]) {
         assert.equal(page.split(escape(previewStart)).length, 2);
         assert.ok(
           guide.includes(previewStart) && guide.includes(labels.preview[lang]),
+        );
+        assert.ok(
+          recordingModes[0].text[lang].includes(
+            {
+              en: "open Pulse later",
+              ru: "открыть Pulse позже",
+              de: "Pulse später öffnest",
+            }[lang],
+          ),
         );
         for (const [i, { name, text }] of recordingModes.entries()) {
           assert.ok(

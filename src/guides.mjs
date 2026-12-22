@@ -164,6 +164,11 @@ export const pulse: Agent | undefined = __DEV__
         "Fehlt das Gerät, öffne „Die App fehlt noch?“. Prüfe die von Metro geladene Einstiegsdatei, `__DEV__` und den Port. Behalte einen vorhandenen Agenten bei. Für die Aufnahmesteuerung ist ein kompatibler lokaler Agent mit erlaubten Desktop-Änderungen erforderlich.",
       ),
       t(
+        "Opened Pulse after the app? The local agent from the source build reconnects automatically. With sampling on, it keeps the first startup measurement. Look for `dropped` in Timeline to see skipped or unconfirmed events. To see request bodies, wait for the connection, enable capture and repeat the action.",
+        "Открыли Pulse позже приложения? Локальный агент из сборки по исходникам подключится сам. При включённых замерах он сохранит первый результат запуска. В Timeline найдите `dropped`, чтобы увидеть число пропущенных или неподтверждённых событий. Чтобы увидеть тела запросов, дождитесь подключения, включите их запись и повторите действие.",
+        "Hast du Pulse erst nach der App geöffnet? Der lokale Agent aus dem Quellcode verbindet sich automatisch. Bei aktivierter Messung behält er die erste Startzeit. Der Eintrag `dropped` in der Timeline zählt übersprungene oder unbestätigte Ereignisse. Für Anfrageinhalte warte auf die Verbindung, aktiviere die Aufzeichnung und wiederhole die Aktion.",
+      ),
+      t(
         "The agent sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
         "В простое агент периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
         "Der Agent sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",

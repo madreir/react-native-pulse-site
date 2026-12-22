@@ -150,9 +150,9 @@ export const recordingModes = [
   {
     name: "Light",
     text: tr(
-      "Start here. Check startup time, JS FPS, heap samples, HTTP requests and errors. Connected stores report actions without state values.",
-      "Начните с запуска, FPS и памяти JS, HTTP-запросов и ошибок. Для подключённых сторов видны действия без значений состояния.",
-      "Prüfe Startzeit, JS-FPS, Heap, HTTP-Anfragen und Fehler. Verbundene Stores melden Aktionen ohne Zustandswerte.",
+      "See startup time even if you open Pulse later. Check JS FPS, heap, HTTP requests, errors and store actions without state values.",
+      "Время запуска видно, даже если открыть Pulse позже. Проверьте FPS и память JS, HTTP-запросы, ошибки и действия сторов без значений состояния.",
+      "Die Startzeit bleibt sichtbar, auch wenn du Pulse später öffnest. Prüfe JS-FPS, Heap, HTTP-Anfragen, Fehler und Store-Aktionen ohne Zustandswerte.",
     ),
   },
   {
