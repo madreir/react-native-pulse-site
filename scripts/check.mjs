@@ -311,7 +311,16 @@ for (const ctx of [main, separate]) {
       [
         "state",
         "tree",
-        ["inspectState", "Preferences", "Follow live", "__DEV__"],
+        [
+          "inspectState",
+          "Preferences",
+          "Follow live",
+          "__DEV__",
+          { en: "Go to index", ru: "К индексу", de: "Zum Index" }[lang],
+          { en: "Next page", ru: "Следующая страница", de: "Nächste Seite" }[
+            lang
+          ],
+        ],
       ],
       [
         "state",
