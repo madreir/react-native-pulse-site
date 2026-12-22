@@ -2,7 +2,7 @@
 
 [Pulse RN](https://github.com/madreir/react-native-pulse) is a local React Native debugger and performance profiler powered by Rust. Step through Hermes, inspect network traffic and trace component re-renders.
 
-The [interactive example](https://madreir.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording.
+The [interactive example](https://madreir.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording. Try the [State and Storage demo](https://madreir.github.io/react-native-pulse-site/#trees) with test data, then connect a [state manager](https://madreir.github.io/react-native-pulse-site/docs/state/) or a [storage library](https://madreir.github.io/react-native-pulse-site/docs/storage/).
 
 [**Connect your app**](https://madreir.github.io/react-native-pulse-site/docs/) · [Session overview](https://madreir.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest)
 

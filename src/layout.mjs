@@ -6,6 +6,7 @@ import {
   platforms,
   releases,
   repository,
+  version,
 } from "./config.mjs";
 import { guides } from "./guides.mjs";
 import { languages, features, localize, questions } from "./i18n.mjs";
@@ -71,15 +72,43 @@ function downloads(t, publicPath) {
     <div class="platforms">${platforms.map(({ os, chip, format, url }) => `<a class="download" href="${url}"><span><strong>${os}</strong><small>${chip} · ${format}</small></span>${iconDownload}</a>`).join("")}</div>
     <small>${t.bundled}</small>${download ? `<a download href="${publicPath(download)}" class="local-zip">Local ZIP · macOS arm64</a>` : ""}</section>`;
 }
+function treeDemo(t, doc) {
+  const values = { name: "dark", contrast: 2 };
+  function tree(storage) {
+    const rows = Object.entries(values).map(([key, value]) => {
+      const text = escape(JSON.stringify(value));
+      return storage
+        ? `<button data-value="${text}" aria-pressed="false" title="${t.reveal}">${key}<code>********</code></button>`
+        : `<div>${key}<code>${text}</code></div>`;
+    });
+    return `<section id="tree-${storage ? "storage" : "state"}" ${storage ? "" : "hidden"}>
+      <b>${storage ? "pulse_demo" : "Preferences"}</b>
+      <details open><summary>${svg("M9 5l7 7-7 7", 15)}theme<code>Object</code></summary>
+        ${rows.join("")}
+      </details></section>`;
+  }
+  return `<section class="callout" id="trees">
+    <div><h2>${t.treeTitle}</h2><p>${t.treeIntro}</p><p>${inline(t.treeHint)}</p>
+      <div class="cta"><a class="btn" href="${doc("state")}#tree">State ${arrow}</a><a class="btn" href="${doc("storage")}#two">Storage ${arrow}</a></div>
+    </div>
+    <div class="panel trees" data-reveal="${t.reveal}" data-conceal="${t.conceal}">
+      <div class="switch" role="group" aria-label="${t.treeTitle}">
+        <button aria-controls="tree-storage" aria-pressed="true">Storage</button>
+        <button aria-controls="tree-state" aria-pressed="false">State</button><small>${t.sample}</small>
+      </div>
+      ${tree(true)}${tree(false)}
+    </div>
+  </section>`;
+}
 function landing({ t, lang, home, doc, selector, publicPath }) {
   return `<header class="wrap top">${brand(home)}<nav><a href="${doc()}">${t.docs}</a><a href="#features">${t.features}</a><a href="${doc("privacy")}">${t.privacy}</a></nav>${selector}</header>
  <main id="main" class="wrap">
- <section class="hero"><div><p class="kicker">macOS · Windows · Linux</p><h1>${t.headline}<span>.</span></h1>
+ <section class="hero"><div><p class="kicker"><a href="#trees">Pulse RN ${version}</a> · macOS · Windows · Linux</p><h1>${t.headline}<span>.</span></h1>
  <p class="intro">${t.intro}</p><div class="cta"><a class="btn primary" href="${doc()}">${t.cta}${arrow}</a><a class="btn" href="#downloads">${iconDownload}${t.download}</a></div>
  <small>${t.note}</small></div>${chart(lang, t)}</section>
  ${downloads(t, publicPath)}
+ ${treeDemo(t, doc)}
  <section class="features" id="features"><h2>${t.features}</h2><ul>${features.map(([slug, icon, name, description]) => `<li><a href="${doc(slug)}">${svg(icon, 22)}<span><b>${name[lang]}</b>${description[lang]}</span></a></li>`).join("")}</ul></section>
- <section class="callout"><div><h2>${t.title2}</h2><p>${t.text2}</p></div><a class="btn" href="${doc("storage")}#two">${t.example}${arrow}</a></section>
  <section class="questions"><h2>${t.questions}</h2>${questions
    .map(
      ({ slug, question, answer }) =>
@@ -149,6 +178,7 @@ export function html(ctx, lang, g, md) {
     "@type": "SoftwareApplication",
     "@id": new URL(ctx.home("en"), ctx.base).href + "#app",
     name: "Pulse RN",
+    softwareVersion: version,
     url: new URL(ctx.home(lang), ctx.base).href,
     sameAs: repository,
   };

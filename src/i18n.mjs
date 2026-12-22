@@ -28,9 +28,9 @@ export const labels = {
     "React Native in einem Fenster debuggen",
   ),
   intro: tr(
-    "Step through JavaScript in Hermes and see why components re-render. Pulse RN shows HTTP requests, memory usage and FPS in the same session.",
-    "Выполняйте JavaScript по шагам в Hermes и находите причины ререндеров. В одной сессии Pulse RN видны HTTP-запросы, расход памяти и FPS.",
-    "Gehe JavaScript in Hermes Schritt für Schritt durch und finde die Ursachen für Re-Renderings. Pulse RN zeigt HTTP-Anfragen, Speicherverbrauch und FPS in derselben Sitzung.",
+    "Step through Hermes, trace re-renders and inspect live State and Storage trees. Follow HTTP requests, memory and FPS in the same React Native session.",
+    "Отлаживайте код в Hermes, находите причины ререндеров и смотрите деревья State и Storage. В той же сессии видны HTTP-запросы, расход памяти и FPS.",
+    "Debugge mit Hermes, finde die Ursachen für Re-Renderings und prüfe State und Storage live. Verfolge HTTP-Anfragen, Speicherverbrauch und FPS in derselben Sitzung.",
   ),
   cta: tr("Quick start", "Быстрый старт", "Schnellstart"),
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
@@ -88,17 +88,20 @@ export const labels = {
     "Все статьи одним файлом",
     "Alle Anleitungen in einer Datei",
   ),
-  title2: tr(
-    "Two libraries, one history",
-    "Две библиотеки в одной истории",
-    "Zwei Bibliotheken, ein Verlauf",
+  treeTitle: tr("State and Storage", "State и Storage", "State und Storage"),
+  treeIntro: tr(
+    "State shows every field as soon as you open the tree. Storage expands JSON objects and arrays and hides the values behind stars.",
+    "В State все поля видны сразу. В Storage JSON-объекты и массивы раскрываются в дерево, а значения скрыты за звёздочками.",
+    "In State siehst du alle Felder sofort. Storage klappt JSON-Objekte und Arrays auf und verbirgt die Werte hinter Sternchen.",
   ),
-  text2: tr(
-    "Give each store a name. Filter reads and writes by library and jump to the exact moment in the timeline.",
-    "Задайте имя каждому хранилищу. Отфильтруйте чтения и записи по библиотеке и откройте нужный момент на шкале событий.",
-    "Benenne jeden Speicher. Filtere Lese- und Schreibvorgänge nach Bibliothek und öffne den passenden Moment in der Zeitleiste.",
+  treeHint: tr(
+    "In Storage, click the stars next to `name`. Click the value to hide it again.",
+    "В Storage нажмите на звёздочки рядом с `name`. Чтобы скрыть значение, нажмите на него ещё раз.",
+    "Klicke in Storage auf die Sternchen neben `name`. Klicke erneut auf den Wert, um ihn auszublenden.",
   ),
-  example: tr("Show example", "Смотреть пример", "Beispiel ansehen"),
+  sample: tr("Test data", "Тестовые данные", "Testdaten"),
+  reveal: tr("Show value", "Показать значение", "Wert anzeigen"),
+  conceal: tr("Hide value", "Скрыть значение", "Wert ausblenden"),
   bundled: tr(
     "Tauri 2 desktop app and CLI. Requires macOS 12+, WebView2 on Windows or WebKitGTK 4.1 on Linux. Mac builds are not notarized. Checksums are on GitHub.",
     "Приложение на Tauri 2 и CLI. Нужны macOS 12+, WebView2 на Windows или WebKitGTK 4.1 на Linux. Сборки для Mac без нотариализации. Контрольные суммы на GitHub.",
@@ -139,6 +142,32 @@ export const questions = [
       `Run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For setup without npm, choose Connect app → Standalone in Pulse RN.`,
       `В корне проекта React Native выполните \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для подключения без npm выберите Connect app → Standalone в Pulse RN.`,
       `Führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Ohne npm wählst du in Pulse RN Connect app → Standalone.`,
+    ),
+  },
+  {
+    slug: "state",
+    question: tr(
+      "Can I inspect State and Storage in light mode?",
+      "Доступны ли State и Storage в режиме light?",
+      "Kann ich State und Storage im Modus light prüfen?",
+    ),
+    answer: tr(
+      "Yes. Update the desktop app and agent together. Connect a `__DEV__` build over local HTTP and select the live device. All branches start expanded in every recording mode. Use test data only. The desktop receives the original values even when Storage hides them on screen.",
+      "Да. Обновите десктопное приложение и агент, подключите сборку `__DEV__` по локальному HTTP и выберите активное устройство. Во всех режимах записи дерево раскрыто целиком. Используйте только тестовые данные. Компьютер получает исходные значения, даже когда Storage скрывает их на экране.",
+      "Ja. Aktualisiere Desktop-App und Agent gemeinsam. Verbinde einen `__DEV__`-Build über lokales HTTP und wähle das aktive Gerät. In allen Aufnahmemodi sind alle Zweige aufgeklappt. Nutze nur Testdaten. Die Desktop-App erhält die Originalwerte, auch wenn Storage sie auf dem Bildschirm verbirgt.",
+    ),
+  },
+  {
+    slug: "secure",
+    question: tr(
+      "Why is Keychain or Keystore empty?",
+      "Почему в Keychain или Keystore пусто?",
+      "Warum ist Keychain oder Keystore leer?",
+    ),
+    answer: tr(
+      "Read or write a test value through the object returned by `observeStorage` in this session. Check the `area` option and open the matching tab. A call to `hasGenericPassword()` only checks whether an entry exists.",
+      "Прочитайте или запишите тестовое значение через объект, который вернул `observeStorage` в текущей сессии. Проверьте `area` и откройте соответствующую вкладку. Вызов `hasGenericPassword()` проверяет только наличие записи.",
+      "Lies oder schreibe in dieser Sitzung einen Testwert über das von `observeStorage` zurückgegebene Objekt. Prüfe `area` und öffne den passenden Tab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert.",
     ),
   },
   {
@@ -232,21 +261,21 @@ export const features = [
   [
     "state",
     "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
-    tr("State managers", "Менеджеры состояния", "Zustandsverwaltung"),
+    tr("State", "State", "State"),
     tr(
-      "Explore live stores and actions in Redux, Zustand and more.",
-      "Проверьте состояние и историю действий в Redux, Zustand и других сторах.",
-      "Aktuellen Zustand und Aktionen in Redux, Zustand und weiteren Stores prüfen.",
+      "Inspect the full Redux or Zustand tree and trace actions in Timeline.",
+      "Посмотрите всё дерево Redux или Zustand и найдите действия в Timeline.",
+      "Den gesamten Redux- oder Zustand-Baum prüfen und Aktionen in der Timeline verfolgen.",
     ),
   ],
   [
     "storage",
     "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
-    tr("Storage", "Хранилища", "Datenspeicher"),
+    tr("Storage", "Storage", "Storage"),
     tr(
-      "Trace reads and writes in AsyncStorage and MMKV.",
-      "Отслеживайте чтение и запись в AsyncStorage и MMKV.",
-      "Lese- und Schreibzugriffe in AsyncStorage und MMKV verfolgen.",
+      "Explore nested JSON in AsyncStorage and MMKV. Reveal individual values.",
+      "Откройте вложенный JSON в AsyncStorage и MMKV. Покажите отдельные значения.",
+      "Verschachteltes JSON in AsyncStorage und MMKV prüfen und einzelne Werte einblenden.",
     ),
   ],
   [
@@ -254,9 +283,9 @@ export const features = [
     "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
     tr("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
     tr(
-      "Read metadata on demand.",
-      "Посмотрите метаданные по запросу.",
-      "Metadaten bei Bedarf anzeigen.",
+      "Check test entries your app reads or writes. Request system metadata separately.",
+      "Проверьте тестовые записи, с которыми работает приложение. Запросите системные метаданные отдельно.",
+      "Gelesene und geschriebene Testeinträge prüfen. Systemdaten separat abrufen.",
     ),
   ],
   [

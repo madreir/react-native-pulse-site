@@ -15,16 +15,43 @@ const locale = $(".locale");
 document.addEventListener("click", (e) => {
   if (!locale.contains(e.target)) locale.open = false;
 });
-const tabs = document.querySelectorAll(".switch button");
-tabs.forEach((b) =>
-  b.addEventListener("click", () => {
-    for (const item of tabs) {
-      item.setAttribute("aria-pressed", String(item === b));
-      document.getElementById(item.getAttribute("aria-controls")).hidden =
-        item !== b;
-    }
-  }),
-);
+const storageTree = $("#tree-storage");
+if (storageTree) {
+  const { reveal, conceal } = storageTree.closest(".trees").dataset;
+  const fields = storageTree.querySelectorAll("[data-value]");
+  function display(field, shown) {
+    field.setAttribute("aria-pressed", String(shown));
+    field.title = shown ? conceal : reveal;
+    field.querySelector("code").textContent = shown
+      ? field.dataset.value
+      : "********";
+  }
+  function hideValues() {
+    fields.forEach((field) => display(field, false));
+  }
+  for (const field of fields) {
+    field.addEventListener("click", () =>
+      display(field, field.getAttribute("aria-pressed") !== "true"),
+    );
+  }
+  storageTree.querySelector("details").addEventListener("toggle", hideValues);
+  window.addEventListener("blur", hideValues);
+  window.addEventListener("pagehide", hideValues);
+  document.addEventListener("visibilitychange", hideValues);
+  $('[aria-controls="tree-state"]').addEventListener("click", hideValues);
+}
+for (const group of document.querySelectorAll(".switch")) {
+  const tabs = group.querySelectorAll("button");
+  tabs.forEach((b) =>
+    b.addEventListener("click", () => {
+      for (const item of tabs) {
+        item.setAttribute("aria-pressed", String(item === b));
+        document.getElementById(item.getAttribute("aria-controls")).hidden =
+          item !== b;
+      }
+    }),
+  );
+}
 const menu = $("#menu");
 function show(open) {
   menu?.setAttribute("aria-expanded", String(open));

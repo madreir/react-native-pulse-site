@@ -32,6 +32,36 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       false,
       p.url(),
     );
+  async function checkTrees() {
+    const plotId = await p.locator(".plot:visible").getAttribute("id");
+    const hidden = ["********", "********"];
+    const values = () =>
+      p.locator("#tree-storage button code").allTextContents();
+    const name = p.locator("#tree-storage button").first();
+    a.deepEqual(await values(), hidden);
+    await name.click();
+    a.deepEqual(await values(), ['"dark"', hidden[1]]);
+    a.equal(await name.getAttribute("aria-pressed"), "true");
+    await name.press("Enter");
+    a.deepEqual(await values(), hidden);
+    await name.click();
+    await click("#tree-storage summary");
+    await click("#tree-storage summary");
+    a.deepEqual(await values(), hidden);
+    await name.click();
+    await click("[aria-controls=tree-state]");
+    a.ok(await p.locator("#tree-state").isVisible());
+    a.deepEqual(
+      await p.locator("#tree-state details div code").allTextContents(),
+      ['"dark"', "2"],
+    );
+    a.equal(await p.locator(".plot:visible").getAttribute("id"), plotId);
+    await click("[aria-controls=tree-storage]");
+    a.deepEqual(await values(), hidden);
+    await name.click();
+    await p.evaluate(() => window.dispatchEvent(new Event("blur")));
+    a.deepEqual(await values(), hidden);
+  }
   p.setDefaultTimeout(4000);
   p.on("pageerror", (err) => {
     console.error(err);
@@ -46,6 +76,8 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await click("[aria-controls=plot-2]");
     a.match(await p.locator("#plot-2").innerText(), /218/);
     a.equal(await p.locator("#plot-2 .values b").innerText(), "237");
+    await click('a[href="#trees"]');
+    await checkTrees();
     const firstQuestion = p.locator(".questions details").first();
     await firstQuestion.locator("summary").click();
     a.ok(await firstQuestion.locator("p").isVisible());
@@ -95,6 +127,9 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await width(390);
     await go(base + "/ru/");
     await shot("mobile");
+    await click('a[href="#trees"]');
+    await checkTrees();
+    await shot("mobile-tree");
     const install = p
       .locator(".questions details")
       .filter({ hasText: "@madreir/react-native-pulse" });
@@ -106,7 +141,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await click("#menu");
     await click('#chapters a[href$="/state/"]');
     await p.waitForURL(/state\//);
-    console.log("chart, code copy, search, language, mobile nav OK");
+    console.log("chart, trees, code copy, search, language, mobile nav OK");
     for (const locale of ["", "de/", "ru/"]) {
       for (const slug of [
         "",

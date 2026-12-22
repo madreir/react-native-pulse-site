@@ -260,6 +260,7 @@ for (const ctx of [main, separate]) {
       check(schema.image, ctx, path);
       const app = g ? schema.about : schema;
       assert.equal(app.name, "Pulse RN");
+      assert.equal(app.softwareVersion, version);
       assert.equal(app.sameAs, repository);
       assert.equal(app.url, new URL(ctx.home(lang), ctx.base).href);
       if (g) {
@@ -277,6 +278,14 @@ for (const ctx of [main, separate]) {
         for (const link of [agent, repository, ctx.publicPath("/sitemap.xml")])
           assert.ok(page.includes(`href="${link}"`));
         assert.ok(page.includes(`<code>${install}</code>`));
+        assert.ok(page.includes(`Pulse RN ${version}</a>`));
+        for (const id of ["tree-state", "tree-storage"]) {
+          assert.ok(page.includes(`aria-controls="${id}"`));
+          assert.ok(page.includes(`id="${id}"`));
+        }
+        assert.equal((page.match(/<code>\*{8}<\/code>/g) || []).length, 2);
+        assert.ok(page.includes(`href="${ctx.doc(lang, "state")}#tree"`));
+        assert.ok(page.includes(`href="${ctx.doc(lang, "storage")}#two"`));
         const plain = page.replaceAll(/<\/?code>/g, "");
         for (const { question, answer } of questions) {
           for (const text of [question[lang], answer[lang]]) {
