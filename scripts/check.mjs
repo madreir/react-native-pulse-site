@@ -361,6 +361,24 @@ for (const ctx of [main, separate]) {
         "observed",
         ["********", "JSON", "light", "inspect", "profile"],
       ],
+      [
+        "storage",
+        "persist",
+        [
+          "pulse?.persist(mmkv)",
+          "pulse?.persist(persistConfig)",
+          "useCart.persist.getOptions()",
+          "keyPrefix",
+          "getAllKeys",
+          "128",
+          labels.hideValues[lang],
+          {
+            en: "Search all keys",
+            ru: "Искать по всем ключам",
+            de: "Alle Schlüssel durchsuchen",
+          }[lang],
+        ],
+      ],
       ["storage", "plain", ["getAllKeys", "multiGet", "observeStorage"]],
       [
         "storage",
@@ -531,18 +549,23 @@ for (const ctx of [main, separate]) {
         }
         assert.ok(page.includes(escape(labels.treeIntro[lang])));
         assert.ok(page.includes(`Redux · ${labels.sliceLabel[lang]} · 2`));
-        assert.ok(
-          page.includes(
-            `<div class="restrictedSlice">account <span>${labels.restrictedSlice[lang]}</span></div>`,
-          ),
-        );
+        for (const text of [
+          "MMKV · preferences",
+          "persist:theme",
+          "persist:cart",
+          "count<code>2</code>",
+          "count<code>3</code>",
+          labels.hideValues[lang],
+          labels.showValues[lang],
+        ])
+          assert.ok(page.includes(text), text);
         for (const id of ["tree-state", "tree-storage"]) {
           assert.ok(page.includes(`aria-controls="${id}"`));
           assert.ok(page.includes(`id="${id}"`));
         }
-        assert.equal((page.match(/<code>\*{8}<\/code>/g) || []).length, 2);
+        assert.equal((page.match(/data-value=/g) || []).length, 3);
         assert.ok(page.includes(`href="${ctx.doc(lang, "state")}#tree"`));
-        assert.ok(page.includes(`href="${ctx.doc(lang, "storage")}#two"`));
+        assert.ok(page.includes(`href="${ctx.doc(lang, "storage")}#persist"`));
         const plain = page.replaceAll(/<\/?code>/g, "");
         assert.ok(page.includes(copyProfile));
         for (const { question, answer } of questions) {

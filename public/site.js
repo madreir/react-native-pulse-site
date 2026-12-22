@@ -26,19 +26,25 @@ if (storageTree) {
       ? field.dataset.value
       : "********";
   }
-  function hideValues() {
-    fields.forEach((field) => display(field, false));
-  }
-  for (const field of fields) {
-    field.addEventListener("click", () =>
-      display(field, field.getAttribute("aria-pressed") !== "true"),
+  const mask = storageTree.querySelector("[data-mask]");
+  const update = () => {
+    const hidden = Array.from(fields).every(
+      (field) => field.getAttribute("aria-pressed") === "false",
     );
+    mask.setAttribute("aria-pressed", String(hidden));
+    mask.textContent = hidden ? mask.dataset.show : mask.dataset.hide;
+  };
+  mask.addEventListener("click", () => {
+    const show = mask.getAttribute("aria-pressed") === "true";
+    fields.forEach((field) => display(field, show));
+    update();
+  });
+  for (const field of fields) {
+    field.addEventListener("click", () => {
+      display(field, field.getAttribute("aria-pressed") !== "true");
+      update();
+    });
   }
-  storageTree.querySelector("details").addEventListener("toggle", hideValues);
-  window.addEventListener("blur", hideValues);
-  window.addEventListener("pagehide", hideValues);
-  document.addEventListener("visibilitychange", hideValues);
-  $('[aria-controls="tree-state"]').addEventListener("click", hideValues);
 }
 for (const group of document.querySelectorAll(".switch")) {
   const tabs = group.querySelectorAll("button");

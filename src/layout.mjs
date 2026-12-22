@@ -103,24 +103,28 @@ function codeBlock(t, syntax, source) {
   return `<div class="code"><div><span>${syntax}</span><button data-copy>${t.copy}</button></div><pre tabindex="0"><code>${escape(source)}</code></pre></div>`;
 }
 function treeDemo(t, doc) {
-  const values = { name: "dark", contrast: 2 };
-  function tree(storage) {
-    const rows = Object.entries(values).map(([key, value]) => {
+  function branch(key, values, storage) {
+    const rows = Object.entries(values).map(([field, value]) => {
       const text = escape(JSON.stringify(value));
       return storage
-        ? `<button data-value="${text}" aria-pressed="false" title="${t.reveal}">${key}<code>********</code></button>`
-        : `<div>${key}<code>${text}</code></div>`;
+        ? `<button data-value="${text}" aria-pressed="true" title="${t.conceal}">${field}<code>${text}</code></button>`
+        : `<div>${field}<code>${text}</code></div>`;
     });
-    return `<section id="tree-${storage ? "storage" : "state"}" ${storage ? "" : "hidden"}>
-      <b>${storage ? "pulse_demo" : `Redux · ${t.sliceLabel} · 2`}</b>
-      <details open><summary>${svg("M9 5l7 7-7 7", 15)}theme<code>Object</code></summary>
+    return `<details open><summary>${svg("M9 5l7 7-7 7", 15)}${key}<code>Object</code></summary>
         ${rows.join("")}
-      </details>
-      ${storage ? "" : `<div class="restrictedSlice">account <span>${t.restrictedSlice}</span></div>`}</section>`;
+      </details>`;
+  }
+  function tree(storage) {
+    return `<section id="tree-${storage ? "storage" : "state"}" ${storage ? "" : "hidden"}>
+      <div class="treeHeader"><b>${storage ? "MMKV · preferences" : `Redux · ${t.sliceLabel} · 2`}</b>
+      ${storage ? `<button type="button" data-mask data-show="${t.showValues}" data-hide="${t.hideValues}" aria-pressed="false">${t.hideValues}</button>` : ""}</div>
+      ${branch(storage ? "persist:theme" : "theme", { name: "dark", contrast: 2 }, storage)}
+      ${branch(storage ? "persist:cart" : "cart", { count: storage ? 2 : 3 }, storage)}
+      </section>`;
   }
   return `<section class="callout" id="trees">
     <div><h2>${t.treeTitle}</h2><p>${t.treeIntro}</p><p>${inline(t.treeHint)}</p>
-      <div class="cta"><a class="btn" href="${doc("state")}#tree">State ${arrow}</a><a class="btn" href="${doc("storage")}#two">Storage ${arrow}</a></div>
+      <div class="cta"><a class="btn" href="${doc("state")}#tree">State ${arrow}</a><a class="btn" href="${doc("storage")}#persist">Storage ${arrow}</a></div>
     </div>
     <div class="panel trees" data-reveal="${t.reveal}" data-conceal="${t.conceal}">
       <div class="switch" role="group" aria-label="${t.treeTitle}">

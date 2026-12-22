@@ -820,23 +820,58 @@ pulse?.form(form) // React Hook Form`),
     1,
     t("Storage", "Storage", "Storage"),
     t(
-      "Inspect AsyncStorage, MMKV and secure storage in a live session. Storage expands JSON objects and arrays inside strings. Click the stars to reveal individual values.",
-      "В Storage можно посмотреть данные AsyncStorage, MMKV и защищённых хранилищ в текущей сессии. JSON-объекты и массивы внутри строк раскрываются в дерево. Нажмите на звёздочки, чтобы увидеть нужное значение.",
-      "Prüfe AsyncStorage, MMKV und geschützte Speicher in einer laufenden Sitzung. Storage klappt JSON-Objekte und Arrays in Zeichenketten auf. Klicke auf die Sternchen, um einzelne Werte einzublenden.",
+      "Connect MMKV, Redux Persist, AsyncStorage or your own adapter to inspect existing keys and values on a live device.",
+      "Подключите MMKV, Redux Persist, AsyncStorage или свой адаптер, чтобы увидеть уже сохранённые ключи и значения на подключённом устройстве.",
+      "Binde MMKV, Redux Persist, AsyncStorage oder einen eigenen Adapter ein und prüfe vorhandene Schlüssel und Werte auf dem verbundenen Gerät.",
     ),
     ["secure", "state", "privacy"],
+    section(
+      "persist",
+      t(
+        "Read an existing store",
+        "Как открыть хранилище",
+        "Vorhandenen Speicher öffnen",
+      ),
+      t(
+        "Use the desktop and SDK from the same source build. Import your existing `pulse` and register the instance that actually stores the data. A single shared MMKV can hold any number of Redux Persist keys. Each line below is an alternative.",
+        "Используйте десктопное приложение и SDK из одной сборки исходников. Импортируйте существующий `pulse` и передайте экземпляр, который сохраняет данные. Одно подключение общего MMKV охватывает все его записи Redux Persist. Выберите подходящую строку.",
+        "Verwende Desktop und SDK aus demselben Quellstand. Importiere die vorhandene `pulse`-Instanz und registriere den tatsächlich verwendeten Speicher. Ein gemeinsam genutztes MMKV deckt alle darin gespeicherten Redux-Persist-Schlüssel ab. Wähle die passende Zeile.",
+      ),
+      js(`pulse?.persist(mmkv)
+pulse?.persist(persistConfig)
+pulse?.persist(useCart.persist.getOptions())
+pulse?.persist(AsyncStorage, { name: 'Cache' })
+pulse?.persist(storage, { name: 'Preferences', keys: ['theme', 'lang'] })`),
+      t(
+        "For separate instances, call `pulse?.persist(store)` once per instance. Use `name` for a custom label. A Redux Persist config uses `key`, `storage` and `keyPrefix`, which defaults to `persist:`. For adapters without `getAllKeys`, pass known keys or a function. A custom reader can return a promise.",
+        "Подключите каждый отдельный экземпляр через `pulse?.persist(store)`. Для своего названия задайте `name`. Из конфигурации Redux Persist используются `key`, `storage` и `keyPrefix`, по умолчанию `persist:`. Если нет `getAllKeys`, передайте известные ключи или функцию. Чтение может быть асинхронным.",
+        "Rufe `pulse?.persist(store)` einmal pro Instanz auf. Mit `name` kannst du eine Bezeichnung wählen. Redux Persist liefert `key`, `storage` und `keyPrefix`, standardmäßig `persist:`. Ohne `getAllKeys` kannst du bekannte Schlüssel oder eine Funktion angeben. Der Leser darf ein Promise zurückgeben.",
+      ),
+      js(`const detach = pulse?.persist(cache, {
+  name: 'Cart',
+  keys: () => cache.listKeys(),
+  read: key => cache.read(key),
+})
+// When closing the store
+detach?.()`),
+      t(
+        "Open Storage and choose a store. Search all keys filters before reading up to 128 values per page. The lower search field filters the loaded page by key or visible value. Use Hide values to mask the screen. `persist` leaves methods untouched and does not create Timeline events.",
+        "Откройте Storage и выберите хранилище. Поле «Искать по всем ключам» отбирает записи до чтения значений. На странице до 128 записей. Нижнее поле ищет по ключам и видимым значениям текущей страницы. Кнопка «Скрыть значения» включает маску на экране. `persist` сохраняет методы без изменений и не создаёт событий в Timeline.",
+        "Öffne Storage und wähle den Speicher. „Alle Schlüssel durchsuchen“ filtert vor dem Lesen von bis zu 128 Werten je Seite. Das untere Suchfeld sucht nach Schlüsseln und sichtbaren Werten auf der aktuellen Seite. „Werte ausblenden“ maskiert die Anzeige. `persist` lässt Methoden unverändert und erzeugt keine Timeline-Ereignisse.",
+      ),
+    ),
     section(
       "observed",
       t("Read the tree", "Как читать дерево", "Den Baum lesen"),
       t(
-        "Select the connected device in the desktop app and open Storage. From a saved recording, choose Sessions → Follow live first. All branches start expanded in `light`, `inspect` and `profile`. Keys are visible. Click `********` next to a field to reveal its value. Click again to hide it.",
-        "Выберите подключённое устройство в десктопном приложении и откройте Storage. Из сохранённой записи сначала вернитесь через Sessions → Follow live. В `light`, `inspect` и `profile` все ветви сразу раскрыты. Имена ключей видны. Нажмите на `********` рядом с полем, чтобы увидеть его значение. Повторный клик скроет его.",
-        "Wähle in der Desktop-App das verbundene Gerät und öffne Storage. Kehre aus einer Aufnahme zuerst über Sessions → Follow live zurück. In `light`, `inspect` und `profile` sind alle Zweige aufgeklappt. Die Schlüssel sind sichtbar. Klicke neben einem Feld auf `********`, um den Wert einzublenden. Ein weiterer Klick verbirgt ihn.",
+        "Select the device, then open Storage. From a saved recording, choose Sessions → Follow live first. These steps work in `light`, `inspect` and `profile`. With `persist` values are visible immediately. For `observeStorage` or `storage` click `********` to reveal one value. Click again to hide it.",
+        "Выберите устройство и откройте Storage. Из сохранённой записи сначала вернитесь через Sessions → Follow live. Просмотр доступен в `light`, `inspect` и `profile`. У `persist` значения видны сразу. Для `observeStorage` или `storage` нажмите на `********`, чтобы увидеть значение. Повторный клик скроет его.",
+        "Wähle das Gerät und öffne Storage. Kehre aus einer Aufnahme zuerst über Sessions → Follow live zurück. Die Ansicht ist in `light`, `inspect` und `profile` verfügbar. Bei `persist` sind Werte sofort sichtbar. Klicke für `observeStorage` oder `storage` auf `********`, um einen Wert anzuzeigen. Klicke erneut, um ihn auszublenden.",
       ),
       t(
-        "Search matches keys and visible values. A value hides again when it changes, its branch collapses, you switch tabs or the window loses focus. Invalid JSON stays a string.",
-        "Поиск работает по ключам и видимым значениям. Значение снова скроется при изменении, сворачивании ветви, смене вкладки или потере фокуса окна. Если JSON не удалось разобрать, останется исходная строка.",
-        "Die Suche findet Schlüssel und sichtbare Werte. Ein Wert wird wieder verdeckt, wenn er sich ändert, du den Zweig einklappst, den Tab wechselst oder das Fenster den Fokus verliert. Ungültiges JSON bleibt eine Zeichenkette.",
+        "An individually revealed value hides again when it changes, its branch collapses, you switch tabs or the window loses focus. Invalid JSON stays a string.",
+        "Отдельно раскрытое значение скроется при изменении, сворачивании ветви, смене вкладки или потере фокуса окна. Если JSON не удалось разобрать, останется исходная строка.",
+        "Ein einzeln aufgedeckter Wert wird wieder verdeckt, wenn er sich ändert, du den Zweig einklappst, den Tab wechselst oder das Fenster den Fokus verliert. Ungültiges JSON bleibt eine Zeichenkette.",
       ),
       t(
         "Use test data in `__DEV__` over local HTTP. The desktop receives the original values in memory. Stars only hide them on screen. Live snapshots stay out of recordings and exports.",

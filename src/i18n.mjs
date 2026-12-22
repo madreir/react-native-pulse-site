@@ -116,10 +116,12 @@ export const labels = {
   ),
   treeTitle: tr("State and Storage", "State и Storage", "State und Storage"),
   treeIntro: tr(
-    "Browse Redux slices in State. In the source build, the app can share slice names while keeping their values private. Storage expands JSON and masks values.",
-    "В State видны слайсы Redux. В сборке из исходников приложение может показать их имена и скрыть значения. Storage раскрывает JSON и маскирует значения.",
-    "In State siehst du Redux-Slices. Im Quellstand kann die App die Namen freigeben und die Werte ausblenden. Storage klappt JSON auf und maskiert Werte.",
+    "Compare live Redux values with saved data. In the source build, connect MMKV or a Redux Persist config with one call and choose a store in Pulse.",
+    "Сравните данные Redux с тем, что сохранилось на устройстве. В сборке из исходников подключите MMKV или конфигурацию Redux Persist одной строкой и выберите хранилище в Pulse.",
+    "Vergleiche aktuelle Redux-Werte mit gespeicherten Daten. Im Quellstand bindest du MMKV oder eine Redux-Persist-Konfiguration mit einem Aufruf ein und wählst den Speicher in Pulse.",
   ),
+  showValues: tr("Show values", "Показать значения", "Werte anzeigen"),
+  hideValues: tr("Hide values", "Скрыть значения", "Werte ausblenden"),
   sliceLabel: tr("Slices", "Слайсы", "Slices"),
   restrictedSlice: tr(
     "Values hidden by the app",
@@ -127,9 +129,9 @@ export const labels = {
     "Werte durch die App ausgeblendet",
   ),
   treeHint: tr(
-    "In Storage, click the stars next to `name`. Click the value to hide it again.",
-    "В Storage нажмите на звёздочки рядом с `name`. Чтобы скрыть значение, нажмите на него ещё раз.",
-    "Klicke in Storage auf die Sternchen neben `name`. Klicke erneut auf den Wert, um ihn auszublenden.",
+    "Switch between Storage and State. The saved cart contains two items. The current cart has three.",
+    "Переключитесь между Storage и State. В сохранённой корзине два товара, в текущей уже три.",
+    "Wechsle zwischen Storage und State. Im gespeicherten Warenkorb liegen zwei Artikel, im aktuellen drei.",
   ),
   sample: tr("Test data", "Тестовые данные", "Testdaten"),
   reveal: tr("Show value", "Показать значение", "Wert anzeigen"),
@@ -226,9 +228,9 @@ export const questions = [
       "Kann ich State und Storage im Modus light prüfen?",
     ),
     answer: tr(
-      "Yes. Update the desktop app and agent together. Connect a `__DEV__` build over local HTTP and select the live device. All branches start expanded in every recording mode. Use test data only. The desktop receives the original values even when Storage hides them on screen.",
-      "Да. Обновите десктопное приложение и агент, подключите сборку `__DEV__` по локальному HTTP и выберите активное устройство. Во всех режимах записи дерево раскрыто целиком. Используйте только тестовые данные. Компьютер получает исходные значения, даже когда Storage скрывает их на экране.",
-      "Ja. Aktualisiere Desktop-App und Agent gemeinsam. Verbinde einen `__DEV__`-Build über lokales HTTP und wähle das aktive Gerät. In allen Aufnahmemodi sind alle Zweige aufgeklappt. Nutze nur Testdaten. Die Desktop-App erhält die Originalwerte, auch wenn Storage sie auf dem Bildschirm verbirgt.",
+      "Yes. Update the desktop app and agent together. Connect a `__DEV__` build over local HTTP and select the live device. You can open the same trees in every mode. Use test data only. The desktop receives the original values even when Storage hides them on screen.",
+      "Да. Обновите десктопное приложение и агент, подключите сборку `__DEV__` по локальному HTTP и выберите активное устройство. Содержимое деревьев доступно во всех режимах. Используйте только тестовые данные. Компьютер получает исходные значения, даже когда Storage скрывает их на экране.",
+      "Ja. Aktualisiere Desktop-App und Agent gemeinsam. Verbinde einen `__DEV__`-Build über lokales HTTP und wähle das aktive Gerät. Die Inhalte sind in jedem Modus verfügbar. Nutze nur Testdaten. Die Desktop-App erhält die Originalwerte, auch wenn Storage sie auf dem Bildschirm verbirgt.",
     ),
   },
   {
@@ -347,9 +349,9 @@ export const features = [
     "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
     tr("Storage", "Storage", "Storage"),
     tr(
-      "Explore nested JSON in AsyncStorage and MMKV. Reveal individual values.",
-      "Откройте вложенный JSON в AsyncStorage и MMKV. Покажите отдельные значения.",
-      "Verschachteltes JSON in AsyncStorage und MMKV prüfen und einzelne Werte einblenden.",
+      "Connect MMKV or Redux Persist. Search saved keys and expand JSON.",
+      "Подключите MMKV или Redux Persist. Найдите ключ и раскройте вложенный JSON.",
+      "MMKV oder Redux Persist einbinden, gespeicherte Schlüssel suchen und JSON aufklappen.",
     ),
   ],
   [

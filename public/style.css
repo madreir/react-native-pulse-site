@@ -515,18 +515,21 @@ footer a:not(.brand) {
   padding-inline: 8px;
   border-radius: 6px;
 }
-.trees .restrictedSlice {
+.treeHeader {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 4px 12px;
-  padding: 8px 8px 8px 21px;
 }
-.trees .restrictedSlice span {
-  margin-left: auto;
-  color: #bdbdbd;
+.treeHeader button {
   font:
     13px/1.6 system-ui,
     sans-serif;
+  color: #ffa46e;
+}
+.treeHeader button:hover {
+  text-decoration: underline;
 }
 .trees summary {
   gap: 6px;
