@@ -184,6 +184,25 @@ for (const ctx of [main, separate]) {
       ],
       [
         "",
+        "device",
+        [
+          "Android SDK Platform-Tools",
+          "adb reverse --list",
+          "adb reverse --no-rebind tcp:7391 tcp:7391",
+          {
+            en: "Check Android devices",
+            ru: "Проверить Android",
+            de: "Android-Geräte prüfen",
+          }[lang],
+          {
+            en: "Forward port",
+            ru: "Пробросить порт",
+            de: "Port weiterleiten",
+          }[lang],
+        ],
+      ],
+      [
+        "",
         "start",
         [
           "__DEV__",
@@ -381,6 +400,8 @@ for (const ctx of [main, separate]) {
         assert.ok(page.includes(labels.preview[lang]));
         assert.ok(page.includes(`href="${ctx.doc(lang, "")}#project"`));
         assert.ok(page.includes(labels.projectLink[lang]));
+        assert.ok(page.includes(escape(labels.recordingIntro[lang])));
+        assert.match(labels.recordingIntro[lang], /Android.*ADB/);
         assert.ok(guide.includes(labels.projectLink[lang]));
         assert.ok(page.includes(labels.manualCode[lang] + " · index.js"));
         assert.equal(page.split(escape(previewStart)).length, 2);

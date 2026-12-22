@@ -105,15 +105,25 @@ export const guides = [
         "3. Gerät verbinden",
       ),
       t(
-        "The iOS Simulator can use the default address. For Android, run the following command with ADB connected. A physical iPhone needs a separate tunnel to the computer’s loopback interface.",
-        "Для iOS Simulator оставьте адрес по умолчанию. На Android с подключённым ADB выполните команду ниже. Для физического iPhone нужен отдельный туннель к локальному адресу компьютера.",
-        "Der iOS-Simulator verwendet die Standardadresse. Führe für Android mit verbundenem ADB den folgenden Befehl aus. Ein echtes iPhone braucht einen eigenen Tunnel zur Loopback-Adresse des Rechners.",
+        "The iOS Simulator connects directly. A physical iPhone needs a tunnel to the computer’s loopback interface. For Android, install Android SDK Platform-Tools. Start an emulator or enable USB debugging on your phone.",
+        "Симулятор iOS подключается напрямую. Для физического iPhone нужен туннель к локальному адресу компьютера. Для Android установите Android SDK Platform-Tools. Запустите эмулятор или разрешите отладку по USB на телефоне.",
+        "Der iOS-Simulator verbindet sich direkt. Ein echtes iPhone braucht einen Tunnel zur Loopback-Adresse des Rechners. Installiere für Android die Android SDK Platform-Tools. Starte einen Emulator oder aktiviere USB-Debugging auf dem Telefon.",
       ),
-      shell("adb reverse tcp:7391 tcp:7391"),
       t(
-        "If two simulators have the same name, give each a different `device` label or a stable `deviceId` in `start`. Use a random alias saved locally on each device. Avoid hardware identifiers. For multiple Android devices, use `adb devices` and run `adb -s emulator-5554 reverse tcp:7391 tcp:7391` with each ID.",
-        "Если имена симуляторов совпадают, укажите в `start` разные метки `device` или постоянный `deviceId` для каждого. Подойдёт случайная строка, сохранённая локально на устройстве. Не используйте аппаратные идентификаторы. Для нескольких Android-устройств возьмите ID из `adb devices` и выполните `adb -s emulator-5554 reverse tcp:7391 tcp:7391` для каждого ID.",
-        "Bei gleichnamigen Simulatoren vergib in `start` jeweils einen eigenen Namen mit `device` oder eine stabile `deviceId`. Speichere dafür einen zufälligen Alias lokal auf jedem Gerät. Vermeide Hardware-IDs. Bei mehreren Android-Geräten nutze `adb devices` und führe `adb -s emulator-5554 reverse tcp:7391 tcp:7391` mit jeder ID aus.",
+        "In the desktop app built from source, choose Connect app → Check Android devices. Find the model and transport number, then click Forward port. Pulse checks the result and leaves existing routes in place. If the device is offline, reconnect it and refresh. Once the port is ready, start the development build. Wait for Connected to confirm that the agent is online.",
+        "В сборке из исходников откройте «Подключить → Проверить Android». Найдите устройство по модели и номеру транспорта, нажмите «Пробросить порт». Pulse проверит результат и сохранит существующие маршруты. Если устройство недоступно, подключите его ещё раз и обновите список. Когда порт готов, запустите отладочную сборку. Дождитесь статуса «Подключено», который подтверждает связь с агентом.",
+        "Wähle in der selbst gebauten Desktop-App „App verbinden → Android-Geräte prüfen“. Suche das Gerät anhand von Modell und Transportnummer und klicke auf „Port weiterleiten“. Pulse prüft das Ergebnis und behält bestehende Weiterleitungen bei. Verbinde ein Gerät im Offline-Modus erneut und aktualisiere die Liste. Sobald der Port bereit ist, starte den Entwicklungsbuild. Warte auf „Verbunden“, um die Verbindung mit dem Agenten zu bestätigen.",
+      ),
+      t(
+        "For manual setup, check `adb reverse --list`. If the port is free, run this command. Replace both numbers if Pulse shows a different port.",
+        "Для ручной настройки проверьте `adb reverse --list`. Если порт свободен, выполните команду. Замените оба числа, если в Pulse указан другой порт.",
+        "Prüfe für die manuelle Einrichtung `adb reverse --list`. Führe diesen Befehl aus, wenn der Port frei ist. Ersetze beide Zahlen, falls Pulse einen anderen Port anzeigt.",
+      ),
+      shell("adb reverse --no-rebind tcp:7391 tcp:7391"),
+      t(
+        "If two simulators have the same name, give each a different `device` label or a stable `deviceId` in `start`. Use a random alias saved locally on each device. Avoid hardware identifiers. For multiple Android devices, use `adb devices` and run `adb -s emulator-5554 reverse --no-rebind tcp:7391 tcp:7391` with each ID.",
+        "Если имена симуляторов совпадают, укажите в `start` разные метки `device` или постоянный `deviceId` для каждого. Подойдёт случайная строка, сохранённая локально на устройстве. Не используйте аппаратные идентификаторы. Для нескольких Android-устройств возьмите ID из `adb devices` и выполните `adb -s emulator-5554 reverse --no-rebind tcp:7391 tcp:7391` для каждого ID.",
+        "Bei gleichnamigen Simulatoren vergib in `start` jeweils einen eigenen Namen mit `device` oder eine stabile `deviceId`. Speichere dafür einen zufälligen Alias lokal auf jedem Gerät. Vermeide Hardware-IDs. Bei mehreren Android-Geräten nutze `adb devices` und führe `adb -s emulator-5554 reverse --no-rebind tcp:7391 tcp:7391` mit jeder ID aus.",
       ),
     ),
     section(
