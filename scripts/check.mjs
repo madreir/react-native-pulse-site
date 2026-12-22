@@ -96,6 +96,7 @@ for (const ctx of [main, separate]) {
     assert.ok(guide.includes("No app connected"));
     assert.ok(guide.includes("Follow live"));
     assert.ok(guide.includes("Top endpoints"));
+    assert.ok(guide.includes("Related request"));
     assert.ok(guide.includes("pulse-rn check runs.json ci/budgets.json"));
     assert.ok(guides.some((guide) => guide.slug === "overview"));
     assert.ok(

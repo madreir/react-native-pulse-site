@@ -41,9 +41,9 @@ export const guides = [
         "Bis die ersten Ereignisse eintreffen, zeigt Pulse RN `No app connected` an. Klicke darunter auf Connect app. Nach 15 Sekunden ohne Ereignisse erscheint dieser Hinweis erneut. Wähle eine Aufnahme in Sessions, um eine gespeicherte Aufnahme anzusehen. Mit Follow live aktivierst du wieder die automatische Auswahl.",
       ),
       t(
-        "Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
-        "В Inspector → Settings или по кнопке с ползунками рядом с логотипом можно скрыть экраны и отдельно вкладки Keychain и Keystore. Оставьте видимым хотя бы один экран. Настройки сохраняются локально, запись продолжается. Show all возвращает все экраны.",
-        "Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
+        "The installed version appears below the Pulse RN logo. Use Inspector → Settings or the sliders next to the logo to hide screens or individual Keychain and Keystore tabs. Keep at least one screen visible. Pulse RN saves these preferences locally and continues recording. Show all restores the default layout.",
+        "Версия запущенного приложения указана под логотипом Pulse RN. В Inspector → Settings или по кнопке с ползунками рядом с логотипом можно скрыть экраны и отдельно вкладки Keychain и Keystore. Оставьте видимым хотя бы один экран. Настройки сохраняются локально, запись продолжается. Show all возвращает все экраны.",
+        "Unter dem Pulse RN-Logo steht die Version der laufenden App. Über Inspector → Settings oder die Schieberegler neben dem Logo kannst du Ansichten und die Tabs Keychain und Keystore einzeln ausblenden. Eine Ansicht bleibt immer sichtbar. Pulse RN speichert die Auswahl lokal und zeichnet weiter auf. Show all blendet alles wieder ein.",
       ),
       t(
         "Upgrading from 0.3 or earlier? Install the new version once. From 0.4, Pulse RN checks GitHub Releases at startup and once a day while open. It verifies the Sigstore signature on the release manifest and the downloaded archive’s checksum. Choose `Install and restart` between recordings or `Later` to keep working.",
@@ -414,6 +414,11 @@ export const guides = [
         "Durchsuche bis zu 5.000 Anfragen pro Sitzung einschließlich erfasster Inhalte. Rust liefert beim Scrollen kurze Vorschauen. Öffne eine Zeile für Header und Inhalte. Top endpoints gruppiert nach Methode und URL. Der HAR-Export enthält alle gespeicherten Anfragen, auch die ausgefilterten.",
       ),
       t(
+        "In light mode, pass `bodies: true` and repeat the request with test data. Older recordings only contain the fields that reached Pulse RN. A GET request can have no body. A 204 response has no content. Status 0 means no HTTP response was available.",
+        "В режиме light включите `bodies: true` и повторите запрос на тестовых данных. В старых записях есть только те поля, которые получил Pulse RN. У GET-запроса может не быть тела, у ответа 204 его нет. Статус 0 означает, что HTTP-ответ не получен.",
+        "Aktiviere im Light-Modus `bodies: true` und wiederhole die Anfrage mit Testdaten. Ältere Aufzeichnungen enthalten nur die übermittelten Felder. GET-Anfragen können ohne Inhalt auskommen. Eine 204-Antwort hat keinen Inhalt. Status 0 bedeutet, dass keine HTTP-Antwort vorlag.",
+      ),
+      t(
         "Native-only traffic, binary and large payloads may be missing. Enable `sockets: true` before opening a WebSocket to see sent and received messages.",
         "Трафик из нативного кода, бинарные и большие тела могут отсутствовать. Для отправленных и полученных сообщений включите `sockets: true` до открытия WebSocket.",
         "Rein nativer Verkehr, Binärdaten und große Inhalte können fehlen. Aktiviere `sockets: true` vor dem Öffnen eines WebSockets, um gesendete und empfangene Nachrichten zu sehen.",
@@ -435,6 +440,11 @@ export const guides = [
         "Errors groups console.error, available global exceptions, rejected promises and failed requests. Capture handled exceptions from a catch block or an Error Boundary. A process crash can interrupt delivery.",
         "Errors группирует console.error, доступные глобальные исключения, отклонённые Promise и ошибки запросов. Из catch или Error Boundary передайте перехваченную ошибку вручную. При аварийном выходе отправка может прерваться.",
         "Errors gruppiert console.error, verfügbare globale Ausnahmen, abgelehnte Promises und fehlgeschlagene Anfragen. Erfasse behandelte Fehler in catch oder einer Error Boundary. Ein Absturz kann die Übertragung unterbrechen.",
+      ),
+      t(
+        "Select a row in Errors to read the message and available stack trace. For a failed HTTP request, Related request shows the recorded response headers and body alongside the request. This requires the matching network event to still be in the session.",
+        "Выберите строку в Errors, чтобы прочитать сообщение и доступный стек вызовов. У ошибок HTTP раздел Related request показывает записанные заголовки и тело ответа вместе с запросом, если он ещё хранится в сессии.",
+        "Öffne in Errors einen Eintrag, um die Meldung und den verfügbaren Stacktrace zu lesen. Bei HTTP-Fehlern zeigt Related request die Anfrage sowie die erfassten Header und den Inhalt der Antwort, solange die Anfrage in der Sitzung gespeichert ist.",
       ),
       js("pulse?.captureError(error, 'Checkout')"),
     ),
