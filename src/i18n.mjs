@@ -200,6 +200,19 @@ export const questions = [
     ),
   },
   {
+    slug: "recording",
+    question: tr(
+      "Can I reuse my recording filters on another device?",
+      "Как повторить замер с теми же фильтрами на другом устройстве?",
+      "Kann ich meine Aufnahmefilter auf einem anderen Gerät verwenden?",
+    ),
+    answer: tr(
+      "In the source build, connect both devices to the same project. Open Recording for the second device, select Copy from another device and review the draft. Click Apply to start using it. For devices that are never online together, export and import the settings as JSON.",
+      "В сборке из исходников подключите оба устройства к одному проекту. Откройте «Запись» для второго устройства, нажмите «Скопировать с другого устройства», выберите источник и проверьте черновик. Нажмите «Применить». Если устройства подключаются по очереди, перенесите настройки через JSON.",
+      "Verbinde im Quellstand beide Geräte mit demselben Projekt. Öffne „Aufnahme“ für das zweite Gerät, wähle „Von einem anderen Gerät kopieren“ und prüfe den Entwurf. Klicke dann auf Anwenden. Wenn die Geräte nie gleichzeitig online sind, übertrage die Einstellungen per JSON.",
+    ),
+  },
+  {
     slug: "state",
     question: tr(
       "Can I inspect State and Storage in light mode?",

@@ -255,9 +255,9 @@ export const pulse: Agent | undefined = __DEV__
         "Merken oder zurücksetzen",
       ),
       t(
-        "Remember stores the profile on this computer for the app and device when you click Apply. The agent can read an existing RNDeviceInfo bundle ID. Otherwise set a non-secret `appId` or keep the settings for this session. Use a distinct local `deviceId` for each simulator that shares a name.",
-        "Включите «Запомнить» и нажмите «Применить». Pulse сохранит профиль на компьютере для этого приложения и устройства. Агент берёт идентификатор приложения из подключённого RNDeviceInfo. Иначе укажите несекретный `appId` или ограничьтесь одной сессией. Для одноимённых симуляторов используйте разные локальные `deviceId`.",
-        "Aktiviere Speichern und klicke auf Anwenden. Pulse merkt sich das Profil auf dem Rechner für App und Gerät. Der Agent liest die Bundle-ID aus einem vorhandenen RNDeviceInfo-Modul. Gib andernfalls eine nicht vertrauliche `appId` an oder behalte die Auswahl für diese Sitzung. Verwende bei gleichnamigen Simulatoren eigene lokale `deviceId`-Werte.",
+        "Remember stores the profile on this computer for the app and device when you click Apply. The installer assigns a project ID. For manual setups, the agent can read an existing RNDeviceInfo bundle ID. Otherwise set a non-secret `appId` or keep the settings for this session. Use a distinct local `deviceId` for each simulator that shares a name.",
+        "Включите «Запомнить» и нажмите «Применить». Pulse сохранит профиль на компьютере для этого приложения и устройства. Мастер создаёт ID проекта. При ручном подключении агент берёт ID приложения из подключённого RNDeviceInfo. Иначе укажите несекретный `appId` или ограничьтесь одной сессией. Для одноимённых симуляторов используйте разные локальные `deviceId`.",
+        "Aktiviere Speichern und klicke auf Anwenden. Pulse merkt sich das Profil auf dem Rechner für App und Gerät. Der Assistent vergibt eine Projekt-ID. Bei manueller Einrichtung liest der Agent die Bundle-ID aus einem vorhandenen RNDeviceInfo-Modul. Gib andernfalls eine nicht vertrauliche `appId` an oder behalte die Auswahl für diese Sitzung. Verwende bei gleichnamigen Simulatoren eigene lokale `deviceId`-Werte.",
       ),
       t(
         "Apps with different bundle IDs or `appId` values appear separately on the same device. Reloading one app keeps the other connected. If Pulse cannot identify an app, choose a unique `deviceId` or device name for each project.",
@@ -273,6 +273,11 @@ export const pulse: Agent | undefined = __DEV__
         "In a live session, choose Use app defaults to remove the saved choice. After a reload, app defaults apply until the first contact with Pulse. After seven seconds without a response, the next heartbeat check restores those defaults until Pulse reconnects.",
         "«Сбросить до настроек приложения» удаляет сохранённый выбор. После перезагрузки до первой связи с Pulse действуют настройки приложения. Через семь секунд без ответа следующая проверка связи вернёт их до восстановления подключения.",
         "„App-Vorgaben wiederherstellen“ löscht die gespeicherte Auswahl. Nach einem Neustart gelten bis zum ersten Kontakt die App-Vorgaben. Bleibt die Antwort sieben Sekunden aus, stellt die nächste Verbindungsprüfung diese Vorgaben bis zur Wiederverbindung wieder her.",
+      ),
+      t(
+        "To repeat a test on two devices, connect both with the same app ID. On the receiving device, open Recording → Copy from another device and choose the source. Wait for any pending changes on the source to finish. Review the mode, confirmed switches and desktop filters in the draft and click Apply. The receiving app keeps its own access rules and Remember setting. The source keeps recording unchanged.",
+        "Для повторного замера подключите оба устройства с одним ID приложения. На принимающем устройстве откройте «Запись → Скопировать с другого устройства» и выберите источник. Дождитесь подтверждения изменений на источнике. Проверьте в черновике режим, переключатели и фильтры Pulse и нажмите «Применить». Сохранятся ограничения принимающего приложения и выбор «Запомнить». Запись на первом устройстве продолжится без изменений.",
+        "Verbinde für einen zweiten Test beide Geräte mit derselben App-ID. Öffne beim Zielgerät „Aufnahme → Von einem anderen Gerät kopieren“ und wähle die Quelle. Warte, bis das Quellgerät alle Änderungen bestätigt hat. Prüfe Modus, Schalter und Pulse-Filter im Entwurf und klicke auf Anwenden. Die Zugriffsregeln der Ziel-App und die Speicherwahl bleiben erhalten. Die Aufnahme auf dem Quellgerät läuft unverändert weiter.",
       ),
       t(
         "Export JSON saves the draft as `pulse-recording/v1`. Import JSON lets you review it on another device before applying. It contains switches and filter text, which may include private URLs. Event data, identifiers, permissions and the Remember choice stay local.",

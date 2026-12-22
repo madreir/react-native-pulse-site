@@ -151,6 +151,11 @@ for (const ctx of [main, separate]) {
       assert.ok(llms.includes(`](${link})`));
     for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
     const guide = read(target, root + "llms-full.txt");
+    const copyProfile = {
+      en: "Copy from another device",
+      ru: "Скопировать с другого устройства",
+      de: "Von einem anderen Gerät kopieren",
+    }[lang];
     const install = `npm install -D @madreir/react-native-pulse@${version}`;
     assert.doesNotMatch(guide, /frame-ms\.wat|WebAssembly|\bWASM\b/i);
     assert.doesNotMatch(
@@ -254,6 +259,7 @@ for (const ctx of [main, separate]) {
           "appId",
           "deviceId",
           "pulse-recording/v1",
+          copyProfile,
           {
             en: "Saved recording profiles",
             ru: "Сохранённые профили записи",
@@ -462,6 +468,7 @@ for (const ctx of [main, separate]) {
         assert.ok(page.includes(`href="${ctx.doc(lang, "state")}#tree"`));
         assert.ok(page.includes(`href="${ctx.doc(lang, "storage")}#two"`));
         const plain = page.replaceAll(/<\/?code>/g, "");
+        assert.ok(page.includes(copyProfile));
         for (const { question, answer } of questions) {
           for (const text of [question[lang], answer[lang]]) {
             assert.ok(plain.includes(escape(text.replaceAll("`", ""))));
