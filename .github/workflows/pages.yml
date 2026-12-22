@@ -21,9 +21,9 @@ jobs:
           node-version: 22
       - name: Build and verify all language routes
         env:
-          SITE_URL: https://denbka.github.io
+          SITE_URL: https://madreir.github.io
           SITE_PATH: /react-native-pulse-site
-          RELEASE_REPO: denbka/react-native-pulse
+          RELEASE_REPO: madreir/react-native-pulse
         run: npm test
       - name: Verify the latest release before deployment
         run: node scripts/verify-release.mjs

@@ -32,7 +32,7 @@ if (docs === site) throw Error("For a single host omit DOCS_URL.");
 export const localFile = resolve(
   process.env.LOCAL_ZIP || "../ReactNativePerformanceInspector/dist/" + asset,
 );
-const repo = process.env.RELEASE_REPO || "denbka/react-native-pulse";
+const repo = process.env.RELEASE_REPO || "madreir/react-native-pulse";
 export const platforms = [
   ["macOS", "Apple silicon", "DMG", "Pulse-RN-macOS-arm64.dmg"],
   ["macOS", "Intel", "DMG", "Pulse-RN-macOS-x64.dmg"],

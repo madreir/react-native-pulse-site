@@ -52,7 +52,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       .evaluateAll((all) => all.map((a) => a.href))) {
       a.match(
         url,
-        /^https:\/\/github\.com\/denbka\/react-native-pulse\/releases\/latest\/download\/Pulse-RN-/,
+        /^https:\/\/github\.com\/madreir\/react-native-pulse\/releases\/latest\/download\/Pulse-RN-/,
       );
     }
     if (await p.locator(".local-zip").count()) {

@@ -4,7 +4,7 @@
 
 ## GitHub Pages
 
-[Сайт](https://denbka.github.io/react-native-pulse-site/) · [Русская версия](https://denbka.github.io/react-native-pulse-site/ru/) · [Подключение](https://denbka.github.io/react-native-pulse-site/ru/docs/)
+[Сайт](https://madreir.github.io/react-native-pulse-site/) · [Русская версия](https://madreir.github.io/react-native-pulse-site/ru/) · [Подключение](https://madreir.github.io/react-native-pulse-site/ru/docs/)
 
 В настройках Pages в качестве Source выбран GitHub Actions. [Публикация](.github/workflows/pages.yml) запускается при каждом пуше в main. В Pages отправляется только `dist`. Перед публикацией проверяются маршруты всех языков и наличие четырёх файлов в одном стабильном релизе приложения. Проверку скачивания можно повторить через `node scripts/verify-release.mjs`.
 
@@ -34,7 +34,7 @@ npm run preview
 
 ## Загрузка приложения
 
-Кнопки на лендинге и в быстром старте ведут к [последнему стабильному релизу Pulse RN](https://github.com/denbka/react-native-pulse/releases/latest) через [постоянные адреса GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases). Новые сборки появляются по тем же ссылкам без пересборки сайта. Клиенту не нужен токен или запрос к API GitHub.
+Кнопки на лендинге и в быстром старте ведут к [последнему стабильному релизу Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest) через [постоянные адреса GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases). Новые сборки появляются по тем же ссылкам без пересборки сайта. Клиенту не нужен токен или запрос к API GitHub.
 
 | Платформа | Файл |
 | --- | --- |
@@ -43,7 +43,7 @@ npm run preview
 | Windows x64 | `Pulse-RN-Windows-x64.zip` |
 | Linux x64 | `Pulse-RN-Linux-x64.tar.gz` |
 
-[Сборка приложения](https://github.com/denbka/react-native-pulse/blob/main/.github/workflows/release.yml) проверяет все четыре платформы перед публикацией. Имена в [src/config.mjs](src/config.mjs) должны совпадать с именами файлов релиза. Для другого репозитория приложения задайте `RELEASE_REPO=owner/repo` при сборке.
+[Сборка приложения](https://github.com/madreir/react-native-pulse/blob/main/.github/workflows/release.yml) проверяет все четыре платформы перед публикацией. Имена в [src/config.mjs](src/config.mjs) должны совпадать с именами файлов релиза. Для другого репозитория приложения задайте `RELEASE_REPO=owner/repo` при сборке.
 
 При локальной проверке можно явно подключить дополнительный файл через `LOCAL_ZIP=/absolute/path/to/file.zip`. ZIP не входит в историю Git. В публичной сборке используйте только ссылки на релиз.
 

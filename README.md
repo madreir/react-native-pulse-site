@@ -1,12 +1,12 @@
 # Pulse RN website & docs
 
-[Pulse RN](https://github.com/denbka/react-native-pulse) is a React Native debugger powered by Rust. Follow one session from startup to a slow screen, inspect network traffic and trace component updates.
+[Pulse RN](https://github.com/madreir/react-native-pulse) is a React Native debugger powered by Rust. Follow one session from startup to a slow screen, inspect network traffic and trace component updates.
 
-The [interactive example](https://denbka.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording.
+The [interactive example](https://madreir.github.io/react-native-pulse-site/) shows memory, FPS and screen timings for a sample recording.
 
-[**Connect your app**](https://denbka.github.io/react-native-pulse-site/docs/) · [Session overview](https://denbka.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/denbka/react-native-pulse/releases/latest)
+[**Connect your app**](https://madreir.github.io/react-native-pulse-site/docs/) · [Session overview](https://madreir.github.io/react-native-pulse-site/docs/overview/) · [Download Pulse RN](https://github.com/madreir/react-native-pulse/releases/latest)
 
-The site and guides are available in [English](https://denbka.github.io/react-native-pulse-site/), [Russian](https://denbka.github.io/react-native-pulse-site/ru/), and [German](https://denbka.github.io/react-native-pulse-site/de/).
+The site and guides are available in [English](https://madreir.github.io/react-native-pulse-site/), [Russian](https://madreir.github.io/react-native-pulse-site/ru/), and [German](https://madreir.github.io/react-native-pulse-site/de/).
 
 ## Run the site locally
 
