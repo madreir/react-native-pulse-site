@@ -252,9 +252,9 @@ export const pulse: Agent | undefined = __DEV__
         "Trenne die Einträge im Aufnahmefilter mit Kommas. `App, *Screen, Cart*` wählt Komponenten nach Name, Endung oder Anfang aus. `*List*` sucht einen Namensteil. Gib `/health, /ping` als ausgeschlossene URL-Teile ein. Groß- und Kleinschreibung spielen bei URLs keine Rolle.",
       ),
       t(
-        "Live state paths select leaves, for example `Redux.ui.theme, Cart.items.#.name`. Use `*` for one segment and `#` for a numeric index. A path filter also turns off state values in Timeline. Empty desktop fields keep the app’s limits.",
-        "Пути состояния указывают на конечные значения, например `Redux.ui.theme, Cart.items.#.name`. `*` совпадает с одним сегментом, `#` с числовым индексом. Фильтр путей отключает запись значений состояния в Timeline. Пустые поля сохраняют ограничения приложения.",
-        "Pfade zu Live-Werten wählen Blätter aus, etwa `Redux.ui.theme, Cart.items.#.name`. `*` steht für ein Segment und `#` für einen numerischen Index. Ein Pfadfilter deaktiviert auch Zustandswerte in der Timeline. Leere Felder behalten die Grenzen der App bei.",
+        "Use `Redux.cart.**` to see an entire branch. To select individual fields, enter `Redux.ui.theme, Cart.items.#.name`. Use `*` for one segment and `#` for a numeric index. A path filter also turns off state values in Timeline. Empty desktop fields keep the app’s limits.",
+        "Для просмотра целой ветки введите `Redux.cart.**`. Чтобы выбрать конкретные поля, укажите `Redux.ui.theme, Cart.items.#.name`. `*` совпадает с одним сегментом, `#` с числовым индексом. Фильтр путей отключает запись значений состояния в Timeline. Пустые поля сохраняют ограничения приложения.",
+        "Mit `Redux.cart.**` lässt sich ein ganzer Zweig anzeigen. Für einzelne Felder nutze `Redux.ui.theme, Cart.items.#.name`. `*` steht für ein Segment und `#` für einen numerischen Index. Ein Pfadfilter deaktiviert auch Zustandswerte in der Timeline. Leere Felder behalten die Grenzen der App bei.",
       ),
     ),
     section(
@@ -744,9 +744,9 @@ const unsubscribe = pulse?.inspectState('Preferences', () => preferences)`),
         "Wenn ein Aufnahmefilter aktiv ist, klicke auf „Pfade bearbeiten“. Leere die Pfade im aktuellen Zustand und übernimm die Änderung. „Werte durch die App ausgeblendet“ bedeutet, dass die App nur den Namen teilt. Pulse hat keinen Zugriff auf die Inhalte.",
       ),
       t(
-        "An unrestricted Redux store needs no extra setting. If the app already uses `statePaths` and its root keys are safe to share, add `reduxSliceNames: true` to the existing start call. This example shares the theme name and lists other root keys without their values. Empty app paths still block the store.",
-        "Для Redux без ограничений дополнительные параметры не нужны. Если приложение уже использует `statePaths` и имена корневых ключей можно показать, добавьте `reduxSliceNames: true` в существующий вызов start. В примере видны название темы и имена остальных слайсов без значений. Пустой список путей в приложении по-прежнему закрывает доступ ко всему стору.",
-        "Für Redux ohne Einschränkungen ist keine Option nötig. Wenn die App `statePaths` verwendet und die Namen der obersten Ebene freigeben darf, ergänze im bestehenden Startaufruf `reduxSliceNames: true`. Das Beispiel zeigt den Namen des Farbschemas und die übrigen Slices ohne Werte. Eine leere Pfadliste in der App sperrt weiterhin den gesamten Store.",
+        "By default you can expand every slice to see its values. To manage visibility in Pulse, remove `statePaths` and `allowStatePath` from the development app. Use `Redux.cart.**` in Recording to focus on one slice. If the app already uses `statePaths` and its root keys are safe to share, add `reduxSliceNames: true` to the existing start call. This example shares the theme name and lists other root keys without their values. Empty app paths still block the store.",
+        "По умолчанию можно раскрыть каждый слайс и увидеть все его поля. Для управления видимостью из Pulse уберите `statePaths` и `allowStatePath` из дев-сборки. В поле путей в настройках записи укажите `Redux.cart.**` для просмотра одного слайса. Если приложение уже использует `statePaths` и имена корневых ключей можно показать, добавьте `reduxSliceNames: true` в существующий вызов start. В примере видны название темы и имена остальных слайсов без значений. Пустой список путей в приложении по-прежнему закрывает доступ ко всему стору.",
+        "Standardmäßig lässt sich jeder Slice mit seinen Werten öffnen. Um die Sichtbarkeit in Pulse zu steuern, entferne `statePaths` und `allowStatePath` aus der Entwicklungs-App. Gib unter Aufnahme `Redux.cart.**` für einen einzelnen Slice ein. Wenn die App `statePaths` verwendet und die Namen der obersten Ebene freigeben darf, ergänze im bestehenden Startaufruf `reduxSliceNames: true`. Das Beispiel zeigt den Namen des Farbschemas und die übrigen Slices ohne Werte. Eine leere Pfadliste in der App sperrt weiterhin den gesamten Store.",
       ),
       js(`if (__DEV__) {
   require('@madreir/react-native-pulse').start({

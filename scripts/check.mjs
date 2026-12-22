@@ -265,7 +265,11 @@ for (const ctx of [main, separate]) {
           ...recordingModes.map(({ text }) => text[lang]),
         ],
       ],
-      ["recording", "filters", ["*Screen", "/health", "Cart.items.#.name"]],
+      [
+        "recording",
+        "filters",
+        ["*Screen", "/health", "Cart.items.#.name", "Redux.cart.**"],
+      ],
       [
         "recording",
         "remember",
@@ -316,6 +320,8 @@ for (const ctx of [main, separate]) {
           "pulse.redux",
           "reduxSliceNames: true",
           "Redux.theme.name",
+          "Redux.cart.**",
+          "allowStatePath",
           "_persist",
           labels.restrictedSlice[lang],
           { en: "Edit paths", ru: "Изменить пути", de: "Pfade bearbeiten" }[
