@@ -1,4 +1,4 @@
-import { tr as t } from "./i18n.mjs";
+import { installAgent, tr as t } from "./i18n.mjs";
 const guide = (slug, group, title, lead, related, ...sections) => ({
   slug,
   group,
@@ -75,7 +75,7 @@ export const guides = [
         "Выполните команду в корне проекта React Native. Podfile и Gradle менять не нужно. Для подключения без npm выберите Connect app → Standalone в Pulse RN. Если агент уже работает, оставьте текущую настройку.",
         "Führe den Befehl im Stammverzeichnis deines React-Native-Projekts aus. Podfile und Gradle bleiben unverändert. Für die Einrichtung ohne npm wähle in Pulse RN Connect app → Standalone. Wenn der Agent bereits läuft, kannst du deine Einrichtung beibehalten.",
       ),
-      shell("npm install -D @madreir/react-native-pulse"),
+      shell(installAgent),
     ),
     section(
       "device",

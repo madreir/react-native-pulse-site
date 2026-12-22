@@ -430,6 +430,7 @@ footer a:not(.brand) {
 }
 .questions p {
   max-width: 76ch;
+  overflow-wrap: anywhere;
   margin-block: 12px;
   color: var(--muted);
 }

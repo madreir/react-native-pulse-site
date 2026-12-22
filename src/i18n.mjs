@@ -112,6 +112,7 @@ export function localize(lang) {
     Object.entries(labels).map(([k, v]) => [k, v[lang]]),
   );
 }
+export const installAgent = "npm install -D @madreir/react-native-pulse";
 export const questions = [
   {
     slug: "debugger",
@@ -124,6 +125,19 @@ export const questions = [
       "Start Metro and a React Native development build with Hermes. In Pulse RN, open Debugger and attach to the Metro target. Breakpoints and stepping work without the agent.",
       "Запустите Metro и отладочную сборку React Native с Hermes. В Pulse RN откройте Debugger и подключитесь к приложению через Metro. Точки останова и пошаговая отладка работают без агента.",
       "Starte Metro und einen React-Native-Entwicklungsbuild mit Hermes. Öffne den Debugger in Pulse RN und verbinde dich mit dem Metro-Ziel. Haltepunkte und Einzelschritte funktionieren ohne Agent.",
+    ),
+  },
+  {
+    slug: "",
+    question: tr(
+      "Which npm package connects my app to Pulse RN?",
+      "Какой npm-пакет нужен для подключения к Pulse RN?",
+      "Welches npm-Paket verbindet meine App mit Pulse RN?",
+    ),
+    answer: tr(
+      `Run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For setup without npm, choose Connect app → Standalone in Pulse RN.`,
+      `В корне проекта React Native выполните \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для подключения без npm выберите Connect app → Standalone в Pulse RN.`,
+      `Führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Ohne npm wählst du in Pulse RN Connect app → Standalone.`,
     ),
   },
   {

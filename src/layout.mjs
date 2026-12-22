@@ -83,7 +83,7 @@ function landing({ t, lang, home, doc, selector, publicPath }) {
  <section class="questions"><h2>${t.questions}</h2>${questions
    .map(
      ({ slug, question, answer }) =>
-       `<details><summary>${escape(question[lang])}</summary><p>${escape(answer[lang])}</p><a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]} →</a></details>`,
+       `<details><summary>${escape(question[lang])}</summary><p>${inline(answer[lang])}</p><a href="${doc(slug)}">${guides.find((g) => g.slug === slug).title[lang]} →</a></details>`,
    )
    .join("")}</section></main>
  <footer class="wrap"><div>${brand(home)}<div class="langs">${Object.entries(

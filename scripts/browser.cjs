@@ -94,6 +94,15 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await width(390);
     await go(base + "/ru/");
     await shot("mobile");
+    const install = p
+      .locator(".questions details")
+      .filter({ hasText: "@madreir/react-native-pulse" });
+    await install.locator("summary").click();
+    a.equal(
+      await install.locator("code").first().innerText(),
+      "npm install -D @madreir/react-native-pulse",
+    );
+    await fit();
     await click(".primary");
     await shot("mobile-doc");
     await click("#menu");

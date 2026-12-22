@@ -230,9 +230,11 @@ for (const ctx of [main, separate]) {
         );
         for (const link of [agent, repository, ctx.publicPath("/sitemap.xml")])
           assert.ok(page.includes(`href="${link}"`));
+        assert.ok(page.includes(`<code>${install}</code>`));
+        const plain = page.replaceAll(/<\/?code>/g, "");
         for (const { question, answer } of questions) {
           for (const text of [question[lang], answer[lang]]) {
-            assert.ok(page.includes(escape(text)));
+            assert.ok(plain.includes(escape(text.replaceAll("`", ""))));
             assert.ok(guide.includes(text));
           }
         }
