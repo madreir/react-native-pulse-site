@@ -99,9 +99,9 @@ export const labels = {
     "Aufnahme ohne Neuladen anpassen",
   ),
   recordingIntro: tr(
-    "Choose your entry file in Pulse to install the agent. On Android, forward the port from the same window with ADB. Reload once, then switch modes while the app runs.",
-    "Выберите точку входа в Pulse для установки агента. На Android пробросьте порт через ADB в том же окне. Перезагрузите приложение один раз и меняйте режимы на ходу.",
-    "Wähle die Einstiegsdatei in Pulse, um den Agenten zu installieren. Für Android kannst du den Port im selben Fenster per ADB weiterleiten. Lade einmal neu und wechsle dann im laufenden Betrieb den Modus.",
+    "Choose your entry file in Pulse to install the agent. On Android, forward the port from the same window with ADB. Reload once. When you see Events received, open the session or change modes.",
+    "Выберите точку входа в Pulse для установки агента. На Android пробросьте порт через ADB в том же окне. Перезагрузите приложение. Когда появится «События получены», откройте сессию или смените режим.",
+    "Wähle die Einstiegsdatei in Pulse, um den Agenten zu installieren. Für Android kannst du den Port im selben Fenster per ADB weiterleiten. Lade einmal neu. Wenn „Ereignisse empfangen“ erscheint, öffne die Sitzung oder wechsle den Modus.",
   ),
   projectLink: tr(
     "Install from Pulse",

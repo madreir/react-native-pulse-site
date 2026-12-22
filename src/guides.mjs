@@ -154,6 +154,16 @@ export const pulse: Agent | undefined = __DEV__
         "Bei `No app connected` klicke auf Connect app. Im oberen Menü erscheinen Geräte, die sich bei diesem Inspektor gemeldet haben. Wähle einen Simulator, um auch nach einem Neustart der App die neueste Aufnahme zu sehen. Connected zeigt an, dass der Agent erreichbar ist.",
       ),
       t(
+        "In the source build, Connect app shows active apps with their devices and builds. After installation, the Project panel lists only this project’s devices. Waiting for the first event means Pulse has heard from the agent. Perform an action in the app or click Recording next to the device to enable a source. Once you see Events received, select Open session. Check Timeline for a specific request.",
+        "В сборке из исходников откройте «Подключить». Рядом с приложениями указаны устройства и сборки. После установки на вкладке «Проект» видны только устройства этого проекта. Статус «Ожидание первого события» означает, что агент уже ответил. Выполните действие в приложении или нажмите «Запись» рядом с устройством и включите источник. Когда появится «События получены», нажмите «Открыть сессию». Конкретный запрос ищите на шкале событий.",
+        "Im Quellstand zeigt „App verbinden“ aktive Apps mit Gerät und Build. Nach der Installation erscheinen unter „Projekt“ nur die Geräte dieses Projekts. Bei „Warten auf das erste Ereignis“ hat sich der Agent bereits gemeldet. Führe eine Aktion in der App aus oder aktiviere unter „Aufnahme“ neben dem Gerät eine Quelle. Sobald „Ereignisse empfangen“ erscheint, wähle „Sitzung öffnen“. Einzelne Anfragen findest du in der Zeitleiste.",
+      ),
+      t(
+        "If the device is missing, expand Still waiting? Check the entry file loaded by Metro, `__DEV__` and the port. If you already have an agent, keep it. Recording controls require a compatible agent on localhost with desktop changes allowed.",
+        "Если устройства нет в списке, откройте «Приложение не появилось?». Проверьте точку входа Metro, `__DEV__` и порт. Сохраните имеющийся агент. Для настройки записи нужен совместимый агент с локальным подключением и разрешением на управление с компьютера.",
+        "Fehlt das Gerät, öffne „Die App fehlt noch?“. Prüfe die von Metro geladene Einstiegsdatei, `__DEV__` und den Port. Behalte einen vorhandenen Agenten bei. Für die Aufnahmesteuerung ist ein kompatibler lokaler Agent mit erlaubten Desktop-Änderungen erforderlich.",
+      ),
+      t(
         "The agent sends a heartbeat when idle. After seven seconds without contact, Disconnected appears and the live view clears. Older agents have a 15-second timeout. A paused JS runtime may miss heartbeats. Saved recordings remain in Sessions.",
         "В простое агент периодически подтверждает связь. Через 7 секунд без сигнала появится красный Disconnected, и экран текущей записи очистится. Со старым агентом ожидание длится 15 секунд. На точке останова JS может перестать отправлять сигнал. Сохранённые записи остаются в Sessions.",
         "Der Agent sendet auch im Leerlauf ein Lebenszeichen. Nach sieben Sekunden ohne Signal erscheint Disconnected und die Live-Ansicht wird geleert. Bei älteren Agenten dauert es 15 Sekunden. Pausiertes JavaScript kann das Signal unterbrechen. Gespeicherte Aufnahmen bleiben in Sessions.",

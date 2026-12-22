@@ -203,6 +203,31 @@ for (const ctx of [main, separate]) {
       ],
       [
         "",
+        "connection",
+        [
+          {
+            en: "Waiting for the first event",
+            ru: "Ожидание первого события",
+            de: "Warten auf das erste Ereignis",
+          }[lang],
+          {
+            en: "Events received",
+            ru: "События получены",
+            de: "Ereignisse empfangen",
+          }[lang],
+          { en: "Open session", ru: "Открыть сессию", de: "Sitzung öffnen" }[
+            lang
+          ],
+          {
+            en: "Still waiting?",
+            ru: "Приложение не появилось?",
+            de: "Die App fehlt noch?",
+          }[lang],
+          "__DEV__",
+        ],
+      ],
+      [
+        "",
         "start",
         [
           "__DEV__",
@@ -402,6 +427,15 @@ for (const ctx of [main, separate]) {
         assert.ok(page.includes(labels.projectLink[lang]));
         assert.ok(page.includes(escape(labels.recordingIntro[lang])));
         assert.match(labels.recordingIntro[lang], /Android.*ADB/);
+        assert.ok(
+          labels.recordingIntro[lang].includes(
+            {
+              en: "Events received",
+              ru: "События получены",
+              de: "Ereignisse empfangen",
+            }[lang],
+          ),
+        );
         assert.ok(guide.includes(labels.projectLink[lang]));
         assert.ok(page.includes(labels.manualCode[lang] + " · index.js"));
         assert.equal(page.split(escape(previewStart)).length, 2);
