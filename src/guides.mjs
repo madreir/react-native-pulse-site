@@ -767,6 +767,11 @@ const unsubscribe = pulse?.inspectState('Preferences', () => preferences)`),
         "`inspectState` показывает текущее состояние. `unsubscribe?.()` отключает просмотр. Для записи действий используйте адаптер ниже. В `light` Timeline показывает имена изменённых полей. В `inspect` и `profile` значения могут сохраняться открытым текстом. Задайте `stateValues: false`, чтобы исключить их из Timeline. В сборке из исходников `statePaths` ограничивает дерево и отключает значения в истории.",
         "`inspectState` liefert die Live-Ansicht. `unsubscribe?.()` entfernt sie. Nutze für Aktionen einen der folgenden Adapter. In `light` erfasst die Timeline geänderte Feldnamen. In `inspect` und `profile` können Werte im Klartext gespeichert werden. Mit `stateValues: false` schließt du sie aus der Timeline aus. Im Quellstand begrenzt `statePaths` den Baum und deaktiviert Werte im Verlauf.",
       ),
+      t(
+        "For a live view alone, open Recording → State. Turn off Actions in Timeline, leave Live state tree on and apply. In the source build, Pulse then skips comparisons in Redux and Zustand and stops reading Redux on each action. Automatic errors have a separate switch.",
+        "Если нужно только дерево, откройте «Запись → Состояние». Отключите «Действия в ленте», оставьте включённым «Текущее состояние» и нажмите «Применить». В сборке из исходников Pulse перестанет сравнивать состояния Redux и Zustand и читать Redux при каждом действии. Сбор ошибок включается отдельно.",
+        "Für die Live-Ansicht allein öffne Aufnahme → Zustand. Schalte „Aktionen in der Zeitachse“ aus, lasse „Aktueller Zustandsbaum“ aktiv und übernimm die Änderung. Im Quellstand überspringt Pulse dann die Vergleiche bei Redux und Zustand und liest Redux nicht mehr bei jeder Aktion. Die automatische Fehlererfassung hat einen eigenen Schalter.",
+      ),
     ),
     section(
       "instances",

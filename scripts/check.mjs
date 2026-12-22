@@ -323,7 +323,24 @@ for (const ctx of [main, separate]) {
           ],
         ],
       ],
-      ["state", "history", ["stateValues: false", "Timeline"]],
+      [
+        "state",
+        "history",
+        [
+          "stateValues: false",
+          "Timeline",
+          {
+            en: "Actions in Timeline",
+            ru: "Действия в ленте",
+            de: "Aktionen in der Zeitachse",
+          }[lang],
+          {
+            en: "Live state tree",
+            ru: "Текущее состояние",
+            de: "Aktueller Zustandsbaum",
+          }[lang],
+        ],
+      ],
       [
         "storage",
         "observed",
