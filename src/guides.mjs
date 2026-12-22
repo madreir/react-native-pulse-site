@@ -61,11 +61,11 @@ export const guides = [
       "install",
       t("2. Install the agent", "2. Установите агент", "2. Agent installieren"),
       t(
-        "Already connected? The desktop update requires no agent changes. For a new project, choose Connect app to copy the standalone setup. For the npm example below, use Inspector → Show SDK and examples. Replace the path with the agent folder and run the command in your React Native project. No Podfile or Gradle changes are needed.",
-        "Если приложение уже подключено, менять агент не нужно. Для подключения без npm нажмите Connect app и скопируйте команды. Для примера с npm откройте Inspector → Show SDK and examples. Подставьте путь к папке agent и выполните команду в корне проекта React Native. Podfile и Gradle менять не нужно.",
-        "Bei bestehenden Verbindungen bleibt der Agent unverändert. Unter Connect app findest du die Befehle für die Einrichtung ohne npm. Für das npm-Beispiel öffne Inspector → Show SDK and examples. Setze den Pfad zum Ordner agent ein und führe den Befehl im React-Native-Projekt aus. Podfile und Gradle bleiben unverändert.",
+        "Run this command in your React Native project. No Podfile or Gradle changes are needed. To connect without npm, choose Connect app → Standalone in Pulse RN. If the agent is already running, keep your current setup.",
+        "Выполните команду в корне проекта React Native. Podfile и Gradle менять не нужно. Для подключения без npm выберите Connect app → Standalone в Pulse RN. Если агент уже работает, оставьте текущую настройку.",
+        "Führe den Befehl im Stammverzeichnis deines React-Native-Projekts aus. Podfile und Gradle bleiben unverändert. Für die Einrichtung ohne npm wähle in Pulse RN Connect app → Standalone. Wenn der Agent bereits läuft, kannst du deine Einrichtung beibehalten.",
       ),
-      shell('npm install -D --install-links "/path/to/Pulse RN/agent"'),
+      shell("npm install -D @madreir/react-native-pulse"),
     ),
     section(
       "device",
@@ -94,8 +94,8 @@ export const guides = [
         "Создайте `inspector.ts` рядом с точкой входа. Укажите метку сборки и название устройства.",
         "Lege neben dem Einstiegspunkt `inspector.ts` an. Trage Build und Gerätenamen ein.",
       ),
-      js(`export const pulse: import('pulse-rn-agent').Agent | undefined = __DEV__
-  ? require('pulse-rn-agent').start({
+      js(`export const pulse: import('@madreir/react-native-pulse').Agent | undefined = __DEV__
+  ? require('@madreir/react-native-pulse').start({
       mode: 'light',
       build: 'v1',
       device: 'Pixel 8',

@@ -89,7 +89,10 @@ for (const ctx of [main, separate]) {
     for (const item of search) check(item.href, ctx, root);
     const llms = read(target, root + "llms.txt");
     for (const m of llms.matchAll(/\]\(([^)]+)\)/g)) check(m[1], ctx, root);
-    assert.ok(read(target, root + "llms-full.txt").includes("pulse-rn-agent"));
+    const guide = read(target, root + "llms-full.txt");
+    const install = "npm install -D @madreir/react-native-pulse";
+    assert.ok(guide.includes(install));
+    assert.ok(guide.includes("require('@madreir/react-native-pulse')"));
     for (const g of standalone ? guides : [null, ...guides]) {
       const path = ctx.path(lang, g?.slug ?? null);
       const page = read(target, path + "index.html");
@@ -98,6 +101,7 @@ for (const ctx of [main, separate]) {
           '<html lang="' + lang + '" data-root="' + ctx.publicPath("/") + '">',
         ),
       );
+      if (g?.slug === "") assert.ok(page.includes(install));
       assert.equal((page.match(/<h1>/g) || []).length, 1);
       assert.ok(!page.includes(">undefined</"));
       if (!g || !g.slug)
