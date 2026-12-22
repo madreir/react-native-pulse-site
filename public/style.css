@@ -515,6 +515,19 @@ footer a:not(.brand) {
   padding-inline: 8px;
   border-radius: 6px;
 }
+.trees .restrictedSlice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 8px 8px 21px;
+}
+.trees .restrictedSlice span {
+  margin-left: auto;
+  color: #bdbdbd;
+  font:
+    13px/1.6 system-ui,
+    sans-serif;
+}
 .trees summary {
   gap: 6px;
   padding-left: 0;

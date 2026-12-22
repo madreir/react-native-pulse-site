@@ -116,9 +116,15 @@ export const labels = {
   ),
   treeTitle: tr("State and Storage", "State и Storage", "State und Storage"),
   treeIntro: tr(
-    "State shows the shared fields as soon as you open the tree. Storage expands JSON objects and arrays and hides the values behind stars.",
-    "В State доступные поля видны сразу. В Storage JSON-объекты и массивы раскрываются в дерево, а значения скрыты за звёздочками.",
-    "In State siehst du die freigegebenen Felder sofort. Storage klappt JSON-Objekte und Arrays auf und verbirgt die Werte hinter Sternchen.",
+    "Browse Redux slices in State. In the source build, the app can share slice names while keeping their values private. Storage expands JSON and masks values.",
+    "В State видны слайсы Redux. В сборке из исходников приложение может показать их имена и скрыть значения. Storage раскрывает JSON и маскирует значения.",
+    "In State siehst du Redux-Slices. Im Quellstand kann die App die Namen freigeben und die Werte ausblenden. Storage klappt JSON auf und maskiert Werte.",
+  ),
+  sliceLabel: tr("Slices", "Слайсы", "Slices"),
+  restrictedSlice: tr(
+    "Values hidden by the app",
+    "Значения скрыты приложением",
+    "Werte durch die App ausgeblendet",
   ),
   treeHint: tr(
     "In Storage, click the stars next to `name`. Click the value to hide it again.",

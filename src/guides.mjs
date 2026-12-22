@@ -722,6 +722,35 @@ const unsubscribe = pulse?.inspectState('Preferences', () => preferences)`),
       ),
     ),
     section(
+      "slices",
+      t(
+        "Find a missing Redux slice",
+        "Как найти пропавший слайс Redux",
+        "Fehlende Redux-Slices finden",
+      ),
+      t(
+        "In the source build, connect `pulse.redux` and open State. The heading counts the current root keys, including `_persist` when present. Large stores start collapsed. Search for a slice or a shared field, or choose Expand slices. Clear the search to restore your previous view.",
+        "В сборке из исходников подключите `pulse.redux` и откройте State. В заголовке видно число корневых ключей, включая `_persist`, если он есть. Большие сторы сначала свёрнуты. Найдите слайс или доступное поле поиском либо нажмите «Развернуть слайсы». Очистите поиск, чтобы вернуться к прежнему виду.",
+        "Verbinde im Quellstand `pulse.redux` und öffne State. Der Titel zählt die aktuellen Schlüssel der obersten Ebene einschließlich `_persist`, falls vorhanden. Große Stores sind zunächst eingeklappt. Suche nach Namen oder freigegebenen Feldern oder klicke auf „Slices aufklappen“. Lösche die Suche für die vorige Ansicht.",
+      ),
+      t(
+        "If a recording filter is active, click Edit paths. Clear Live state paths and apply to restore all entries shared by the app. A label reading Values hidden by the app means only the name is available. Pulse cannot open those values.",
+        "Если действует фильтр записи, нажмите «Изменить пути», очистите поле путей состояния и нажмите «Применить». Снова отобразятся все доступные ветки. Строка «Значения скрыты приложением» означает, что приложение передало только имя слайса. Открыть его содержимое из Pulse нельзя.",
+        "Wenn ein Aufnahmefilter aktiv ist, klicke auf „Pfade bearbeiten“. Leere die Pfade im aktuellen Zustand und übernimm die Änderung. „Werte durch die App ausgeblendet“ bedeutet, dass die App nur den Namen teilt. Pulse hat keinen Zugriff auf die Inhalte.",
+      ),
+      t(
+        "An unrestricted Redux store needs no extra setting. If the app already uses `statePaths` and its root keys are safe to share, add `reduxSliceNames: true` to the existing start call. This example shares the theme name and lists other root keys without their values. Empty app paths still block the store.",
+        "Для Redux без ограничений дополнительные параметры не нужны. Если приложение уже использует `statePaths` и имена корневых ключей можно показать, добавьте `reduxSliceNames: true` в существующий вызов start. В примере видны название темы и имена остальных слайсов без значений. Пустой список путей в приложении по-прежнему закрывает доступ ко всему стору.",
+        "Für Redux ohne Einschränkungen ist keine Option nötig. Wenn die App `statePaths` verwendet und die Namen der obersten Ebene freigeben darf, ergänze im bestehenden Startaufruf `reduxSliceNames: true`. Das Beispiel zeigt den Namen des Farbschemas und die übrigen Slices ohne Werte. Eine leere Pfadliste in der App sperrt weiterhin den gesamten Store.",
+      ),
+      js(`if (__DEV__) {
+  require('@madreir/react-native-pulse').start({
+    reduxSliceNames: true,
+    statePaths: ['Redux.theme.name'],
+  })
+}`),
+    ),
+    section(
       "history",
       t(
         "Changes in Timeline",

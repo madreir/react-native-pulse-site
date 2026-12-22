@@ -112,10 +112,11 @@ function treeDemo(t, doc) {
         : `<div>${key}<code>${text}</code></div>`;
     });
     return `<section id="tree-${storage ? "storage" : "state"}" ${storage ? "" : "hidden"}>
-      <b>${storage ? "pulse_demo" : "Preferences"}</b>
+      <b>${storage ? "pulse_demo" : `Redux · ${t.sliceLabel} · 2`}</b>
       <details open><summary>${svg("M9 5l7 7-7 7", 15)}theme<code>Object</code></summary>
         ${rows.join("")}
-      </details></section>`;
+      </details>
+      ${storage ? "" : `<div class="restrictedSlice">account <span>${t.restrictedSlice}</span></div>`}</section>`;
   }
   return `<section class="callout" id="trees">
     <div><h2>${t.treeTitle}</h2><p>${t.treeIntro}</p><p>${inline(t.treeHint)}</p>

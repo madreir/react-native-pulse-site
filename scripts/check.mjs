@@ -301,6 +301,20 @@ for (const ctx of [main, separate]) {
         "tree",
         ["inspectState", "Preferences", "Follow live", "__DEV__"],
       ],
+      [
+        "state",
+        "slices",
+        [
+          "pulse.redux",
+          "reduxSliceNames: true",
+          "Redux.theme.name",
+          "_persist",
+          labels.restrictedSlice[lang],
+          { en: "Edit paths", ru: "Изменить пути", de: "Pfade bearbeiten" }[
+            lang
+          ],
+        ],
+      ],
       ["state", "history", ["stateValues: false", "Timeline"]],
       [
         "storage",
@@ -475,6 +489,13 @@ for (const ctx of [main, separate]) {
             ),
           );
         }
+        assert.ok(page.includes(escape(labels.treeIntro[lang])));
+        assert.ok(page.includes(`Redux · ${labels.sliceLabel[lang]} · 2`));
+        assert.ok(
+          page.includes(
+            `<div class="restrictedSlice">account <span>${labels.restrictedSlice[lang]}</span></div>`,
+          ),
+        );
         for (const id of ["tree-state", "tree-storage"]) {
           assert.ok(page.includes(`aria-controls="${id}"`));
           assert.ok(page.includes(`id="${id}"`));
