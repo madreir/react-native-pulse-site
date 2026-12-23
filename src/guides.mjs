@@ -990,11 +990,39 @@ async function testStorage() {
     1,
     t("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
     t(
-      "See the test values your app reads or writes through a secure storage wrapper. Request a separate system snapshot for service names and key attributes.",
-      "Посмотрите тестовые значения, которые приложение читает или записывает через обёртку защищённого хранилища. Имена сервисов и атрибуты ключей можно запросить отдельным системным снимком.",
-      "Prüfe Testwerte, die deine App über einen Wrapper liest oder schreibt. Dienstnamen und Schlüsselattribute kannst du separat als Systemdaten abrufen.",
+      "Select a key to inspect the value stored by your development app. A separate system snapshot shows metadata.",
+      "Выберите ключ, чтобы увидеть значение из хранилища дев-сборки. Системные метаданные доступны отдельным снимком.",
+      "Wähle einen Schlüssel, um den gespeicherten Wert der Entwicklungs-App zu sehen. Systemmetadaten stehen in einer separaten Ansicht zur Verfügung.",
     ),
     ["storage", "privacy"],
+    section(
+      "entries",
+      t(
+        "Read a saved app entry",
+        "Как прочитать сохранённую запись",
+        "Gespeicherten App-Eintrag lesen",
+      ),
+      t(
+        "Use test data in `__DEV__` with the desktop and SDK from the same source build. Register the app’s own adapter with `getAllKeys()` and `getItem(key)` once. It must enforce the same access checks as the app. Use a distinct name per provider.",
+        "Используйте тестовые данные в `__DEV__` и окно с SDK из одной сборки исходников. Один раз подключите адаптер приложения с методами `getAllKeys()` и `getItem(key)`. В нём должны действовать штатные проверки доступа. Задайте каждому источнику своё имя.",
+        "Nutze Testdaten in `__DEV__` und Desktop und SDK aus demselben Quellstand. Registriere den App-Adapter mit `getAllKeys()` und `getItem(key)` einmalig. Die Zugriffskontrollen der App müssen weiterhin gelten. Gib jedem Anbieter einen eigenen Namen.",
+      ),
+      js(`pulse?.storage(appStore, {
+  name: 'Test preferences',
+  area: 'secure',
+  browse: true,
+})`),
+      t(
+        "Open Storage → Keychain on iOS or Storage → Keystore on Android. Select a provider and filter keys if needed. Show value reads one entry next to its key, including entries saved before connection. Refresh reloads keys. Selecting a different key or leaving the window hides the value. Inspector reads stay out of Timeline and exports.",
+        "Откройте Storage → Keychain на iOS или Storage → Keystore на Android. Выберите источник и при необходимости отфильтруйте ключи. Кнопка «Показать значение» открывает рядом с ключом одну запись, даже сохранённую до подключения. «Обновить» заново загружает ключи. При выборе другого ключа или потере фокуса значение исчезнет. Запросы инспектора не попадают в ленту и экспорт.",
+        "Öffne unter iOS Storage → Keychain und unter Android Storage → Keystore. Wähle den Anbieter und filtere bei Bedarf die Schlüssel. „Wert anzeigen“ liest einen Eintrag neben seinem Schlüssel, auch wenn er schon vor der Verbindung vorhanden war. „Aktualisieren“ lädt die Schlüssel neu. Bei einem anderen Schlüssel oder Fokusverlust verschwindet der Wert. Inspektorzugriffe bleiben außerhalb von Timeline und Exporten.",
+      ),
+      t(
+        "If a value is unavailable, check the device lock and Recording settings, then refresh. Pulse reads only entries exposed by the app adapter. The system metadata view does not export cryptographic keys.",
+        "Если значение недоступно, проверьте блокировку устройства и настройки записи, затем обновите список. Pulse читает только записи, доступные через адаптер приложения. Системный снимок метаданных не экспортирует ключи шифрования.",
+        "Bei einem nicht verfügbaren Wert prüfe die Gerätesperre und die Aufnahmeeinstellungen. Lade die Liste dann neu. Pulse liest nur die Einträge des App-Adapters. Die Systemansicht exportiert keine kryptografischen Schlüssel.",
+      ),
+    ),
     section(
       "preview",
       t(
@@ -1008,9 +1036,9 @@ async function testStorage() {
         "Öffne eine Live-Sitzung in der Desktop-App mit `__DEV__` über lokales HTTP. Binde die Bibliothek mit `observeStorage` ein. Prüfe `area` und wähle Keychain unter iOS oder Keystore unter Android. Aktiviere ausgeblendete Tabs unter Inspector → Settings.",
       ),
       t(
-        "Only successful reads and writes through the wrapper in this session supply values. Direct imports of the original library, native calls and earlier operations bypass it. Pulse RN never requests credentials on its own. `hasGenericPassword()` checks existence only. Its call appears in Timeline, but it supplies no value for the tree.",
-        "Значения появляются после успешного чтения или записи через обёртку в этой сессии. Прямые импорты исходной библиотеки, нативные вызовы и операции до подключения обёртка не видит. Pulse RN сам не запрашивает пароли. Вызов `hasGenericPassword()` проверяет только наличие записи. Он появится в Timeline, но значения для дерева не вернёт.",
-        "Nur erfolgreiche Lese- und Schreibvorgänge über den Wrapper in dieser Sitzung liefern Werte. Direkte Importe der Bibliothek, native Aufrufe und frühere Vorgänge bleiben unsichtbar. Pulse RN fragt selbst keine Zugangsdaten ab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert. Der Aufruf erscheint in der Timeline, liefert aber keinen Wert für den Baum.",
+        "Without `browse`, the tree follows successful reads and writes through the wrapper in this session. Direct imports of the original library, native calls and earlier operations bypass it. Pulse RN never requests credentials on its own. `hasGenericPassword()` checks existence only. Its call appears in Timeline, but it supplies no value for the tree.",
+        "Без `browse` значения появляются после успешного чтения или записи через обёртку в этой сессии. Прямые импорты исходной библиотеки, нативные вызовы и операции до подключения обёртка не видит. Pulse RN сам не запрашивает пароли. Вызов `hasGenericPassword()` проверяет только наличие записи. Он появится в Timeline, но значения для дерева не вернёт.",
+        "Ohne `browse` liefern nur erfolgreiche Lese- und Schreibvorgänge über den Wrapper in dieser Sitzung Werte. Direkte Importe der Bibliothek, native Aufrufe und frühere Vorgänge bleiben unsichtbar. Pulse RN fragt selbst keine Zugangsdaten ab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert. Der Aufruf erscheint in der Timeline, liefert aber keinen Wert für den Baum.",
       ),
       t(
         "Using expo-secure-store alone? Call `testSecureStore()` from a debug button. It reads a test entry or creates one if the key is missing. No extra native module is required.",

@@ -241,9 +241,9 @@ export const questions = [
       "Warum ist Keychain oder Keystore leer?",
     ),
     answer: tr(
-      "Read or write a test value through the object returned by `observeStorage` in this session. Check the `area` option and open the matching tab. A call to `hasGenericPassword()` only checks whether an entry exists.",
-      "Прочитайте или запишите тестовое значение через объект, который вернул `observeStorage` в текущей сессии. Проверьте `area` и откройте соответствующую вкладку. Вызов `hasGenericPassword()` проверяет только наличие записи.",
-      "Lies oder schreibe in dieser Sitzung einen Testwert über das von `observeStorage` zurückgegebene Objekt. Prüfe `area` und öffne den passenden Tab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert.",
+      "With `browse: true` in the source build, check access in the app and refresh the keys. Otherwise, read or write a test value through the object returned by `observeStorage` in this session. Check the `area` option and open the matching tab. A call to `hasGenericPassword()` only checks whether an entry exists.",
+      "В сборке из исходников с `browse: true` проверьте доступ в приложении и обновите список ключей. Для обычной обёртки прочитайте или запишите тестовое значение через объект, который вернул `observeStorage` в текущей сессии. Проверьте `area` и откройте соответствующую вкладку. Вызов `hasGenericPassword()` проверяет только наличие записи.",
+      "Prüfe im Quellstand mit `browse: true` den Zugriff der App und lade die Schlüssel neu. Lies oder schreibe sonst in dieser Sitzung einen Testwert über das von `observeStorage` zurückgegebene Objekt. Prüfe `area` und öffne den passenden Tab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert.",
     ),
   },
   {
@@ -359,9 +359,9 @@ export const features = [
     "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
     tr("Keychain and Keystore", "Keychain и Keystore", "Keychain und Keystore"),
     tr(
-      "Check test entries your app reads or writes. Request system metadata separately.",
-      "Проверьте тестовые записи, с которыми работает приложение. Запросите системные метаданные отдельно.",
-      "Gelesene und geschriebene Testeinträge prüfen. Systemdaten separat abrufen.",
+      "Select a saved app key and read its test value. Inspect metadata separately.",
+      "Выберите ключ приложения и откройте тестовое значение. Отдельно доступны системные метаданные.",
+      "Gespeicherten App-Schlüssel wählen, Testwert öffnen und Systemmetadaten separat prüfen.",
     ),
   ],
   [

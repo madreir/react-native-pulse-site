@@ -387,6 +387,19 @@ for (const ctx of [main, separate]) {
       ],
       [
         "secure",
+        "entries",
+        [
+          "getAllKeys()",
+          "getItem(key)",
+          "area: 'secure'",
+          "browse: true",
+          labels.reveal[lang],
+          "Keychain",
+          "Keystore",
+        ],
+      ],
+      [
+        "secure",
         "preview",
         ["hasGenericPassword()", "settings.getItemAsync", "********"],
       ],
