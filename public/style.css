@@ -522,6 +522,33 @@ footer a:not(.brand) {
   justify-content: space-between;
   gap: 4px 12px;
 }
+.treeHeader select {
+  max-width: 100%;
+  color-scheme: dark;
+  color: #eee;
+  font:
+    13px/1.6 system-ui,
+    sans-serif;
+  border: 1px solid #525252;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.trees [data-original]:not([hidden]) {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px;
+  text-align: left;
+  border-left: 1px solid #444;
+}
+.trees [data-original] code {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+.trees [data-original]:hover {
+  background: #232323;
+}
 .treeHeader button {
   font:
     13px/1.6 system-ui,

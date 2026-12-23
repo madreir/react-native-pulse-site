@@ -864,6 +864,11 @@ detach?.()`),
         "В режиме «Авто» Pulse разбирает JSON и поля Redux Persist. Чтобы сверить запись с деревом, выберите «Исходный текст» для MMKV или «Исходное значение» для другого адаптера. Для MMKV также доступны «Число», «Логическое» и «Байты», если хранилище поддерживает эти методы. Для пустой строки и `false` MMKV может вернуть одинаковые данные. Если видны оба варианта, выберите тип, с которым приложение записало значение. Кнопка «Назад» вернёт к списку с тем же фильтром.",
         "Auto zeigt JSON und die Felder von Redux Persist als Baum an. Vergleiche einen Eintrag über „Gespeicherter Text“ für MMKV oder „Originalwert“ für andere Adapter. Für MMKV gibt es je nach Instanz auch „Zahl“, „Wahrheitswert“ und „Bytes“. MMKV kann für leeren Text und `false` dieselben Daten liefern. Wenn beides angezeigt wird, wähle den beim Schreiben verwendeten Typ. „Zurück“ stellt den Filter wieder her.",
       ),
+      t(
+        "To read a group, enter part of a key such as `price.` in Search all keys. Choose Number beside it and press Filter. Leave the field empty to apply it to the whole store. The choice carries over to the next page. You can still select another type for a single key. Auto can mistake a number for short text, so choose the type your app wrote when comparing values.",
+        "Для группы записей введите часть ключа, например `price.`, в поле «Искать по всем ключам». Рядом выберите «Число» и нажмите «Фильтр». Пустое поле применяет выбор ко всему хранилищу. Тип сохранится на следующей странице. Для отдельного ключа можно выбрать другой тип. Режим «Авто» иногда принимает число за короткую строку. Для проверки выберите тип, который использовало приложение при записи.",
+        "Gib einen Teil des Schlüssels wie `price.` in „Alle Schlüssel durchsuchen“ ein. Wähle daneben „Zahl“ und klicke auf „Filter“. Mit leerem Feld gilt die Auswahl für den ganzen Speicher. Der Typ bleibt auf der nächsten Seite erhalten und lässt sich für einzelne Schlüssel ändern. Auto kann eine Zahl als kurzen Text lesen. Wähle zum Prüfen den beim Schreiben verwendeten Typ.",
+      ),
     ),
     section(
       "observed",

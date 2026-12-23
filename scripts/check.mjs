@@ -367,6 +367,8 @@ for (const ctx of [main, separate]) {
         [
           "pulse?.persist(mmkv)",
           "pulse?.persist(persistConfig)",
+          "price.",
+          { en: "Number", ru: "Число", de: "Zahl" }[lang],
           "useCart.persist.getOptions()",
           "keyPrefix",
           "getAllKeys",
@@ -574,6 +576,10 @@ for (const ctx of [main, separate]) {
           "MMKV · preferences",
           "persist:theme",
           "persist:cart",
+          labels.readAs[lang],
+          labels.storedText[lang],
+          escape(JSON.stringify({ count: "2" })),
+          escape(JSON.stringify({ name: '"dark"', contrast: "2" })),
           "count<code>2</code>",
           "count<code>3</code>",
           labels.hideValues[lang],
@@ -584,7 +590,9 @@ for (const ctx of [main, separate]) {
           assert.ok(page.includes(`aria-controls="${id}"`));
           assert.ok(page.includes(`id="${id}"`));
         }
-        assert.equal((page.match(/data-value=/g) || []).length, 3);
+        assert.equal((page.match(/data-value=/g) || []).length, 5);
+        assert.equal((page.match(/data-original hidden/g) || []).length, 2);
+        assert.ok(page.includes("data-format aria-label="));
         assert.ok(page.includes(`href="${ctx.doc(lang, "state")}#tree"`));
         assert.ok(page.includes(`href="${ctx.doc(lang, "storage")}#persist"`));
         const plain = page.replaceAll(/<\/?code>/g, "");

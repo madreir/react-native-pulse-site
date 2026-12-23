@@ -110,14 +110,31 @@ function treeDemo(t, doc) {
         ? `<button data-value="${text}" aria-pressed="true" title="${t.conceal}">${field}<code>${text}</code></button>`
         : `<div>${field}<code>${text}</code></div>`;
     });
-    return `<details open><summary>${svg("M9 5l7 7-7 7", 15)}${key}<code>Object</code></summary>
+    const tree = `<details open><summary>${svg("M9 5l7 7-7 7", 15)}${key}<code>Object</code></summary>
         ${rows.join("")}
       </details>`;
+    if (!storage) return tree;
+    const record = Object.fromEntries(
+      Object.entries(values).map(([field, value]) => [
+        field,
+        JSON.stringify(value),
+      ]),
+    );
+    const text = escape(JSON.stringify(record));
+    return (
+      tree +
+      `<button type="button" data-original hidden data-value="${text}" aria-pressed="true" title="${t.conceal}">${key}<code>${text}</code></button>`
+    );
   }
   function tree(storage) {
     return `<section id="tree-${storage ? "storage" : "state"}" ${storage ? "" : "hidden"}>
       <div class="treeHeader"><b>${storage ? "MMKV · preferences" : `Redux · ${t.sliceLabel} · 2`}</b>
-      ${storage ? `<button type="button" data-mask data-show="${t.showValues}" data-hide="${t.hideValues}" aria-pressed="false">${t.hideValues}</button>` : ""}</div>
+      ${
+        storage
+          ? `<select data-format aria-label="${t.readAs}"><option value="auto">${t.autoRead}</option><option value="string">${t.storedText}</option></select>
+        <button type="button" data-mask data-show="${t.showValues}" data-hide="${t.hideValues}" aria-pressed="false">${t.hideValues}</button>`
+          : ""
+      }</div>
       ${branch(storage ? "persist:theme" : "theme", { name: "dark", contrast: 2 }, storage)}
       ${branch(storage ? "persist:cart" : "cart", { count: storage ? 2 : 3 }, storage)}
       </section>`;

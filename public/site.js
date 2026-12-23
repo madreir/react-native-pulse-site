@@ -18,7 +18,16 @@ document.addEventListener("click", (e) => {
 const storageTree = $("#tree-storage");
 if (storageTree) {
   const { reveal, conceal } = storageTree.closest(".trees").dataset;
-  const fields = storageTree.querySelectorAll("[data-value]");
+  const fields = Array.from(storageTree.querySelectorAll("[data-value]"));
+  const format = storageTree.querySelector("[data-format]");
+  const branches = storageTree.querySelectorAll("details");
+  const originals = storageTree.querySelectorAll("[data-original]");
+  const hidden = (field) => field.getAttribute("aria-pressed") === "false";
+  const current = () =>
+    fields.filter(
+      (field) =>
+        field.hasAttribute("data-original") === (format.value === "string"),
+    );
   function display(field, shown) {
     field.setAttribute("aria-pressed", String(shown));
     field.title = shown ? conceal : reveal;
@@ -28,12 +37,18 @@ if (storageTree) {
   }
   const mask = storageTree.querySelector("[data-mask]");
   const update = () => {
-    const hidden = Array.from(fields).every(
-      (field) => field.getAttribute("aria-pressed") === "false",
-    );
-    mask.setAttribute("aria-pressed", String(hidden));
-    mask.textContent = hidden ? mask.dataset.show : mask.dataset.hide;
+    const masked = current().every(hidden);
+    mask.setAttribute("aria-pressed", String(masked));
+    mask.textContent = masked ? mask.dataset.show : mask.dataset.hide;
   };
+  format.addEventListener("change", () => {
+    const raw = format.value === "string";
+    const masked = fields.some(hidden);
+    for (const branch of branches) branch.hidden = raw;
+    for (const row of originals) row.hidden = !raw;
+    fields.forEach((field) => display(field, !masked));
+    update();
+  });
   mask.addEventListener("click", () => {
     const show = mask.getAttribute("aria-pressed") === "true";
     fields.forEach((field) => display(field, show));

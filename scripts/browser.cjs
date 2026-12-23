@@ -34,33 +34,39 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     );
   async function checkTrees() {
     const plotId = await p.locator(".plot:visible").getAttribute("id");
-    const hidden = ["********", "********"];
+    const mask = p.locator("#tree-storage [data-mask]");
+    const format = p.locator("#tree-storage [data-format]");
     const values = () =>
-      p.locator("#tree-storage button code").allTextContents();
-    const name = p.locator("#tree-storage button").first();
-    a.deepEqual(await values(), hidden);
-    await name.click();
-    a.deepEqual(await values(), ['"dark"', hidden[1]]);
-    a.equal(await name.getAttribute("aria-pressed"), "true");
-    await name.press("Enter");
-    a.deepEqual(await values(), hidden);
-    await name.click();
-    await click("#tree-storage summary");
-    await click("#tree-storage summary");
-    a.deepEqual(await values(), hidden);
-    await name.click();
+      p.locator("#tree-storage [data-value]:visible code").allTextContents();
+    const first = p.locator("#tree-storage [data-value]").first();
+    const normal = ['"dark"', "2", "2"];
+    a.deepEqual(await values(), normal);
+    await mask.click();
+    a.deepEqual(await values(), Array(3).fill("********"));
+    await first.press("Enter");
+    a.deepEqual(await values(), ['"dark"', "********", "********"]);
+    await format.selectOption("string");
+    a.deepEqual(await values(), ["********", "********"]);
+    await mask.click();
+    a.deepEqual(
+      (await values()).map((value) => JSON.parse(value)),
+      [{ name: '"dark"', contrast: "2" }, { count: "2" }],
+    );
+    await fit();
     await click("[aria-controls=tree-state]");
     a.ok(await p.locator("#tree-state").isVisible());
     a.deepEqual(
       await p.locator("#tree-state details div code").allTextContents(),
-      ['"dark"', "2"],
+      ['"dark"', "2", "3"],
     );
     a.equal(await p.locator(".plot:visible").getAttribute("id"), plotId);
     await click("[aria-controls=tree-storage]");
-    a.deepEqual(await values(), hidden);
-    await name.click();
-    await p.evaluate(() => window.dispatchEvent(new Event("blur")));
-    a.deepEqual(await values(), hidden);
+    await format.selectOption("auto");
+    a.deepEqual(await values(), normal);
+    await click("#tree-storage summary");
+    a.deepEqual(await values(), ["2"]);
+    await click("#tree-storage summary");
+    a.deepEqual(await values(), normal);
   }
   p.setDefaultTimeout(4000);
   p.on("pageerror", (err) => {

@@ -122,6 +122,13 @@ export const labels = {
   ),
   showValues: tr("Show values", "Показать значения", "Werte anzeigen"),
   hideValues: tr("Hide values", "Скрыть значения", "Werte ausblenden"),
+  readAs: tr(
+    "Read matching keys as",
+    "Прочитать найденные ключи как",
+    "Gefundene Schlüssel lesen als",
+  ),
+  autoRead: tr("Auto", "Авто", "Auto"),
+  storedText: tr("Stored text", "Исходный текст", "Gespeicherter Text"),
   sliceLabel: tr("Slices", "Слайсы", "Slices"),
   restrictedSlice: tr(
     "Values hidden by the app",
@@ -129,9 +136,9 @@ export const labels = {
     "Werte durch die App ausgeblendet",
   ),
   treeHint: tr(
-    "Switch between Storage and State. The saved cart contains two items. The current cart has three.",
-    "Переключитесь между Storage и State. В сохранённой корзине два товара, в текущей уже три.",
-    "Wechsle zwischen Storage und State. Im gespeicherten Warenkorb liegen zwei Artikel, im aktuellen drei.",
+    "The saved cart contains two items. Choose Stored text to see the JSON, then switch to State. The live cart has three items.",
+    "В сохранённой корзине два товара. Выберите «Исходный текст», чтобы увидеть JSON, затем откройте State. В текущей корзине уже три товара.",
+    "Im gespeicherten Warenkorb liegen zwei Artikel. Wähle „Gespeicherter Text“, um das JSON zu sehen, und öffne dann State. Im aktuellen Warenkorb liegen drei Artikel.",
   ),
   sample: tr("Test data", "Тестовые данные", "Testdaten"),
   reveal: tr("Show value", "Показать значение", "Wert anzeigen"),
