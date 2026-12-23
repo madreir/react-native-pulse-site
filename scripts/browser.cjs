@@ -123,10 +123,7 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
     await click(".primary");
     await shot("docs");
     await click("button[data-copy]");
-    a.equal(
-      await p.evaluate(() => navigator.clipboard.readText()),
-      "cargo run --release --locked --manifest-path desktop/Cargo.toml",
-    );
+    a.equal(await p.evaluate(() => navigator.clipboard.readText()), installAgent);
     await p.keyboard.press("Control+k");
     await p.locator("dialog input").fill("expo-secure-store");
     await p.locator("#results a").first().waitFor();

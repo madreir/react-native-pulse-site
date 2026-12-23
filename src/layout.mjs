@@ -14,7 +14,7 @@ import {
   features,
   localize,
   questions,
-  previewStart,
+  manualStart,
   recordingModes,
 } from "./i18n.mjs";
 const demo = JSON.parse(readFileSync(new URL("./demo.json", import.meta.url)));
@@ -89,13 +89,13 @@ function recordingDemo(t, lang, doc) {
       `<p id="mode-${name}"${i ? " hidden" : ""}>${escape(text[lang])}</p>`,
   );
   return `<section class="callout recording" id="recording">
-    <div><small>${t.preview}</small><h2>${t.recordingTitle}</h2><p>${t.recordingIntro}</p>
+    <div><small>${t.recordingLabel}</small><h2>${t.recordingTitle}</h2><p>${t.recordingIntro}</p>
       <div class="cta"><a class="btn" href="${doc("")}#project">${t.projectLink}${arrow}</a><a href="${doc("recording")}">${t.recordingLink}</a></div>
     </div>
     <div class="panel">
       <div class="switch" role="group" aria-label="${t.recordingTitle}">${tabs.join("")}</div>
       <div aria-live="polite">${panels.join("")}</div>
-      ${codeBlock(t, t.manualCode + " · index.js", previewStart)}
+      ${codeBlock(t, t.manualCode + " · index.js", manualStart)}
     </div>
   </section>`;
 }

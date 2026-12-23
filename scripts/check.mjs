@@ -20,7 +20,7 @@ import {
   languages,
   labels,
   questions,
-  previewStart,
+  manualStart,
   recordingModes,
 } from "../src/i18n.mjs";
 import { escape } from "../src/layout.mjs";
@@ -62,10 +62,10 @@ assert.deepEqual(
   recordingModes.map(({ name }) => name),
   ["Light", "Inspect", "Profile"],
 );
-const runPreview = new Function("__DEV__", "require", previewStart);
+const runManualStart = new Function("__DEV__", "require", manualStart);
 for (const dev of [true, false]) {
   const calls = [];
-  runPreview(dev, (name) => {
+  runManualStart(dev, (name) => {
     assert.ok(dev, "The agent must not load in production");
     assert.equal(name, "@madreir/react-native-pulse");
     return { start: (...args) => calls.push(args) };
@@ -185,7 +185,7 @@ for (const ctx of [main, separate]) {
       [
         "",
         "install",
-        [install, "npm install -D --install-links", "Standalone"],
+        [install, "pulse-rn.js", "pulse-rn.d.ts", "Standalone"],
       ],
       [
         "",
@@ -530,7 +530,7 @@ for (const ctx of [main, separate]) {
         assert.ok(page.includes(`<code>${install}</code>`));
         assert.ok(page.includes(`Pulse RN ${version}</a>`));
         assert.ok(page.includes(`href="${ctx.doc(lang, "recording")}"`));
-        assert.ok(page.includes(labels.preview[lang]));
+        assert.ok(page.includes(labels.recordingLabel[lang]));
         assert.ok(page.includes(`href="${ctx.doc(lang, "")}#project"`));
         assert.ok(page.includes(labels.projectLink[lang]));
         assert.ok(page.includes(escape(labels.recordingIntro[lang])));
@@ -546,9 +546,10 @@ for (const ctx of [main, separate]) {
         );
         assert.ok(guide.includes(labels.projectLink[lang]));
         assert.ok(page.includes(labels.manualCode[lang] + " · index.js"));
-        assert.equal(page.split(escape(previewStart)).length, 2);
+        assert.equal(page.split(escape(manualStart)).length, 2);
         assert.ok(
-          guide.includes(previewStart) && guide.includes(labels.preview[lang]),
+          guide.includes(manualStart) &&
+            guide.includes(labels.recordingLabel[lang]),
         );
         assert.ok(
           recordingModes[0].text[lang].includes(

@@ -17,7 +17,7 @@ import {
   localize,
   features,
   questions,
-  previewStart,
+  manualStart,
   recordingModes,
 } from "../src/i18n.mjs";
 import { guides } from "../src/guides.mjs";
@@ -90,14 +90,14 @@ for (const lang of Object.keys(languages)) {
     } else {
       lines.push(
         "## " + t.recordingTitle,
-        t.preview + " · " + t.recordingIntro,
+        t.recordingLabel + " · " + t.recordingIntro,
         "[" +
           t.projectLink +
           "](" +
           new URL(ctx.doc(lang, "") + "#project", ctx.base).href +
           ")",
         t.manualCode + " · index.js",
-        "```js\n" + previewStart + "\n```",
+        "```js\n" + manualStart + "\n```",
         ...recordingModes.map(
           ({ name, text }) => "**" + name + "** · " + text[lang],
         ),

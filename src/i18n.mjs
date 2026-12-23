@@ -36,9 +36,9 @@ export const labels = {
   download: tr("Download Pulse RN", "Скачать Pulse RN", "Pulse RN laden"),
   connect: tr("Connect an app", "Подключить приложение", "App verbinden"),
   note: tr(
-    "Desktop app and CLI. Rust processes recordings on your computer.",
-    "Приложение и CLI. Rust обрабатывает записи на вашем компьютере.",
-    "Desktop-App und CLI. Rust verarbeitet Aufnahmen lokal auf deinem Rechner.",
+    "Recordings stay on your computer. Use test data. Pulse leaves credentials visible.",
+    "Записи остаются на компьютере. Используйте тестовые данные. Pulse не скрывает пароли и токены.",
+    "Aufnahmen bleiben auf deinem Rechner. Verwende Testdaten. Zugangsdaten bleiben sichtbar.",
   ),
   demo: tr("Example session", "Пример сессии", "Beispielsitzung"),
   average: tr("Average", "Среднее", "Mittelwert"),
@@ -88,10 +88,10 @@ export const labels = {
     "Все статьи одним файлом",
     "Alle Anleitungen in einer Datei",
   ),
-  preview: tr(
-    "Source preview",
-    "Сборка из исходников",
-    "Vorschau aus dem Quellcode",
+  recordingLabel: tr(
+    "Live recording",
+    "Запись в реальном времени",
+    "Live-Aufnahme",
   ),
   recordingTitle: tr(
     "Change what you record without reloading",
@@ -116,9 +116,9 @@ export const labels = {
   ),
   treeTitle: tr("State and Storage", "State и Storage", "State und Storage"),
   treeIntro: tr(
-    "Compare live Redux values with saved data. In the source build, connect MMKV or a Redux Persist config with one call and choose a store in Pulse.",
-    "Сравните данные Redux с тем, что сохранилось на устройстве. В сборке из исходников подключите MMKV или конфигурацию Redux Persist одной строкой и выберите хранилище в Pulse.",
-    "Vergleiche aktuelle Redux-Werte mit gespeicherten Daten. Im Quellstand bindest du MMKV oder eine Redux-Persist-Konfiguration mit einem Aufruf ein und wählst den Speicher in Pulse.",
+    "Compare live Redux values with saved data. Connect MMKV or a Redux Persist config with one call and choose a store in Pulse.",
+    "Сравните данные Redux с тем, что сохранилось на устройстве. Подключите MMKV или конфигурацию Redux Persist одной строкой и выберите хранилище в Pulse.",
+    "Vergleiche aktuelle Redux-Werte mit gespeicherten Daten. Binde MMKV oder eine Redux-Persist-Konfiguration mit einem Aufruf ein und wähle den Speicher in Pulse.",
   ),
   showValues: tr("Show values", "Показать значения", "Werte anzeigen"),
   hideValues: tr("Hide values", "Скрыть значения", "Werte ausblenden"),
@@ -158,16 +158,16 @@ export function localize(lang) {
   );
 }
 export const installAgent = `npm install -D @madreir/react-native-pulse@${version}`;
-export const previewStart = `if (__DEV__) {
+export const manualStart = `if (__DEV__) {
   require('@madreir/react-native-pulse').start()
 }`;
 export const recordingModes = [
   {
     name: "Light",
     text: tr(
-      "See startup time even if you open Pulse later. Check JS FPS, heap, HTTP requests, errors and store actions without state values.",
-      "Время запуска видно, даже если открыть Pulse позже. Проверьте FPS и память JS, HTTP-запросы, ошибки и действия сторов без значений состояния.",
-      "Die Startzeit bleibt sichtbar, auch wenn du Pulse später öffnest. Prüfe JS-FPS, Heap, HTTP-Anfragen, Fehler und Store-Aktionen ohne Zustandswerte.",
+      "See startup even if you open Pulse later. Check FPS, heap, requests and errors. Inspect live state without saving values in the action history.",
+      "Время запуска видно, даже если открыть Pulse позже. Проверьте FPS, память, запросы и ошибки. Значения доступны в State без сохранения в истории действий.",
+      "Die Startzeit bleibt sichtbar, auch wenn du Pulse später öffnest. Prüfe FPS, Heap, Anfragen, Fehler und den aktuellen Zustand. Im Aktionsverlauf werden keine Zustandswerte gespeichert.",
     ),
   },
   {
@@ -209,9 +209,9 @@ export const questions = [
       "Welches npm-Paket verbindet meine App mit Pulse RN?",
     ),
     answer: tr(
-      `For the published version shown here, run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For setup without npm, choose Connect app → Standalone in Pulse RN.`,
-      `Для опубликованной версии с сайта выполните в проекте React Native \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для подключения без npm выберите Connect app → Standalone в Pulse RN.`,
-      `Für die hier angegebene Version führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Ohne npm wählst du in Pulse RN Connect app → Standalone.`,
+      `Run \`${installAgent}\` in your React Native project. Start the agent once inside \`if (__DEV__)\` before registering your root component. For automatic setup without npm, choose Connect app → Project in Pulse RN.`,
+      `Выполните в проекте React Native \`${installAgent}\`. Запустите агент один раз внутри блока \`if (__DEV__)\` до регистрации корневого компонента. Для автоматической установки без npm выберите «Подключить → Проект» в Pulse RN.`,
+      `Führe \`${installAgent}\` in deinem React-Native-Projekt aus. Starte den Agenten einmal im Block \`if (__DEV__)\` vor der Registrierung der Stammkomponente. Für die automatische Einrichtung ohne npm wählst du in Pulse RN „App verbinden → Projekt“.`,
     ),
   },
   {
@@ -222,9 +222,9 @@ export const questions = [
       "Kann ich meine Aufnahmefilter auf einem anderen Gerät verwenden?",
     ),
     answer: tr(
-      "In the source build, connect both devices to the same project. Open Recording for the second device, select Copy from another device and review the draft. Click Apply to start using it. For devices that are never online together, export and import the settings as JSON.",
-      "В сборке из исходников подключите оба устройства к одному проекту. Откройте «Запись» для второго устройства, нажмите «Скопировать с другого устройства», выберите источник и проверьте черновик. Нажмите «Применить». Если устройства подключаются по очереди, перенесите настройки через JSON.",
-      "Verbinde im Quellstand beide Geräte mit demselben Projekt. Öffne „Aufnahme“ für das zweite Gerät, wähle „Von einem anderen Gerät kopieren“ und prüfe den Entwurf. Klicke dann auf Anwenden. Wenn die Geräte nie gleichzeitig online sind, übertrage die Einstellungen per JSON.",
+      "Connect both devices to the same project. Open Recording for the second device, select Copy from another device and review the draft. Click Apply to start using it. For devices that are never online together, export and import the settings as JSON.",
+      "Подключите оба устройства к одному проекту. Откройте «Запись» для второго устройства, нажмите «Скопировать с другого устройства», выберите источник и проверьте черновик. Нажмите «Применить». Если устройства подключаются по очереди, перенесите настройки через JSON.",
+      "Verbinde beide Geräte mit demselben Projekt. Öffne „Aufnahme“ für das zweite Gerät, wähle „Von einem anderen Gerät kopieren“ und prüfe den Entwurf. Klicke dann auf Anwenden. Wenn die Geräte nie gleichzeitig online sind, übertrage die Einstellungen per JSON.",
     ),
   },
   {
@@ -248,9 +248,9 @@ export const questions = [
       "Warum ist Keychain oder Keystore leer?",
     ),
     answer: tr(
-      "With `browse: true` in the source build, check access in the app and refresh the keys. Otherwise, read or write a test value through the object returned by `observeStorage` in this session. Check the `area` option and open the matching tab. A call to `hasGenericPassword()` only checks whether an entry exists.",
-      "В сборке из исходников с `browse: true` проверьте доступ в приложении и обновите список ключей. Для обычной обёртки прочитайте или запишите тестовое значение через объект, который вернул `observeStorage` в текущей сессии. Проверьте `area` и откройте соответствующую вкладку. Вызов `hasGenericPassword()` проверяет только наличие записи.",
-      "Prüfe im Quellstand mit `browse: true` den Zugriff der App und lade die Schlüssel neu. Lies oder schreibe sonst in dieser Sitzung einen Testwert über das von `observeStorage` zurückgegebene Objekt. Prüfe `area` und öffne den passenden Tab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert.",
+      "With `browse: true`, check access in the app and refresh the keys. Otherwise, read or write a test value through the object returned by `observeStorage` in this session. Check the `area` option and open the matching tab. A call to `hasGenericPassword()` only checks whether an entry exists.",
+      "При `browse: true` проверьте доступ в приложении и обновите список ключей. Для обычной обёртки прочитайте или запишите тестовое значение через объект, который вернул `observeStorage` в текущей сессии. Проверьте `area` и откройте соответствующую вкладку. Вызов `hasGenericPassword()` проверяет только наличие записи.",
+      "Prüfe mit `browse: true` den Zugriff der App und lade die Schlüssel neu. Lies oder schreibe sonst in dieser Sitzung einen Testwert über das von `observeStorage` zurückgegebene Objekt. Prüfe `area` und öffne den passenden Tab. `hasGenericPassword()` prüft nur, ob ein Eintrag existiert.",
     ),
   },
   {
@@ -261,9 +261,9 @@ export const questions = [
       "Warum wurde meine React-Native-Komponente erneut gerendert?",
     ),
     answer: tr(
-      "In a source build, choose Inspect in Recording and apply. With older agents, start in `inspect`. Repeat the action and select a component and commit in Re-renders to see changed props, state or hooks and the previous 500 ms.",
-      "В сборке из исходников выберите Inspect в «Записи» и примените настройки. Старый агент запустите в `inspect`. Повторите действие, выберите компонент и commit в Re-renders. Проверьте изменения props, состояния или хуков и события за предыдущие 500 мс.",
-      "Wähle im Quellstand unter Aufnahme den Modus Inspect und klicke auf Anwenden. Starte ältere Agenten mit `inspect`. Wiederhole die Aktion und wähle unter Re-renders Komponente und Commit, um geänderte Props, Zustände oder Hooks und die letzten 500 ms zu sehen.",
+      "Choose Inspect in Recording and apply. With older agents, start in `inspect`. Repeat the action and select a component and commit in Re-renders to see changed props, state or hooks and the previous 500 ms.",
+      "Выберите Inspect в «Записи» и примените настройки. Старый агент запустите в `inspect`. Повторите действие, выберите компонент и commit в Re-renders. Проверьте изменения props, состояния или хуков и события за предыдущие 500 мс.",
+      "Wähle unter Aufnahme den Modus Inspect und klicke auf Anwenden. Starte ältere Agenten mit `inspect`. Wiederhole die Aktion und wähle unter Re-renders Komponente und Commit, um geänderte Props, Zustände oder Hooks und die letzten 500 ms zu sehen.",
     ),
   },
   {
