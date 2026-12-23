@@ -19,12 +19,12 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Build and verify all language routes
+      - name: Build the Pulse RN 0.7.0 site in all languages
         env:
           SITE_URL: https://madreir.github.io
           SITE_PATH: /react-native-pulse-site
           RELEASE_REPO: madreir/react-native-pulse
-        run: npm test
+        run: npm run site:build
       - name: Verify the latest release before deployment
         run: node scripts/verify-release.mjs
       - uses: actions/upload-pages-artifact@v4

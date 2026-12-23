@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   check:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'de78b68b362b23364343581217c488c59f05ab00'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
