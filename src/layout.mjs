@@ -110,7 +110,13 @@ function treeDemo(t, doc) {
         ? `<button data-value="${text}" aria-pressed="true" title="${t.conceal}">${field}<code>${text}</code></button>`
         : `<div>${field}<code>${text}</code></div>`;
     });
-    const tree = `<details open><summary>${svg("M9 5l7 7-7 7", 15)}${key}<code>Object</code></summary>
+    const preview = storage
+      ? ""
+      : Object.entries(values)
+          .slice(0, 2)
+          .map(([field, value]) => field + " = " + JSON.stringify(value))
+          .join(" · ");
+    const tree = `<details open><summary>${svg("M9 5l7 7-7 7", 15)}${key}<code class="treeKind">Object</code>${preview ? `<code class="sliceExample">${escape(preview)}</code>` : ""}</summary>
         ${rows.join("")}
       </details>`;
     if (!storage) return tree;

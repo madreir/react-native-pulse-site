@@ -332,6 +332,7 @@ for (const ctx of [main, separate]) {
           "Redux.cart.**",
           "allowStatePath",
           "_persist",
+          "count = 3",
           labels.restrictedSlice[lang],
           { en: "Edit paths", ru: "Изменить пути", de: "Pfade bearbeiten" }[
             lang
@@ -582,6 +583,8 @@ for (const ctx of [main, separate]) {
           escape(JSON.stringify({ name: '"dark"', contrast: "2" })),
           "count<code>2</code>",
           "count<code>3</code>",
+          '<code class="sliceExample">count = 3</code>',
+          escape('name = "dark" · contrast = 2'),
           labels.hideValues[lang],
           labels.showValues[lang],
         ])

@@ -59,6 +59,14 @@ const base = process.env.TEST_SITE || "http://127.0.0.1:7392";
       await p.locator("#tree-state details div code").allTextContents(),
       ['"dark"', "2", "3"],
     );
+    const cart = p.locator("#tree-state details").last();
+    await cart.locator("summary").click();
+    a.equal(
+      await cart.locator(".sliceExample:visible").textContent(),
+      "count = 3",
+    );
+    await fit();
+    await cart.locator("summary").click();
     a.equal(await p.locator(".plot:visible").getAttribute("id"), plotId);
     await click("[aria-controls=tree-storage]");
     await format.selectOption("auto");

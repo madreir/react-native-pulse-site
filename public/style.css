@@ -562,6 +562,17 @@ footer a:not(.brand) {
   gap: 6px;
   padding-left: 0;
 }
+#tree-state details:not([open]) .treeKind,
+#tree-state details[open] .sliceExample {
+  display: none;
+}
+#tree-state .sliceExample {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffa46e;
+}
 .trees details[open] svg {
   transform: rotate(90deg);
 }
