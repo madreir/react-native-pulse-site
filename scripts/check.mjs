@@ -372,6 +372,14 @@ for (const ctx of [main, separate]) {
           "getAllKeys",
           "128",
           labels.hideValues[lang],
+          { en: "Stored text", ru: "Исходный текст", de: "Gespeicherter Text" }[
+            lang
+          ],
+          { en: "Original value", ru: "Исходное значение", de: "Originalwert" }[
+            lang
+          ],
+          { en: "Bytes", ru: "Байты", de: "Bytes" }[lang],
+          "false",
           {
             en: "Search all keys",
             ru: "Искать по всем ключам",

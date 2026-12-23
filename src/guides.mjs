@@ -859,6 +859,11 @@ detach?.()`),
         "Откройте Storage и выберите хранилище. Поле «Искать по всем ключам» отбирает записи до чтения значений. На странице до 128 записей. Нижнее поле ищет по ключам и видимым значениям текущей страницы. Кнопка «Скрыть значения» включает маску на экране. `persist` сохраняет методы без изменений и не создаёт событий в Timeline.",
         "Öffne Storage und wähle den Speicher. „Alle Schlüssel durchsuchen“ filtert vor dem Lesen von bis zu 128 Werten je Seite. Das untere Suchfeld sucht nach Schlüsseln und sichtbaren Werten auf der aktuellen Seite. „Werte ausblenden“ maskiert die Anzeige. `persist` lässt Methoden unverändert und erzeugt keine Timeline-Ereignisse.",
       ),
+      t(
+        "Auto expands JSON and Redux Persist fields. To compare one record with the tree, choose Stored text for MMKV or Original value for another adapter. For MMKV you can also choose Number, Boolean or Bytes when available. MMKV may return the same data for empty text and `false`. If both appear, choose the type your app wrote. Back restores your filter.",
+        "В режиме «Авто» Pulse разбирает JSON и поля Redux Persist. Чтобы сверить запись с деревом, выберите «Исходный текст» для MMKV или «Исходное значение» для другого адаптера. Для MMKV также доступны «Число», «Логическое» и «Байты», если хранилище поддерживает эти методы. Для пустой строки и `false` MMKV может вернуть одинаковые данные. Если видны оба варианта, выберите тип, с которым приложение записало значение. Кнопка «Назад» вернёт к списку с тем же фильтром.",
+        "Auto zeigt JSON und die Felder von Redux Persist als Baum an. Vergleiche einen Eintrag über „Gespeicherter Text“ für MMKV oder „Originalwert“ für andere Adapter. Für MMKV gibt es je nach Instanz auch „Zahl“, „Wahrheitswert“ und „Bytes“. MMKV kann für leeren Text und `false` dieselben Daten liefern. Wenn beides angezeigt wird, wähle den beim Schreiben verwendeten Typ. „Zurück“ stellt den Filter wieder her.",
+      ),
     ),
     section(
       "observed",
