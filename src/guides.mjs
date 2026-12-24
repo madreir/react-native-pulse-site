@@ -36,9 +36,9 @@ export const guides = [
         "Entpacke unter Windows das ZIP und öffne `Pulse RN.exe`. Dafür brauchst du die WebView2 Runtime. Entpacke unter Linux das Archiv und starte `./pulse-rn-desktop`. Installiere bei Bedarf WebKitGTK 4.1 (unter Ubuntu `libwebkit2gtk-4.1-0`).",
       ),
       t(
-        "Upgrading to 0.7.0? Update the agent in your project too. Use the same installation method as before and reload the development build once. Use only test data. Pulse now records headers, URLs and errors without automatic masking.",
-        "Переходите на 0.7.0? Обновите и агент в проекте тем же способом, которым его установили. Затем один раз перезагрузите отладочную сборку. Используйте только тестовые данные. Pulse теперь записывает заголовки, адреса и ошибки без автоматической маскировки.",
-        "Steigst du auf 0.7.0 um? Aktualisiere auch den Agenten im Projekt auf dem bisherigen Installationsweg. Lade den Entwicklungsbuild einmal neu. Verwende nur Testdaten. Pulse zeichnet Header, URLs und Fehler jetzt ohne automatische Maskierung auf.",
+        "Upgrading to 0.8.0? Update the agent in your project too. Use the same installation method as before and reload the development build once. Use only test data. Pulse records headers, URLs and errors without automatic masking.",
+        "Переходите на 0.8.0? Обновите и агент в проекте тем же способом, которым его установили. Затем один раз перезагрузите отладочную сборку. Используйте только тестовые данные. Pulse записывает заголовки, адреса и ошибки без автоматической маскировки.",
+        "Steigst du auf 0.8.0 um? Aktualisiere auch den Agenten im Projekt auf dem bisherigen Installationsweg. Lade den Entwicklungsbuild einmal neu. Verwende nur Testdaten. Pulse zeichnet Header, URLs und Fehler ohne automatische Maskierung auf.",
       ),
     ),
     section(
@@ -1352,9 +1352,9 @@ export async function testSecureStore() {
         "Der Agent überträgt Live-Daten aus State und Storage einschließlich sensibler Felder ungeschwärzt an die Desktop-App. Die Sternchen in Storage verbergen Werte nur auf dem Bildschirm. Die Daten bleiben im Arbeitsspeicher und gelangen weder in SQLite noch in Exporte. Die Timeline zeichnet Ereignisse separat auf und kann Zustandsänderungen und Werte aus regulären Speichern enthalten.",
       ),
       t(
-        "Local processes can access the API without a password. SQLite is unencrypted. Pulse RN 0.7.0 records URLs, headers, errors and enabled payloads without automatic masking. The same applies to cURL copies, HAR and stored values. Inspect every export before sharing. Enable only the collectors you need.",
-        "Локальные процессы могут обращаться к API без пароля. База SQLite не зашифрована. Pulse RN 0.7.0 записывает URL, заголовки, ошибки и включённые тела без автоматического маскирования. Это относится также к копиям cURL, HAR и сохранённым значениям. Проверяйте экспорт перед отправкой. Включайте только нужные источники.",
-        "Lokale Prozesse erreichen die API ohne Passwort. SQLite ist unverschlüsselt. Pulse RN 0.7.0 zeichnet URLs, Header, Fehler und aktivierte Inhalte ohne automatische Maskierung auf. Das gilt auch für cURL-Kopien, HAR und gespeicherte Werte. Prüfe Exporte vor der Weitergabe. Aktiviere nur benötigte Quellen.",
+        "Local processes can access the API without a password. SQLite is unencrypted. Pulse RN 0.8.0 records URLs, headers, errors and enabled payloads without automatic masking. The same applies to cURL copies, HAR and stored values. Inspect every export before sharing. Enable only the collectors you need.",
+        "Локальные процессы могут обращаться к API без пароля. База SQLite не зашифрована. Pulse RN 0.8.0 записывает URL, заголовки, ошибки и включённые тела без автоматического маскирования. Это относится также к копиям cURL, HAR и сохранённым значениям. Проверяйте экспорт перед отправкой. Включайте только нужные источники.",
+        "Lokale Prozesse erreichen die API ohne Passwort. SQLite ist unverschlüsselt. Pulse RN 0.8.0 zeichnet URLs, Header, Fehler und aktivierte Inhalte ohne automatische Maskierung auf. Das gilt auch für cURL-Kopien, HAR und gespeicherte Werte. Prüfe Exporte vor der Weitergabe. Aktiviere nur benötigte Quellen.",
       ),
     ),
     section(
